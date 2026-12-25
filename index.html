@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta name="cat-build" content="a6e7246869ae7383">
+<meta name="cat-build" content="388dd1890d8d9201">
 <meta name="cat-demo" content="V2-P2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4099,6 +4099,8 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
 #home:has(#careFlag:not([hidden])) .rail{top:calc(var(--inset-top) + var(--care-height,48px))}
 #home[data-single=true] #heads,#home[data-single=true] #dock{display:none}
 #home #sampleTag{max-width:90%;white-space:normal;overflow-wrap:anywhere}
+html[lang=en] #home #sampleTag{max-width:none;white-space:nowrap;padding-inline:9px}
+html[lang=en] #home #vitals .gauge>b{font-size:clamp(12px,16.5cqi,1.15rem)}
 #home.replay #dock{visibility:hidden}
 #sheet:has(.companion){scrollbar-gutter:auto}
 #sheet[data-page=overview]:has(.companion){height:auto;max-height:calc(100dvh - var(--inset-top) - 12px);overflow-y:auto}
@@ -15906,9 +15908,9 @@ function drawOccasion(protectedAreas,occupied){
 
 const invitations=()=>book.items.filter(t=>taskActive(t)&&t.type==="event"&&t.event==="invite");
 const reminderRows={
-  health:["健康变化","Health changes","核对示例中心率、体温、饮水记录或睡眠的持续变化。","Review repeated changes in sample pulse, temperature, drink entries or sleep."],
+  health:["健康变化","Health changes","在小栗中显示待核对的事。关闭不会隐藏首页预警。","Show pending health checks in the assistant. Home alerts remain visible."],
   follow:["复查日期","Follow-ups","档案原文明确列出的复查，提前一周内提醒一次。","One reminder within seven days of a documented follow-up."],
-  clocks:["定时提醒与日报","Schedules & reports","按你设定的当地时间发送。关闭不会删除日程。","Uses local time. Turning this off keeps your schedules."],
+  clocks:["家庭待办","Family tasks","仅在小栗中显示到期事项，不会调用系统。","See due tasks in the assistant only. No system notification."],
   events:["活动订阅","Activity subscriptions","只提醒已订阅的活动，如喝水、进食。邀玩单独设置。","Only activities you subscribe to, like eating or drinking. Play invitations are separate."],
   milestones:["生日与事件","Birthdays & events","只在当天上午 9 点提醒已开启的生日或事件。新建事件不会自动提醒。","At 9 am for birthdays and events you opted into. New events don’t set reminders."],
   mood:["日常心情","Mood changes","新片段的心情与上次不同时提醒，每只猫每天最多一次。","When a new clip shows a change, at most once per cat per day."],
@@ -15935,11 +15937,11 @@ function reminderView(){
     <p class="fine alert-line">${bi(`仅在小家打开时由${safe(guide.name)}发到对话，不发系统通知。`,
       `Messages appear in ${safe(guide.name)}’s chat while the app is open. No system notifications.`)}</p>
     <p id="inviteSave" data-scope="preference" role="alert" class="error"></p>
-    <h3 class="pref-title">${bi("需要留意","Things to check")}</h3>${reminderRow("health")}${reminderRow("follow")}
-    <h3 class="pref-title">${bi("我的安排","My reminders")}</h3>${reminderRow("clocks")}${reminderRow("events")}${reminderRow("milestones")}${calendarLink("all")}
+    <h3 class="pref-title">${bi("需要留意","Things to check")}</h3>${reminderRow("health")}
+    <h3 class="pref-title">${bi("我的安排","My reminders")}</h3>${reminderRow("clocks")}${calendarLink("all")}
     ${choices.length?`<details class="reminder-items"><summary>${bi(`已设的日程与订阅 · ${choices.length}`,`Saved schedules and subscriptions · ${choices.length}`)}</summary>
       ${choices.map(t=>`<p data-verbatim>${safe(locale==="en"?englishTask(t):describeTask(t))}</p>`).join("")}</details>`:""}
-    <h3 class="pref-title">${bi("日常互动","Everyday life")}</h3>${reminderRow("invite")}${reminderRow("mood")}
+
     ${settingsLink("chat","idea",bi(`让${safe(guide.name)}设置提醒`,`Ask ${safe(guide.name)} for a reminder`),bi("例如：每天晚上八点提醒我换水","Try: Remind me every day at 8 pm to change the water."))}`);
 }
 function toggleReminder(button,approved=false){
@@ -22893,9 +22895,9 @@ function hourWindows(ledger){
 const daySlices={
   sleep:["睡觉","Asleep","#535990","M7 -11A12 12 0 1 0 11 5A10 10 0 0 1 7 -11Z"],
   active:["运动 / 玩耍","Active / play","#b64826","M-10 7Q-10 4 -4 -1Q0 -6 4 -1Q10 4 10 7Q10 13 4 11Q0 9 -4 11Q-10 13 -10 7ZM-13 -8a3 4 0 1 0 .1 0ZM-5 -14a3.2 4 0 1 0 .1 0ZM5 -14a3.2 4 0 1 0 .1 0ZM13 -8a3 4 0 1 0 .1 0Z"],
-  quiet:["发呆","Quiet & awake","#986013","M-14 0Q0 -17 14 0Q0 17 -14 0ZM-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z"],
+  quiet:["安静休息","Quiet & awake","#986013","M-14 0Q0 -17 14 0Q0 17 -14 0ZM-5 0A5 5 0 1 0 5 0A5 5 0 1 0 -5 0Z"],
   food:["吃饭喝水","Food & drinks","#15746a","M-14 0H14Q12 10 6 10H-6Q-13 9 -14 0ZM-9 -4Q-8 -11 -1 -7Q4 -15 10 -4Z"],
-  litter:["上厕所","Litter box","#924369","M-14 -3H14L10 9H-10ZM-9 -7a2 2 0 1 0 .1 0ZM0 -10a2 2 0 1 0 .1 0ZM8 -7a2 2 0 1 0 .1 0Z"]
+  litter:["进砂盆","Litter visits","#924369","M-14 -3H14L10 9H-10ZM-9 -7a2 2 0 1 0 .1 0ZM0 -10a2 2 0 1 0 .1 0ZM8 -7a2 2 0 1 0 .1 0Z"]
 };
 const daySliceName=key=>bi(...daySlices[key]);
 const shareText=(n,minutes)=>n===0&&minutes?"<0.1%":`${n/10}%`;
@@ -26851,7 +26853,8 @@ function readings(id){
   for(const gauge of $("vitals").children){
     const key=gauge.dataset.stat,activity=key==="activity";
     const last=data.find(r=>r.kind===key);
-    const value=activity?unavailable||kindName(signal.kind):last?reading(last):"—";
+    const brief={lie:"Resting",cool:"Resting",none:"Cleared",jump:"Jump",litter:"Litter"};
+    const value=activity?unavailable||locale==="en"&&brief[signal.kind]||kindName(signal.kind):last?reading(last):"—";
     gauge.querySelector("b").textContent=value;
     put(gauge,"aria-label",`${names[id]} · ${gauge.querySelector("span").textContent} · ${value} · ${
       activity?signalCaption(signal):last?last.at:bi("暂无记录","No data")}`);
@@ -26864,7 +26867,8 @@ function indicators(now){
   flag.hidden=!first||replaying();
   if(first){
     const count=alerts.length>1?` · +${alerts.length-1}`:"";
-    flag.textContent=`${names[first.id]} · ${first.at} ${healthLabel(first)}${count} ›`;
+    const day=first.day===todayNumber(now)?"":shortDate(first.day)+" ";
+    flag.textContent=`${names[first.id]} · ${day}${first.at} ${healthLabel(first)}${count} ›`;
     flag.dataset.key=first.key;
     flag.dataset.owner=first.id;
     home.style.setProperty("--care-height",`${flag.offsetHeight+5}px`);
@@ -26876,7 +26880,7 @@ let lastTick="";
 function tick(now,force=false){
   if(!field||home.inert&&!force)return;
   studioTick(now);
-  const time=clockLabel(now).slice(0,5),key=localDay(now)+time;
+  const time=clockLabel(now).slice(0,5),key=localDay(now)+time+family().map(id=>live(id,now).valid).join("");
   if(!force&&lastTick===key)return;
   lastTick=key;
   if($("familyCalendar").dataset.today!==localDay(now))labelCalendar();
@@ -26895,8 +26899,9 @@ function tick(now,force=false){
 // Each record carries one cat, source and local date. Artwork never supplies a reading.
 const labels={
   eat:["进食","Eating"],drink:["饮水","Drinking"],litter:["进砂盆","Litter visit"],
-  stand:["站着","Standing"],sit:["坐着","Sitting"],groom:["理毛","Grooming"],
+  stand:["站着","Standing"],sit:["坐着","Sitting"],groom:["理毛","Grooming"],sleep:["睡觉","Asleep"],
   walk:["走动","Walking"],rest:["休息","Resting"],play:["玩耍","Playing"],jump:["跳上高处","Jump"],active:["活动","Activity"],
+  turn:["转头","Looking"],run:["跑动","Running"],lie:["趴着","Lying down"],cool:["纳凉","Cooling off"],
   none:["没有发生","Didn’t happen"],heart:["心率","Pulse"],temperature:["体温","Temperature"],
   vomit:["呕吐","Vomiting"],hairball:["吐毛球","Hairball"],loose:["拉稀","Diarrhea"],
   noFood:["不吃","Not eating"],noWater:["不喝","Not drinking"],noTray:["不上厕所","No litter use"],
@@ -26919,7 +26924,7 @@ const edits=id=>petProfile(id).adjustments||{};
 const notes=id=>petProfile(id).observed||[];
 const when=r=>wallTime(r.day,seconds(r.at)).getTime();
 const byTime=(a,b)=>b.day-a.day||b.at.localeCompare(a.at);
-const sourceName=r=>r.manual?bi("主人观察","Your observation"):
+const sourceName=r=>r.feederOnly?bi("仅出粮 · 示例","Dispensing only · demo"):r.manual?bi("主人观察","Your observation"):
   r.edit?bi("主人已更正","Corrected by you"):bi("设备识别 · 示例","Device reading · demo");
 function reading(r){
   if(r.kind==="heart")return `${r.value} bpm`;
@@ -26928,45 +26933,65 @@ function reading(r){
 }
 function adjusted(r){
   const edit=edits(r.id)[r.key];
-  return edit?{...r,kind:edit.actual,edit}:r;
+  return edit?{...r,kind:edit.actual,original:edit.record.original,edit}:r;
 }
+const lastSignals=new Map();
 function live(id,now=new Date()){
   const mode=scenarioOf(id),unit=petProfile(id).collar;
-  const stamp=new Date(mode==="stale"?+now-61000:Math.floor(+now/60000)*60000);
+  const stamp=new Date(petProfile(id).signalUntil??Math.floor(+now/60000)*60000);
   const day=todayNumber(stamp),at=clockLabel(stamp);
   const reason=!unit?bi("未绑定","Unlinked"):mode==="offline"?bi("离线","Offline"):
-    mode==="empty"?bi("暂无","No data"):+now-stamp>60000?bi("未更新","Stale"):"";
-  const kind=["stand","sit","walk","rest"][(stamp.getMinutes()+catOrder(id)+3)%4];
-  return adjusted({id,unit,day,at,original:kind,kind,key:`${day}:${unit}:${at}`,signal:true,valid:!reason,reason});
+    mode==="empty"?bi("暂无","No data"):+now-stamp>60000||stamp>now?bi("未更新","Stale"):"";
+  const key=`${day}:${unit}:${at}`;
+  if(lastSignals.get(id)?.key!==key){
+    // Sample the same fictional input as the scene, never a pose inferred
+    // from the rendered image. A replay must not change this packet.
+    const kind=clips.get(liveKey)?.observations[id]?.original.activity;
+    lastSignals.set(id,{id,unit,day,at,original:kind,kind,key,signal:true});
+  }
+  const packet=lastSignals.get(id);
+  const unavailable=reason||(!packet.kind?bi("暂无","No data"):"");
+  return adjusted({...packet,valid:!unavailable,reason:unavailable});
 }
 function signalCaption(signal){
   if(signal.valid)return `Live · ${kindName(signal.kind)} · ${bi("设备识别（示例）","Device · demo")} ${signal.at}`;
   const {id,reason}=signal;
-  return reason+(petProfile(id).lastSignal?` · ${bi("上次同步","Last sync")} ${petProfile(id).lastSignal}`:"");
+  const time=petProfile(id).signalUntil;
+  return reason+(time&&petProfile(id).collar?` · ${bi("上次同步","Last sync")} ${
+    signal.day===todayNumber()?"":shortDate(signal.day)+" "}${signal.at}`:"");
 }
+const resting=kind=>["rest","sleep","lie","cool"].includes(kind);
 const matchesSeries=(r,key)=>key==="active"?category(r.kind)==="motion"&&
-  !["rest","none"].includes(r.kind):r.kind===key;
+  !resting(r.kind)&&r.kind!=="none":key==="rest"?resting(r.kind):r.kind===key;
 function sampleDay(id,day,now){
   const profile=petProfile(id),mode=scenarioOf(id),today=todayNumber(now);
-  if(day>today||day<today-365||mode==="empty"||day<(profile.addedDay??-Infinity))return [];
+  if(day>today||day<today-365||mode==="empty"||day<(profile.addedDay??-Infinity)||day<knownBirth(id,today))return [];
   const rows=[],offset=catOrder(id),ownFeeder=id==="a";
   const end=profile.signalUntil??Number(now);
   const observedUntil=Math.min(end,+now);
   const push=(at,kind,values={})=>{
     const key=`${day}:${at}:${kind}`;
-    const r={id,key,day,at,kind,original:kind,...values};
-    if(when(r)>+now)return;
+    const r={id,key,day,at,kind,original:kind,unit:profile.collar,...values};
+    if(when(r)>+now||!validWallMinute(day,at))return;
     if(when(r)>observedUntil||!profile.collar||day===today&&gapSignal[mode]?.kind===kind){
       if(!r.feed||family().length>1)return;
-      r.kind="none";
+      rows.push({...r,kind:"none",original:"none",minutes:0,feederOnly:true});
+      return;
     }
     const result=adjusted(r);
+    if(result.kind==="none"||result.kind!==r.original)delete result.minutes;
+    if(result.minutes){
+      const duration=Math.max(0,Math.floor((observedUntil-when(r))/60000));
+      result.ongoing=duration<result.minutes;
+      result.minutes=Math.min(result.minutes,duration);
+    }
     if(result.kind!=="none"||result.feed||result.edit)rows.push(result);
   };
+  push("00:05","sleep",{minutes:92+offset*5});
   for(const at of (ownFeeder?["03:00","06:00","09:00"]:["07:15","12:25","18:02"]))
-    push(at,"eat",{feed:ownFeeder});
-  for(const at of ["03:48","11:05","16:40","21:10"])push(at,"drink");
-  for(const at of ["08:21","20:30"])push(at,"litter");
+    push(at,"eat",{feed:ownFeeder,minutes:6+offset});
+  for(const at of ["03:48","11:05","16:40","21:10"])push(at,"drink",{minutes:2});
+  for(const at of ["08:21","20:30"])push(at,"litter",{minutes:4});
   for(const at of ["08:00","20:00"]){
     push(at,"heart",{value:128+offset+(day+Number(at.slice(0,2)))%7});
     push(at,"temperature",{value:38.1+((day+offset)%4)/10});
@@ -26975,7 +27000,7 @@ function sampleDay(id,day,now){
   push("11:57","rest",{minutes:32});
   push("14:10","play",{minutes:5});
   push("15:12","jump");
-  push("17:40","walk");
+  push("17:40","walk",{minutes:4});
   push("20:40","rest",{minutes:25});
   push("22:38","groom",{place:bi("沙发","sofa")});
   return rows;
@@ -27013,7 +27038,7 @@ function recent(id,now){
   const today=todayNumber(now);
   const candidates=records(id,today,now);
   if(now.getHours()===0&&now.getMinutes()<15)candidates.push(...records(id,today-1,now));
-  return candidates.find(r=>!r.signal&&r.kind!=="none"&&["routine","motion"].includes(category(r.kind))&&
+  return candidates.find(r=>!r.signal&&!r.ongoing&&r.kind!=="none"&&["routine","motion"].includes(category(r.kind))&&
     +now>=when(r)&&+now-when(r)<=15*60000);
 }
 function summary(id,data,now){
@@ -27069,7 +27094,9 @@ views.overview=state=>{
     ${row("journal",bi("我们的手帐","Our journal"),journalCaption(),`data-diary="${id}"`,icon("book"))}</div>
     </div>`);
   $("sheetTitle").parentElement.insertAdjacentHTML("beforebegin",portraitPin(id));
-  mountViewer(state,panel.querySelector(".life-figure"),stillFrame("stand",pet.shape),pet,"stand",names[id]);
+  const signal=live(id);
+  const pose=signal.valid&&Object.hasOwn(activities,signal.kind)?signal.kind:"stand";
+  mountViewer(state,panel.querySelector(".life-figure"),stillFrame(pose,pet.shape),pet,pose,names[id]);
 };
 const safeName=id=>names[id]||bi("示例猫","Demo cat");
 const dateArrows=(day,command,earliest)=>`<div class="v-date">
@@ -27083,7 +27110,7 @@ function listFor(id,day,tab,data){
     const all=day===todayNumber()?notes(id):data;
     return all.filter(r=>category(r.kind)==="health"&&(r.day===day||unresolved(r))&&when(r)<=Date.now()).sort(careOrder);
   }
-  return data.filter(r=>category(r.kind)===tab||tab==="routine"&&r.feed);
+  return data.filter(r=>r.kind==="none"&&r.feed?tab==="routine":category(r.kind)===tab||tab==="routine"&&r.feed);
 }
 function careState(r){
   if(r.status==="done")return bi("这次已处理","Handled");
@@ -27150,12 +27177,13 @@ views.evidence=state=>{
   const health=category(r.kind)==="vitals";
   const body=health?bi("静息采样 · 每 12 小时一次，仅为示例。","Sampled at rest every 12 hours. Demo only."):
     r.manual?`${safe(r.observed)}${r.impression?`<p>${bi("我的感受","My impression")} · ${safe(r.impression)}</p>`:""}`:
+    r.feederOnly?bi("只有喂食器出粮记录，项圈未确认进食。这一条不计入进食次数。","Only the feeder reported an event. Without a matching collar reading it doesn’t count as a meal."):
     r.feed?bi("来源：喂食器出粮与示例项圈记录，不代表摄入量。","Feeder event and demo collar. Actual intake is unknown."):
     r.minutes?`${r.minutes} min`:"";
   page(names[r.id],`<div class="v-entry"><small>${isoDay(r.day)} · ${r.at} · ${sourceName(r)}</small>
     <h3>${safe(description(r))}</h3>${body?`<div>${body}</div>`:""}
     ${r.edit?`<p>${bi("原识别","Original")}: ${kindName(r.original)}</p>${feedback(r.edit)}`:""}
-    ${r.manual?observationReward(r):health?"":correctButton(r)}</div>`);
+    ${r.manual?observationReward(r):health||r.feederOnly?"":correctButton(r)}</div>`);
 };
 views.correction=state=>{
   const r=state.record;
@@ -27172,7 +27200,7 @@ views.receipt=state=>{
     ${edit?`<p>${kindName(r.original)} → ${kindName(edit.actual)}</p>${feedback(edit)}`:
       `<p role="status">${bi("已撤销，恢复原记录。","Restored the original entry.")}</p>`}`);
 };
-const acknowledged=r=>!offline(r.id)&&r.unit===petProfile(r.id).collar;
+const acknowledged=r=>live(r.id).valid&&r.unit===petProfile(r.id).collar;
 async function sendEdit(state,retry=false){
   const r=state.record,id=r.id,p=petProfile(id);
   const old=edits(id)[r.key],record=old?.record||{...r,unit:r.unit||p.collar};
@@ -27181,22 +27209,23 @@ async function sendEdit(state,retry=false){
   replacePage("receipt",{id,record});
 }
 function noteForm(state){
-  const health=state.category==="health";
+  const health=state.category==="health",original=state.incident;
   const now=new Date(),day=state.day??todayNumber(now);
   const kinds=health?concerns:behaviors;
   page(health?bi("记异常","Log a concern"):bi("记行为","Observe behavior"),`
     <p class="v-hint">${safe(names[state.id])} · ${bi("只写亲眼看到的事","Record only what you saw")}</p>
     <form id="observation" class="v-form">
       <div class="v-line">
-        <label>${bi("日期","Date")}<input type="date" name="day" max="${isoDay(todayNumber(now))}" required value="${isoDay(day)}"></label>
-        <label>${bi("时间","Time")}<input type="time" name="at" required value="${clockLabel(now).slice(0,5)}"></label>
+        <label>${bi("日期","Date")}<input type="date" name="day" max="${isoDay(todayNumber(now))}" required ${original?"readonly":""} value="${isoDay(day)}"></label>
+        <label>${bi("时间","Time")}<input type="time" name="at" required ${original?"readonly":""} value="${original?.at||clockLabel(now).slice(0,5)}"></label>
       </div>
       <div class="v-options">${kinds.map(k=>selectedButton("symptom",kindName(k),k===state.kind,`data-symptom="${k}"`)).join("")}</div>
-      ${health?`<label>${bi("观察到的次数","Occurrences")}<input id="noteCount" name="count" type="number" min="1" max="99" required value="1"></label>
-        <p id="urgentSign" class="v-danger" hidden>${urgentLine()}</p>`:""}
+      ${health?`<label>${original?bi("这次合计（替换原次数）","Total for this event (replaces previous count)"):
+        bi("观察到的次数","Occurrences")}<input id="noteCount" name="count" type="number" min="1" max="99" required value="${original?.count||1}"></label>
+        <p id="urgentSign" class="v-danger" ${state.kind==="strain"?"":"hidden"}>${urgentLine()}</p>`:""}
       <label>${health?bi("具体情况（选填）","Details (optional)"):bi("发生了什么？","What happened?")}
         <textarea id="observed" name="observed" maxlength="250" ${health?"":"required"} rows="2"
-          placeholder="${health?bi("与平常有什么不同？","What changed?"):bi("摸了三下背，它开始左右甩尾。","After three strokes, the tail flicked sideways.")}"></textarea></label>
+          placeholder="${health?bi("与平常有什么不同？","What changed?"):bi("摸了三下背，它开始左右甩尾。","After three strokes, the tail flicked sideways.")}">${safe(original?.observed||"")}</textarea></label>
       ${health?"":`<label>${bi("我的感受（选填）","My impression (optional)")}<input id="impression" name="impression" maxlength="100"></label>`}
       <button class="primary" id="saveObservation">${health?bi("保存到健康关注","Save concern"):bi("保存观察","Save observation")}</button>
     </form>`);
@@ -27208,10 +27237,15 @@ function noteForm(state){
     const observed=form.get("observed").trim();
     if(!health&&!observed)return warn(bi("请写下你看到的动作。","Describe the movement you saw."));
     const count=Number(form.get("count")||1);
-    const prior=notes(id).find(n=>n.day===day&&n.at===at&&n.kind===kind&&n.status!=="rejected");
-    const record={...prior,id,key:prior?.key||newID(),day,at,kind,count,observed,
+    if(day<knownBirth(id,todayNumber()))return warn(bi("观察不能早于这只猫的生日。","Choose a date after this cat was born."));
+    const matching=notes(id).find(n=>n.day===day&&n.at===at&&n.kind===kind&&n.status!=="rejected");
+    if(matching&&original&&matching.key!==original.key)
+      return warn(bi("同一时间已有这项记录，请在原记录上补充。","This time already has an entry. Update that one instead."));
+    const prior=original||matching;
+    const record={id,key:prior?.key||newID(),day,at,kind,count,observed,
       impression:form.get("impression")?.trim()||"",manual:true,confirmed:true,status:"watch"};
     if(!await saveData({...petProfile(id),observed:[...notes(id).filter(r=>r.key!==record.key),record]}))return;
+    if(original)screens.pop();
     replacePage(health?"attention":"evidence",{id,record});
   });
 }
@@ -27219,8 +27253,9 @@ views.observation=noteForm;
 const urgentLine=()=>bi("反复用力却少尿或无尿，请立即联系急诊兽医。","Repeated straining with little or no urine needs emergency veterinary attention now.");
 views.attention=state=>{
   const r=state.record;
-  const n=notes(r.id).filter(item=>item.day===r.day&&item.kind===r.kind&&item.confirmed&&item.status!=="rejected")
-    .reduce((sum,item)=>sum+item.count,0);
+  const confirmed=notes(r.id).filter(item=>item.day===r.day&&item.kind===r.kind&&item.confirmed&&!item.gap&&
+    item.status!=="rejected"&&when(item)<=Date.now()).sort(byTime);
+  const n=confirmed.reduce((sum,item)=>sum+item.count,0);
   const detail=r.status==="rejected"?bi("已标为误识别，不计入异常次数。","Marked incorrect. Not counted as an incident."):
     r.kind==="strain"?urgentLine():r.gap?
     bi("与平常同段的示例记录相比间隔较长。请先核实设备和实际情况，缺少记录不等于没有发生。",
@@ -27232,9 +27267,11 @@ views.attention=state=>{
   page(bi("健康关注","Health attention"),`<section class="v-entry">
     <small>${safe(names[r.id])} · ${tickDate(r.day)} ${r.at} · ${sourceName(r)}</small>
     <h3>${healthLabel(r)} · ${careState(r)}</h3>
-    ${r.confirmed&&!r.gap&&n?`<p role="status">${bi(`已记录 · 当天${kindName(r.kind)} ${n} 次` ,`Recorded · ${n} occurrences that day`)}</p>`:""}
+    ${r.confirmed&&!r.gap&&n?`<p role="status">${bi(`已记录 · 当天${kindName(r.kind)} ${n} 次，最近一次 ${confirmed[0].at}`,
+      `Recorded · ${n} that day. Most recent: ${confirmed[0].at}`)}</p>`:""}
     ${r.observed?`<p>${safe(r.observed)}</p>`:""}
     <p class="v-danger">${detail}</p><small>${bi("示例提示，不是诊断。","Demo guidance, not a diagnosis.")}</small>
+    ${!r.gap&&r.status!=="rejected"?btn("supplement",bi("补充这次记录","Update this event"),'id="supplement"',"v-link"):""}
     ${unresolved(r)?`<div class="v-options">${!r.confirmed?`
       ${btn("careStatus",bi("确认并继续关注","Confirm & watch"),'data-care-status="watch"')}
       ${btn("careStatus",bi("误识别","False detection"),'data-care-status="rejected"')}
@@ -27277,6 +27314,9 @@ Object.assign(commands,{
     else redraw(b);
   },
   note(b,state){openPage("observation",{id:state.id,day:state.day,category:b.dataset.noteKind},b)},
+  supplement(b,{id,record}){
+    openPage("observation",{id,day:record.day,kind:record.kind,category:"health",incident:record},b);
+  },
   symptom(b,state){
     state.kind=b.dataset.symptom;
     for(const item of panel.querySelectorAll("[data-symptom]"))item.setAttribute("aria-pressed",String(item===b));
@@ -27295,7 +27335,7 @@ Object.assign(commands,{
 const scenarios={
   normal:["日常","Daily"],alert:["疑似呕吐","Possible vomiting"],gap:["饮水间隔","Drinking gap"],
   foodGap:["进食间隔","Meal gap"],trayGap:["进砂盆间隔","Litter gap"],
-  offline:["项圈离线","Offline"],stale:["上报过期","Stale"],empty:["暂无记录","Empty"]
+  offline:["项圈离线","Offline"],hold:["暂停上报","Hold signal"],stale:["上报过期","Stale"],empty:["暂无记录","Empty"]
 };
 const paired=()=>family().filter(id=>petProfile(id).collar);
 const hasPair=()=>new Set(paired().map(id=>petProfile(id).collar)).size>1;
@@ -27311,13 +27351,15 @@ views.household=state=>{
     ${ids.map(id=>row("pairing",`${safe(names[id])} · ${safe(petProfile(id).collar||bi("未绑定","Unlinked"))}`,
         signalCaption(live(id)),`data-bind="${id}"`,icon("pair"))).join("")}
     ${ids.length>1?`<p class="v-hint">${bi("共用喂食器 · 仅按猫的识别计次。","Shared feeder · Only confirmed meals count for each cat.")}</p>
-    ${!petProfile("a").collar?`<p>${bi("未归属的出粮","Unattributed feedings")} · ${["03:00","06:00","09:00"].filter(t=>t<=clockLabel(new Date())).join(" · ")||"—"}</p>`:""}`:""}
+    ${!petProfile("a").collar||scenarioOf("a")==="foodGap"?`<p>${bi("未归属的出粮","Unattributed feedings")} · ${["03:00","06:00","09:00"].filter(t=>t<=clockLabel(new Date())).join(" · ")||"—"}</p>`:""}`:""}
     ${btn("manage",bi("管理示例猫","Manage demo cats"),"","v-link")}
     ${who?`<div class="v-paper"><h3>${bi("切换试玩情境","Try a scenario")}</h3>
-    <p class="v-hint">${bi("只改变示例信号，不连接真实设备。","Demo readings only. No devices are connected.")}</p>
+    <p class="v-hint">${petProfile(who).collar?bi("只改变示例信号，不连接真实设备。","Demo readings only. No devices are connected."):
+      bi("请先为它绑定示例项圈。主人仍可记异常和行为。","Link a demo collar to try readings. You can still log your own observations.")}</p>
     ${ids.length>1?`<div class="v-line">${ids.map(id=>selectedButton("demoOwner",safe(names[id]),who===id,`data-demo-owner="${id}"`)).join("")}</div>`:""}
     <div class="v-options">${Object.entries(scenarios).map(([key,label])=>
-      selectedButton("scenario",bi(...label),scenarioOf(who)===key,`data-scenario="${key}"`)).join("")}</div></div>`:""}`);
+      selectedButton("scenario",bi(...label),scenarioOf(who)===key,
+        `data-scenario="${key}" ${!petProfile(who).collar?"disabled":""}`)).join("")}</div></div>`:""}`);
 };
 views.add=state=>{
   const available=Object.keys(originalNames).filter(id=>!names[id]&&!removed.has(id));
@@ -27334,7 +27376,7 @@ views.add=state=>{
       <button class="primary" id="joinDemo">${bi("加入小家","Join home")}</button></form>`);
   bindForm("joinSample",async form=>{
     const name=form.get("name").trim(),collar=form.get("collar");
-    if(!validLabel(name,12)||family().some(key=>canonical(names[key])===canonical(name)))
+    if(!validLabel(name,12)||nameTaken(name,id))
       return warn(bi("换一个不重复的名字吧。","Choose a unique name."));
     if(!await saveData({id,name,collar,addedDay:todayNumber()}))return;
     names[id]=name;
@@ -27353,6 +27395,19 @@ views.together=()=>{
 };
 
 const periods={day:["日","Day"],week:["周","Week"],month:["月","Month"],year:["年","Year"]};
+const seriesName=key=>key==="budget"?bi("时间分配","Time breakdown"):kindName(key);
+function budgetModel(id,day){
+  const today=todayNumber(),through=day===today?minuteOf(clockLabel(new Date())):1440;
+  const slots=[];
+  const timed=wallTime(day+1,0)-wallTime(day,0)===dayMs;
+  for(const r of records(id,day)){
+    if(!timed||!r.minutes||r.manual||r.kind==="none")continue;
+    const a=minuteOf(r.at),key=r.kind==="rest"?"resting":matchesSeries(r,"active")?"active":r.kind;
+    slots.push([a,a+r.minutes,key]);
+  }
+  return {start:day,through,period:day===today?"day":"yesterday",ranges:new Map(),notes:[],
+    observations:[{sample:timeLedger(slots,0,through),through}]};
+}
 function rangeStart(period,end){
   const [y,m]=dayParts(end);
   if(period==="year")return dayNumber(y,1);
@@ -27367,24 +27422,30 @@ function reportValueFor(rows,kind){
   return {n:matches.length,text:timesText(matches.length)};
 }
 views.readings=state=>{
-  const {id}=state,period=state.period??="day",kind=state.kind??="eat",end=todayNumber();
+  const {id}=state,period=state.period??="day",kind=state.kind??="eat";
+  const end=todayNumber()-(period==="day"&&state.previous?1:0);
+  const budget=period==="day"&&kind==="budget";
+  const model=currentPage().model=budget?budgetModel(id,end):null;
   const start=rangeStart(period,end),rows=[];
   for(let day=end;day>=start;day--){
     const data=records(id,day);
     rows.push({day,value:reportValueFor(data,kind)});
   }
   const peak=Math.max(1,...rows.map(r=>r.value?.n||0));
-  const series=[...routines,"active","rest",...samples];
+  const series=[...routines,"active","rest",...samples,...(period==="day"?["budget"]:[])];
   page(`${names[id]} · ${bi("报告","Reports")}`,
     `<div class="v-switch">${selectedButton("today",bi("今天","Today"),false)}${selectedButton("reports",bi("报告","Reports"),true)}</div>
     <div class="v-line">${Object.entries(periods).map(([key,label])=>selectedButton("period",bi(...label),key===period,`data-period="${key}"`)).join("")}</div>
-    <div class="v-line v-filters">${series.map(key=>selectedButton("series",kindName(key),kind===key,`data-series="${key}"`)).join("")}</div>
-    <p class="v-hint">${isoDay(start)} — ${isoDay(end)} · ${samples.includes(kind)?
+    <div class="v-line v-filters">${series.map(key=>selectedButton("series",seriesName(key),kind===key,`data-series="${key}"`)).join("")}</div>
+    ${period==="day"?`<div class="v-line">${btn("reportDay",state.previous?bi("回到今天","Today"):bi("看昨天","Yesterday"),
+      `data-report-day="${state.previous?"today":"yesterday"}"`,"v-link")}<small>${isoDay(end)}</small></div>`:""}
+    ${budget?dayBudget(model):`<p class="v-hint">${period==="day"?"":`${isoDay(start)} — ${isoDay(end)} · `}${samples.includes(kind)?
       bi("每天最近一次静息采样","Latest resting sample each day"):bi("按记录计次，不估算摄入量","Observed events, not intake")}</p>
     ${rows.map(({day,value})=>btn("drill",`<span>${tickDate(day)}</span>
       <i><i style="width:${(value?.n||0)/peak*100}%"></i></i><b>${value?.text||"—"}</b>${icon("right")}`,
       `data-report-row="${day}"`,"v-chart")).join("")}
-    <small>${bi("— 表示没有对应记录，并不代表没有发生。","A dash means no matching records, not that nothing happened.")}</small>`);
+    <small>${bi("— 表示没有对应记录，并不代表没有发生。","A dash means no matching records, not that nothing happened.")}</small>`}`);
+  if(budget)bindDayBudget(model,state);
 };
 
 function birthFor(id){
@@ -27491,6 +27552,7 @@ Object.assign(commands,{
   manage(b){openPage("pets",{},b)},
   demoOwner(b,state){state.id=b.dataset.demoOwner;redraw(b)},
   async scenario(b,{id}){
+    if(!petProfile(id).collar)return warn(bi("请先绑定示例项圈。","Link a demo collar first."));
     const situation=b.dataset.scenario,now=new Date();
     const observed=notes(id).filter(r=>!r.simulated||r.manual);
     const gap=gapSignal[situation];
@@ -27499,9 +27561,8 @@ Object.assign(commands,{
       observed.push({id,key:newID(),kind:gap?.concern||"vomit",day:todayNumber(time),
         at:clockLabel(time).slice(0,5),simulated:true,count:1,gap:gap?.kind,status:"check"});
     }
-    const cutoff=situation==="offline"?+now-3600000:situation==="stale"?+now-61000:null;
-    if(await saveData({...petProfile(id),situation,observed,signalUntil:cutoff,
-      lastSignal:cutoff?clockLabel(new Date(cutoff)):""}))redraw(b);
+    const cutoff=situation==="offline"?+now-3600000:situation==="stale"?+now-61000:situation==="hold"?+now:null;
+    if(await saveData({...petProfile(id),situation,observed,signalUntil:cutoff}))redraw(b);
   },
   selectDemo(b,state){state.id=b.dataset.demoCat;redraw(b)},
   pairing(b){openPage("bind",{id:b.dataset.bind,fixed:true},b)},
@@ -27514,7 +27575,12 @@ Object.assign(commands,{
       `${names.a} & ${names.b} · Paw taps (animated example)`)}))openPage("scrapbook",{id:"a",day},b);
   },
   reports(b,state){replacePage("readings",{id:state.id})},
-  period(b,state){state.period=b.dataset.period;redraw(b)},
+  period(b,state){
+    state.period=b.dataset.period;
+    if(state.period!=="day"&&state.kind==="budget")state.kind="active";
+    redraw(b);
+  },
+  reportDay(b,state){state.previous=b.dataset.reportDay==="yesterday";redraw(b)},
   series(b,state){state.kind=b.dataset.series;redraw(b)},
   drill(b,state){openLog(state.id,state.kind,b,Number(b.dataset.reportRow))},
   profile(b,state){openPage("profile",{id:state.id},b)},
@@ -27874,12 +27940,12 @@ views.atlas=state=>{
   state.section??="read";state.index??=0;
   state.id=atHome(state.id)?state.id:member();
   const section=state.section;
-  const id=state.id||"a";
+  const id=state.id||Object.keys(styles)[0];
   page(bi("小家图鉴","Field guide"),`<div class="atlas-wrap"><div class="leaf" id="spread">
     <div class="book-rubric"><b>${bi(...atlasTabs[section])}</b>${section==="read"?
       `<small>${bi("点开看动作","Tap to watch")}</small>`:""}</div>
     ${section!=="read"&&family().length>1?`<div class="v-line">${family().map(k=>selectedButton("atlasCat",safe(names[k]),k===id,`data-atlas-cat="${k}"`)).join("")}</div>`:""}
-    ${section==="collection"?collectionGrid(state):
+    ${section==="collection"?collectionGrid(state):!id?empty(bi("先添加一只示例猫。","Add a demo cat first.")):
       section==="stories"&&!state.id?empty(bi("添加示例猫后开始记录相遇。","Add a demo cat to keep stories.")):atlasGrid({...state,id})}
     </div><div class="side-tags">${Object.entries(atlasTabs).map(([key,label])=>
       btn("atlasTab",bi(...label),`data-atlas-tab="${key}" ${pressed(key===section)}`,"bookmark")).join("")}</div></div>`);
@@ -27977,7 +28043,7 @@ views.lesson=({id,key})=>{
     <small>${bi("原创动作短片 · 非监控录像","Animated example · not a camera recording")}</small>
     ${item.lesson?`<button class="v-link" data-practice="${item.lesson}">${icon("play")}${bi("相关动作示例","Related scene")}</button>`:""}
   </article>`);
-  mountReel(key,id||"a");
+  mountReel(key,id||Object.keys(styles)[0]);
 };
 Object.assign(commands,{
   atlasTab(b,state){state.section=b.dataset.atlasTab;state.index=0;redraw(b);flipPage($("spread"))},
@@ -28448,7 +28514,7 @@ const expertTopics={
   }
 };
 function answerQuestion(raw){
-  if(/尿不出|无尿|少尿|呼吸困难|呼吸费力|can't urinate|straining|difficulty breathing/i.test(raw))
+  if(/尿不出|无尿|少尿|呼吸困难|呼吸费力|can't urinate|can’t urinate|straining|difficulty breathing/i.test(raw))
     return bi("排尿困难、反复用力却少尿或无尿、呼吸费力都需要立即联系急诊兽医。不要等待设备提醒。",
       "Trouble urinating, repeated straining with little or no urine, or labored breathing needs emergency veterinary care now. Don’t wait for a device alert.");
   if(/呕吐|吐毛球|拉稀|不吃|不喝|便血|vomit|diarrh|hairball|not eating/i.test(raw))
@@ -28465,46 +28531,61 @@ function askExpert(state,text){
   $("expertReply").scrollIntoView({block:"nearest"});
 }
 function proposeTask(text,state){
-  const today=todayNumber(),date=milestoneDate(text,today);
+  const today=todayNumber();
+  const repeated=/每天|每日|every day|daily/i.test(text);
+  const date=milestoneDate(text,today);
+  if(repeated&&!date.token)date.day=today;
   if(date.day===null)return warn(bi("请说明哪一天，或将它写成无日期备忘。","Specify a date or save an undated note."));
-  const timeText=text.replace(date.token,"").replace(/提醒我|请|帮我|remind me(?: to)?/ig,"").trim();
+  const timeText=text.replace(date.token,"").replace(/每天|每日|every day|daily|提醒我|请|帮我|remind me(?: to)?/ig,"").trim();
   const stamp=milestoneTime(timeText);
   if(stamp.askTime)return warn(bi("请确认具体时间，例如 09:00。","Use a specific time, such as 09:00."));
   const title=stamp.rest.trim().replace(/^[，。:：, ]+|[。！!]+$/g,"");
   if(!title)return warn(bi("请写明需要做的事。","What should I remind you to do?"));
   const ids=family().filter(id=>petNames(id).some(alias=>canonical(text).includes(alias)));
+  if(!ids.length&&family().length>1&&/它|这只|那只|\b(him|her|this cat)\b/i.test(text))
+    return warn(bi("有几只猫在家，请写明名字或选择全家。","Please name the cat or specify the household."));
   const people=ids.length?ids:family();
-  const event=buildMoment(null,people,{title,day:date.day,time:stamp.time||"",allDay:!stamp.time,mark:"paw"});
+  if(repeated&&date.day===today&&stamp.time&&stamp.time<clockLabel(new Date()).slice(0,5))date.day++;
+  const event=buildMoment(null,people,{title,day:date.day,time:stamp.time||"",allDay:!stamp.time,
+    repeat:repeated?"daily":"none",mark:"paw"});
   event.via="assistant";
   const problem=momentProblem(people,event);
   if(problem)return warn(problem);
   if(sameMoment(people,event))return warn(bi("这件事已经在清单里。","That’s already on your list."));
   requestReview({title:bi("添加到待办？","Add to Tracker?"),subject:title,
-    detail:`${eventWhen(event)} · ${participantNames(people)}\n${syncDisclaimer()}`,
+    detail:`${eventWhen(event)} · ${participantNames(people)} · ${repeatLabel(event)}\n${syncDisclaimer()}`,
     danger:false,action:bi("确认添加","Add task")},async()=>{
       if(!await writeEventBatch(momentBatch(null,people,event)))return;
       restoreReview(false);
+      state.draft="";
       state.exchange={text,answer:bi(`已加入本机待办：${eventWhen(event)} · ${title}`,`Added locally: ${eventWhen(event)} · ${title}`)};
       redraw();
     });
 }
 views.advisor=state=>{
   const answer=state.exchange;
+  const priority=book.preferences.health&&family().flatMap(id=>pendingCare(id)).sort(careOrder)[0];
+  const due=book.preferences.clocks&&taskList("active").filter(task=>task.day<=todayNumber()).length;
   page(bi("小栗 · 养猫问答","Chestnut · Cat care"),`<div class="advisor-top">${spirit()}
     <p>${bi("今天想聊聊什么？","What’s on your mind?")}<small>${bi("本地示例问答 · 不替代兽医","On-device examples · not veterinary care")}</small></p></div>
-    ${row("tracker",bi("待办与备忘","Tracker"),bi("查看、改期或完成","Review, reschedule or complete"),'id="tracker"',icon("clock"))}
+    ${priority?row("alert",safe(names[priority.id])+" · "+healthLabel(priority),careState(priority),
+      `data-owner="${priority.id}" data-key="${priority.key}"`,notion("care")):""}
+    ${row("tracker",bi("待办与备忘","Tracker"),due?bi(`截至今天 · ${due} 件待办`,`${due} due by today`):
+      bi("查看、改期或完成","Review, reschedule or complete"),'id="tracker"',icon("clock"))}
     <div class="ask-topics">${Object.entries(expertTopics).map(([k,item])=>
       btn("expert",bi(...item.question),`data-ask="${k}"`,"v-option")).join("")}</div>
     ${answer?`<article class="v-paper" id="expertReply" role="status"><b>${safe(answer.text)}</b><p>${safe(answer.answer)}</p></article>`:""}
     <form id="expertForm" class="v-form"><label>${bi("问小栗，或添加一件待办","Ask or schedule a task")}
-      <textarea id="question" rows="2" maxlength="180" placeholder="${bi("明天早上九点提醒我换水","Remind me tomorrow at 9 am to change the water")}"></textarea></label>
+      <textarea id="question" rows="2" maxlength="180" placeholder="${bi("明天早上九点提醒我换水","Remind me tomorrow at 9 am to change the water")}">${safe(state.draft||"")}</textarea></label>
       <div class="v-line">${btn("memo",bi("写备忘","Note"))}<button id="send" class="v-stamp">${bi("发送","Send")}</button></div>
     </form>`);
+  $("question").oninput=()=>{state.draft=$("question").value};
   bindForm("expertForm",()=>{
     const text=$("question").value.trim();
     if(!text)return warn(bi("写一句想问的事。","Type a question first."));
     if(/提醒我|remind me/i.test(text)&&!/[?？]|不要|取消|别提醒|do not|don’t|don't|cancel/i.test(text))
       return proposeTask(text,state);
+    state.draft="";
     askExpert(state,text);
   });
 };
