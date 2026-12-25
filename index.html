@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta name="cat-build" content="8cf4f80dd81ab17b">
-<meta name="cat-demo" content="V2-P1">
+<meta name="cat-build" content="a6e7246869ae7383">
+<meta name="cat-demo" content="V2-P2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8dcac">
@@ -4340,8 +4340,7 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #sheet .gift-stage .puppet{position:static;width:68%;max-height:192px;height:auto;aspect-ratio:420/360}
 #sheet .v-pair .tiny-preview{background:none}
 #sheet .v-pair .tiny-preview svg{max-height:none}
-.gift-stage>.felt-piece{margin:16% 0 0 -14%;transform:rotate(-14deg)}
-.gift-stage>.felt-piece{height:45px}
+.gift-stage>.felt-piece{height:45px;margin:16% 0 0 -14%;transform:rotate(-14deg)}
 .v-surprise{width:100%;color:var(--accent)}
 .v-surprise .felt-piece{width:62px;height:53px}
 .v-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;margin:14px 0}
@@ -4387,6 +4386,47 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 @media(max-width:360px){
   #sheet .calendar-tools .v-link{font-size:.84rem;padding:4px}
   #sheet .calendar-tools .watch-select>span{display:none}
+}
+
+#sheet .mirror #portraitPreview.is-sculpting{
+  touch-action:none;cursor:ew-resize;outline:2px dashed var(--accent);outline-offset:2px
+}
+#fineTune{display:flex;margin-inline:auto}
+#fineTune::after{content:"＋";font-weight:700}
+#fineTune[aria-expanded=true]::after{content:"−"}
+#sheet[data-page=lookbook]:has(#fineTune[aria-expanded=true]) #partChoices{display:none}
+#sheet[data-page=lookbook]:has(#fineTune[aria-expanded=true]) .mirror small{display:none}
+#fineControls,#placementControls:not(:empty){padding:10px 12px;border-radius:16px;background:var(--fleece),#ead6ad55}
+#fineControls output{display:block;text-align:center;color:var(--accent);font-weight:650;margin-bottom:8px}
+#fineControls button,.layout-tools button{flex:1;padding-inline:5px;font-size:.88rem}
+.v-voice{font-size:.95rem;line-height:1.55;color:#513827}
+#sheet .companion .pasteboard.arranged{
+  display:block;isolation:isolate;aspect-ratio:1.37;width:100%;position:relative;overflow:hidden;
+  margin-block:8px;border-radius:13px;background:var(--linen),#f2dfbb;box-shadow:inset 0 0 0 1px #93663b32
+}
+#sheet .companion .pasteboard.arranged:empty{display:none}
+#sheet .pasteboard.arranged [data-cut]{position:absolute;right:auto;bottom:auto;user-select:none;margin:0}
+#sheet .pasteboard.arranged [data-print]{width:45%;padding:1.5% 1.5% 4%}
+#sheet .pasteboard.arranged .paper-sticker{width:21%}
+.pasteboard.arranged .paper-sticker svg{width:100%;height:auto}
+#collagePreview [data-cut]{cursor:move;touch-action:none;-webkit-touch-callout:none}
+#collagePreview [data-cut]>*{pointer-events:none}
+#collagePreview [data-cut].picked{outline:2px dashed #195a42;outline-offset:2px}
+.layout-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
+.layout-tools button{border-radius:10px;background:#fff9e9}
+@media(max-height:730px) and (orientation:portrait){
+  #sheet[data-page=lookbook] .mirror #portraitPreview{height:min(23dvh,153px);margin-block:3px}
+  #sheet .v-today .life-figure{height:clamp(94px,16dvh,109px)}
+  #sheet[data-page=overview] #panel{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+  #sheet .v-today :is(.v-meals,.v-switch,#v2Summary){margin-block:7px}
+  #sheet .day-art .crayon{height:clamp(98px,16dvh,126px)}
+  #sheet .leaf h3{margin-block:6px}
+  #sheet .day-art figcaption{margin-block:0}
+  #sheet[data-page=collage] #collagePreview .pasteboard.arranged{width:min(100%,38dvh);margin-inline:auto}
+}
+@media(orientation:landscape) and (max-height:530px){
+  #sheet .mirror #portraitPreview{height:143px}
+  #collagePreview .pasteboard.arranged{max-width:340px;margin-inline:auto}
 }
 
 </style>
@@ -27353,16 +27393,27 @@ function birthFor(id){
 }
 function fileSamples(id){
   const day=petProfile(id).sampleDate??todayNumber();
-  return {
-    annual:{type:"visit",label:bi("年度体检","Annual checkup"),date:day-7,
+  const context=`出生日期：2022-04-18\n复诊日期：${isoDay(day+5)}`;
+  const examples={
+    annual:{type:"visit",label:bi("年度体检","Annual checkup"),text:`检查日期：${isoDay(day-7)}\n${context}`,
       note:bi("体检已完成，留意口腔护理。","Checkup complete. Keep up dental care.")},
-    shot:{type:"vaccine",label:bi("疫苗接种","Vaccination"),date:day-15,
+    shot:{type:"vaccine",label:bi("疫苗接种","Vaccination"),text:`接种日期：${isoDay(day-15)}\n${context}`,
       note:bi("已完成本次接种。","Vaccination recorded.")},
-    unknown:{type:"lab",label:bi("化验单","Lab work"),date:null,
+    unknown:{type:"lab",label:bi("化验单","Lab work"),text:`检查日期：不详\n${context}`,
       note:bi("未找到明确的检查日期。","No clear examination date found.")},
-    multiple:{type:"visit",label:bi("口腔就诊","Dental visit"),date:null,candidates:[day-9,day-8],
+    multiple:{type:"visit",label:bi("口腔就诊","Dental visit"),
+      text:`就诊日期：${isoDay(day-9)}\n就诊日期：${isoDay(day-8)}\n${context}`,
       note:bi("有两个候选日期，请核对。","Two possible dates. Confirm one if known.")}
   };
+  for(const file of Object.values(examples)){
+    const parsed=extractFields(file.text);
+    file.date=parsed.visitDay;
+    if(parsed.conflicts){
+      const dates=file.text.split("\n").map(line=>extractFields(line).visitDay);
+      file.candidates=[...new Set(dates.filter(Number.isInteger))];
+    }
+  }
+  return examples;
 }
 const fileTypes={visit:["就诊报告","Visit"],lab:["化验单","Lab"],vaccine:["疫苗记录","Vaccine"],adoption:["领养资料","Adoption"],other:["其他","Other"]};
 function medicalItems(id){
@@ -27400,6 +27451,7 @@ views.basics=({id})=>{
     if(error)return warn(error);
     const update={...p,name,breed};
     if(birth){update.manualAge={kind:"date",birth};update.ageChoice="manual"}
+    else if(p.manualAge){delete update.manualAge;delete update.ageChoice}
     if(await saveLook(update,wardrobe,$("archiveError")))back();
   });
 };
@@ -27413,11 +27465,13 @@ views.file=views.profile;
 views.import=views.documents;
 views.medical=({id,key})=>{
   const p=petProfile(id),file={...fileSamples(id)[key],...p.healthFiles?.[key]};
-  page(file.label,`<p class="v-hint">${bi("AI 提取 · 预设示例","AI extraction · preset demo")}</p>
+  const field=key==="shot"?bi("接种日期","Vaccination date"):key==="multiple"?bi("就诊日期","Visit date"):bi("检查日期","Exam date");
+  page(file.label,`<p class="v-hint">${bi("示例报告 · 仅在本机识别明确标注的日期","Sample report · only labeled dates are read, on this device")}</p>
     <form class="v-form" id="healthForm">
     <label>${bi("资料类型","Document type")}<select name="category" id="medicalType">${Object.entries(fileTypes).map(([k,title])=>
       `<option value="${k}" ${k===file.type?"selected":""}>${bi(...title)}</option>`).join("")}</select></label>
-    <p>${medicalDate(file)} · ${file.note}</p>
+    <p id="extracted">${field} · ${medicalDate(file)}</p>
+    <small>${file.candidates&&file.date!=null?bi("主人已核对","Confirmed by you"):file.note}</small>
     ${file.candidates?`<label>${bi("报告内的候选日期","Dates found in this report")}<select id="candidateDate" name="candidate">
       <option value="">${bi("日期待确认","Not sure")}</option>${file.candidates.map(day=>`<option value="${day}" ${day===file.date?"selected":""}>${isoDay(day)}</option>`).join("")}</select></label>`:""}
     <label>${bi("备忘","Memo")}<textarea id="fileMemo" name="memo" rows="3" maxlength="240" placeholder="${bi("例如：下个月复诊","For example, follow up next month")}">${safe(file.memo||"")}</textarea></label>
@@ -27512,14 +27566,26 @@ function milestones(id){
   if(id==="a")list.push(["arrival",parseDay("2022-07-30"),bi("到家的第一天","Coming home"),"arrival"]);
   return list.filter(([,day])=>day!==null&&day<=todayNumber()).sort((a,b)=>a[1]-b[1]);
 }
-function dailyPicture(id,day){
+function dailyPictures(id,day){
   const special=milestones(id).find(m=>m[1]===day);
-  if(special)return {art:special[3],caption:special[2]};
-  const drawings={eat:"bowl",drink:"water",walk:"race",groom:"groom",play:"ball",rest:"lie",jump:"jump",
-    tail:"tail",rub:"post",roll:"roll",sit:"sun"};
-  const latest=records(id,day).find(r=>drawings[r.kind]);
-  if(!latest)return null;
-  return {art:drawings[latest.kind],caption:`${latest.at} · ${description(latest)}`,key:latest.key};
+  if(special)return [{art:special[3],caption:special[2],key:special[0]}];
+  const pictures=[],seen=new Set();
+  for(const record of records(id,day)){
+    const {kind,at,key}=record,topic={walk:"active",tail:"flick",rest:"resting"}[kind]||kind;
+    const moment=littleMoments[topic];
+    if(!moment||seen.has(at))continue;
+    seen.add(at);
+    const [art,lines]=moment;
+    const words=bi(...lines[Math.abs(day+Math.floor(seconds(at)/60))%lines.length]);
+    pictures.push({art,caption:`${at} · ${description(record)}`,words,key});
+  }
+  return pictures;
+}
+function pictureFor(id,day){
+  const candidates=dailyPictures(id,day);
+  const prior=journal()[day]?.pictures?.[id];
+  const picture=candidates.find(c=>c.key===prior?.key)||(!candidates.length&&day<todayNumber()-365?prior:null)||candidates[0];
+  return {picture,candidates};
 }
 function flipPage(el,direction=1){
   if(motion.matches)return;
@@ -27544,15 +27610,19 @@ function journalContributors(entry){
   return (entry.ids||[]).filter(atHome).map(id=>`<span data-contributor="${id}">${safe(names[id])}</span>`).join(" · ");
 }
 function pageArtFor(id,day){
-  const picture=journal()[day]?.pictures?.[id]||dailyPicture(id,day);
+  const {picture,candidates}=pictureFor(id,day);
   return picture?`<figure>${bookArt(id,picture.art)}
-    <figcaption>${safe(names[id])} · ${safe(picture.caption)}</figcaption></figure>`:
+    <figcaption>${safe(names[id])} · ${safe(picture.caption)}</figcaption>
+    ${picture.words?`<p class="v-voice">${safe(picture.words)}</p>`:""}</figure>
+    ${candidates.length>1?`<div class="v-line"><small>${bi("本地插画示例","Local illustration")}</small>
+      ${btn("otherMoment",bi("换个瞬间","Another moment"),'id="otherMoment"',"v-link")}</div>`:""}`:
     empty(bi("这天没有可靠的动作记录，留一块地方给你。","No observed moment for this date. This space is yours."));
 }
 function decorateArt(draft){
+  if(draft.layout)return freeBoard(draft);
   const photos=(draft.photos||[]).map(i=>`<figure data-print="${i}">
     <img src="${roomExamples[i]}" alt="${bi("示例房间","Demo room")} ${i+1}"></figure>`).join("");
-  const stamp=draft.sticker?fabric(draft.sticker==="mouse"?"mouse":"pin-"+draft.sticker):"";
+  const stamp=draft.sticker?fabric(stickerArt(draft.sticker)):"";
   return `<div class="pasteboard" data-trim="${draft.frame||"none"}" data-tape="${draft.tape||"none"}">
     ${photos}${stamp?`<span class="paper-sticker">${stamp}</span>`:""}</div>`;
 }
@@ -27625,7 +27695,7 @@ const pasteChoices={
 function collageTools(draft){
   const group={sticker:bi("贴纸","Stickers"),tape:bi("胶带","Tape"),frame:bi("相框","Frames")};
   const options={...pasteChoices.sticker};
-  if(household().gifts?.mouse)options.mouse=["小耗子","Mouse"];
+  for(const key of Object.keys(earned()))options[key]=finds[key].label;
   return Object.entries({...pasteChoices,sticker:options}).map(([name,choices])=>
     `<fieldset><legend>${group[name]}</legend><div class="v-line">${Object.entries(choices).map(([key,label])=>
       selectedButton("decorateItem",bi(...label),key===(draft[name]||"none"),`data-${name}="${key}" data-layer="${name}"`)).join("")}</div></fieldset>`).join("");
@@ -27636,14 +27706,16 @@ views.collage=state=>{
   page(bi("装饰这一页","Decorate this page"),`<form id="collageForm" class="v-form">
     <label>${bi("想留下的话","A few words")}<textarea id="journalText" maxlength="320" rows="2">${safe(draft.text||"")}</textarea></label>
     <div id="collagePreview">${decorateArt(draft)}</div>
+    <div id="placementControls"></div>
     <fieldset><legend>${bi("示例照片 · 选一张或拼两张","Sample photos · Choose one or two")}</legend>
     <div class="photo-strip">${roomExamples.map((src,i)=>btn("pickPrint",`<img src="${src}" alt="${bi("房间示例","Room sample")} ${i+1}">`,
       `data-photo="${i}" ${pressed(draft.photos.includes(i))}`)).join("")}</div></fieldset>
     ${collageTools(draft)}
     <button class="primary" id="saveCollage">${bi("保存这一页","Save page")}</button></form>`);
+  bindPaste(state);
   bindForm("collageForm",async()=>{
-    draft.text=$("journalText").value.trim();
-    if(await writePage(state.day,draft))back();
+    state.draft.text=$("journalText").value.trim();
+    if(await writePage(state.day,state.draft))back();
   });
 };
 async function writePage(day,changes){
@@ -27653,6 +27725,7 @@ async function writePage(day,changes){
 function updateCollage(state){
   currentPage().dirty=true;
   $("collagePreview").innerHTML=decorateArt(state.draft);
+  renderPasteControls(state);
 }
 views.stickers=state=>{
   const day=state.day,from=startOfMonth(day),to=lastOfMonth(day),today=todayNumber();
@@ -27702,11 +27775,20 @@ Object.assign(commands,{
     const stamped=entry.stamped||day===todayNumber();
     const ids=[...new Set([...(entry.ids||[]),id])];
     const pictures={...entry.pictures};
-    const selected=dailyPicture(id,day);
-    if(selected&&!pictures[id])pictures[id]=selected;
+    const selected=pictureFor(id,day).picture;
+    if(selected)pictures[id]=selected;
     if(await writePage(day,{ids,mood,stamped,pictures})){
       state.message=stamped?bi("盖好啦。今天只算一次。","Stamped! One day, one stamp."):bi("已补写这一页。","Past page saved.");
       redraw(b);
+    }
+  },
+  async otherMoment(b,state){
+    const {id,day}=state,{picture,candidates}=pictureFor(id,day);
+    if(candidates.length<2)return;
+    const next=candidates[(candidates.indexOf(picture)+1)%candidates.length];
+    if(await writePage(day,{pictures:{...journal()[day]?.pictures,[id]:next}})){
+      delete state.message;
+      redraw(b);flipPage($("journalPage"));
     }
   },
   monthBook(b,state){openPage("stickers",{id:state.id||member(),day:Math.min(todayNumber(),state.day)},b)},
@@ -27714,12 +27796,14 @@ Object.assign(commands,{
   bookmark(b,state){replacePage("scrapbook",{id:state.id,day:Number(b.dataset.day)})},
   decorate(b,state){openPage("collage",{day:state.day},b)},
   pickPrint(b,state){
+    snapshotPaste(state);
     const i=Number(b.dataset.photo),photos=state.draft.photos;
     if(photos.includes(i))photos.splice(photos.indexOf(i),1);else photos.push(i);
     b.setAttribute("aria-pressed",String(photos.includes(i)));
     updateCollage(state);
   },
   decorateItem(b,state){
+    snapshotPaste(state);
     const layer=b.dataset.layer;
     state.draft[layer]=b.dataset[layer]==="none"?null:b.dataset[layer];
     for(const btn of b.parentElement.children)btn.setAttribute("aria-pressed",String(btn===b));
@@ -28096,6 +28180,7 @@ function renderLook(state){
   for(const b of panel.querySelectorAll("[data-part]"))b.setAttribute("aria-pressed",String(b.dataset.part===part));
   $("undoLook").disabled=!state.history.length;
   currentPage().dirty=!sameData(pet,styles[id]);
+  renderFineControls(state);
 }
 function previewLook(state,changes){
   state.history.push(state.pet);
@@ -28109,12 +28194,16 @@ views.lookbook=state=>{
     <small>${bi("点小像选部件 · 不改变穿搭","Tap a feature · Outfits stay as they are")}</small></div>
     <div class="v-line part-nav">${Object.entries(lookParts).map(([k,label])=>selectedButton("part",bi(...label),false,`data-part="${k}"`)).join("")}</div>
     <div id="partChoices"></div><div id="dyes"></div>
+    ${btn("fine",bi("精细调整","Fine tune"),'id="fineTune" aria-controls="fineControls"',"v-link")}
+    <div id="fineControls" hidden></div>
     <div class="v-line">${btn("undoLook",bi("撤销","Undo"),'id="undoLook"',"v-link")}
       ${btn("resetLook",bi("还原原貌","Original look"),"","v-link")}
       ${btn("cancelLook",bi("取消","Cancel"),'id="cancelLook"',"v-link")}</div>
     ${btn("saveLook",bi("保存外观","Save look"),'id="saveLook"',"primary")}`);
   renderLook(state);
+  bindFineDrag(state);
   $("portraitPreview").onclick=e=>{
+    if(state.fine)return;
     const box=e.currentTarget.getBoundingClientRect(),y=(e.clientY-box.top)/box.height,x=(e.clientX-box.left)/box.width;
     state.part=!e.detail?"face":y<.36?"ears":y<.62&&x>.2&&x<.8?"eyes":y<.82&&Math.abs(x-.5)<.15?"nose":"face";
     renderLook(state);
@@ -28155,7 +28244,7 @@ Object.assign(commands,{
   part(b,state){state.part=b.dataset.part;renderLook(state)},
   preset(b,state){
     previewLook(state,presets[state.part][Number(b.dataset.preset)][2]);
-    $(`partChoices`).children[Number(b.dataset.preset)].focus({preventScroll:true});
+    $("partChoices").children[Number(b.dataset.preset)].focus({preventScroll:true});
   },
   dye(b,state){
     const color=b.dataset.dye;
@@ -28420,6 +28509,195 @@ views.advisor=state=>{
   });
 };
 commands.expert=(b,state)=>askExpert(state,bi(...expertTopics[b.dataset.ask].question));
+
+// Capture the gesture on a stable surface, not on the artwork being redrawn.
+function dragEdit(surface,start){
+  let drag=null;
+  surface.addEventListener("pointerdown",e=>{
+    if(!e.isPrimary||e.button!==0||drag)return;
+    const edit=start(e);
+    if(!edit)return;
+    surface.setPointerCapture(e.pointerId);
+    drag={edit,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+  });
+  surface.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const x=e.clientX-drag.x,y=e.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(x,y)<4)return;
+    drag.moved=true;
+    drag.edit.move(x,y);
+  });
+  const finish=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const {edit,moved}=drag;
+    drag=null;
+    if(moved)edit.finish(e.type!=="pointerup");
+  };
+  for(const type of ["pointercancel","lostpointercapture","pointerup"])surface.addEventListener(type,finish);
+}
+const fineParts={
+  face:["faceWidth",.88,1.12,"脸宽","Width"],eyes:["eyeScale",.82,1.2,"眼睛大小","Eye size"],
+  ears:["earScale",.78,1.17,"耳朵高度","Ear height"],nose:["noseScale",.82,1.16,"鼻口大小","Muzzle size"],
+  coat:["fur",0,1,"毛长","Fur length"]
+};
+function fineChanges(pet,part,dx,dy){
+  const [key,low,high]=fineParts[part];
+  const horizontal=part==="face"?dx:Math.abs(dx)>Math.abs(dy)?dx:-dy;
+  const value=(pet.shape[key]??1)+horizontal*(high-low);
+  const changes={[key]:roundArt(clamp(value,low,high))};
+  if(part==="face")changes.roundness=roundArt(clamp(pet.shape.roundness+dy,0,1));
+  return changes;
+}
+function renderFineControls(state){
+  const {fine,part,pet}=state,wrap=$("fineControls");
+  $("fineTune").setAttribute("aria-expanded",String(!!fine));
+  $("fineTune").textContent=fine?bi("收起精调","Done tuning"):bi("精细调整","Fine tune");
+  $("portraitPreview").classList.toggle("is-sculpting",!!fine);
+  wrap.hidden=!fine;
+  if(!fine)return;
+  const [key,,,zh,en]=fineParts[part];
+  const line=`${bi(zh,en)} ${Math.round((pet.shape[key]??1)*100)}%`;
+  const face=part==="face";
+  wrap.innerHTML=`<p class="v-hint">${face?
+    bi("拖小像：左右改脸宽，上下改圆润度。","Drag sideways for width, up or down for roundness."):
+    bi("在小像上向右拖放大，向左拖缩小。","Drag right to enlarge, left to shrink.")}</p>
+    <output id="fineValue">${line}${face?` · ${bi("圆润","Roundness")} ${Math.round(pet.shape.roundness*100)}%`:""}</output>
+    <div class="v-line">${btn("nudge",bi("小一点","Smaller"),'data-nudge="less"')}
+    ${btn("nudge",bi("大一点","Larger"),'data-nudge="more"')}
+    ${face?btn("nudge",bi("清秀些","Leaner"),'data-nudge="lean"')+btn("nudge",bi("圆一点","Rounder"),'data-nudge="round"'):""}</div>`;
+}
+function bindFineDrag(state){
+  const target=$("portraitPreview");
+  dragEdit(target,()=>{
+    if(!state.fine)return;
+    const before=state.pet,width=target.clientWidth;
+    return {
+      move(x,y){
+        state.pet=lookChanges(before,fineChanges(before,state.part,x/width*1.7,y/width*1.5));
+        target.innerHTML=portraitArt(state.id,state.pet);
+        renderFineControls(state);
+      },
+      finish(cancel){
+        if(cancel)state.pet=before;
+        else if(!sameData(before,state.pet))state.history.push(before);
+        renderLook(state);
+      }
+    };
+  });
+}
+const stickerArt=key=>finds[key]?.art||`pin-${key}`;
+function layers(draft){
+  const keys=draft.photos.map(i=>"photo"+i);
+  if(draft.sticker)keys.push("sticker");
+  return keys;
+}
+function defaultCut(key){
+  const [x,y,angle,z]={photo0:[30,41,-6,1],photo1:[66,56,6,2],sticker:[59,72,5,3]}[key];
+  return {x,y,angle,z,size:1};
+}
+const cutTitle=key=>key==="sticker"?bi("贴纸","Sticker"):bi(`照片 ${Number(key.at(-1))+1}`,`Photo ${Number(key.at(-1))+1}`);
+const cutStyle=cut=>`left:${cut.x}%;top:${cut.y}%;z-index:${cut.z};transform:translate(-50%,-50%) rotate(${cut.angle}deg) scale(${cut.size})`;
+const getCut=(draft,key)=>draft.layout?.[key]||defaultCut(key);
+function freeBoard(draft){
+  return `<div class="pasteboard arranged" data-trim="${draft.frame||"none"}" data-tape="${draft.tape||"none"}">${
+    layers(draft).map(key=>{
+      const attr=`data-cut="${key}" style="${cutStyle(getCut(draft,key))}"`;
+      if(key==="sticker")return `<span class="paper-sticker" ${attr}>${fabric(stickerArt(draft.sticker))}</span>`;
+      const n=Number(key.at(-1));
+      return `<figure ${attr} data-print="${n}"><img src="${roomExamples[n]}" alt="${cutTitle(key)}" draggable="false"></figure>`;
+    }).join("")}</div>`;
+}
+function snapshotPaste(state){
+  state.stack??=[];
+  state.stack.push(structuredClone(state.draft));
+  if(state.stack.length>40)state.stack.shift();
+}
+function renderPasteControls(state){
+  const {draft}=state,keys=layers(draft);
+  if(!keys.includes(state.pick))state.pick=keys[0];
+  const tools={left:["左移","Left"],right:["右移","Right"],up:["上移","Up"],down:["下移","Down"],
+    shrink:["缩小","Smaller"],grow:["放大","Larger"],turn:["旋转","Turn"],front:["置顶","Front"],reset:["复位","Reset"]};
+  $("placementControls").innerHTML=`<div class="v-line">
+    ${btn("arrange",draft.layout?bi("模板排版","Use template"):bi("自由摆放","Arrange freely"),`id="arrange" ${keys.length?"":"disabled"}`)}
+    ${btn("undoPaste",bi("撤销上一步","Undo"),`id="undoPaste" ${state.stack?.length?"":"disabled"}`,"v-link")}</div>
+    ${draft.layout&&keys.length?`<p class="v-hint">${bi("拖动画面中的照片或贴纸，也可以用下方按钮。","Drag an item or use the controls below.")}</p>
+    <div class="v-line">${keys.map(k=>selectedButton("pickCut",cutTitle(k),k===state.pick,`data-pick-cut="${k}"`)).join("")}</div>
+    <div class="layout-tools">${Object.entries(tools).map(([k,t])=>btn("cutTool",bi(...t),`data-tool="${k}"`)).join("")}</div>`:""}`;
+  for(const el of panel.querySelectorAll("[data-cut]"))el.classList.toggle("picked",el.dataset.cut===state.pick);
+}
+function offsetCut(cut,x,y){
+  return {...cut,x:roundArt(clamp(cut.x+x,14,86)),y:roundArt(clamp(cut.y+y,15,85))};
+}
+function bindPaste(state){
+  const preview=$("collagePreview");
+  renderPasteControls(state);
+  dragEdit(preview,e=>{
+    const node=e.target.closest("[data-cut]");
+    if(!node)return;
+    const key=state.pick=node.dataset.cut;
+    const board=node.parentElement.getBoundingClientRect(),origin=getCut(state.draft,key);
+    let value=origin;
+    renderPasteControls(state);
+    return {
+      move(dx,dy){
+        value=offsetCut(origin,dx/board.width*100,dy/board.height*100);
+        node.style.cssText=cutStyle(value);
+      },
+      finish(cancel){
+        if(cancel){node.style.cssText=cutStyle(origin);return}
+        snapshotPaste(state);
+        state.draft.layout[key]=value;
+        updateCollage(state);
+      }
+    };
+  });
+}
+Object.assign(commands,{
+  fine(b,state){
+    state.fine=!state.fine;renderFineControls(state);
+    if(state.fine)modal.scrollTop=0;
+  },
+  nudge(b,state){
+    const dir=b.dataset.nudge;
+    const dx=dir==="less"?-.07:dir==="more"?.07:0,dy=dir==="lean"?-.07:dir==="round"?.07:0;
+    previewLook(state,fineChanges(state.pet,state.part,dx,dy));
+    panel.querySelector(`[data-nudge="${dir}"]`).focus({preventScroll:true});
+  },
+  arrange(b,state){
+    snapshotPaste(state);
+    state.draft.layout=state.draft.layout?null:{};
+    updateCollage(state);
+  },
+  undoPaste(b,state){
+    state.draft=state.stack.pop();
+    for(const control of panel.querySelectorAll("[data-photo],[data-layer]")){
+      const {layer,photo}=control.dataset;
+      const picked=layer?(state.draft[layer]||"none")===control.dataset[layer]:state.draft.photos.includes(+photo);
+      control.setAttribute("aria-pressed",String(picked));
+    }
+    updateCollage(state);
+  },
+  pickCut(b,state){state.pick=b.dataset.pickCut;renderPasteControls(state)},
+  cutTool(b,state){
+    const {draft,pick}=state,key=b.dataset.tool;
+    const previous=getCut(draft,pick);
+    snapshotPaste(state);
+    const offset={left:[-4,0],right:[4,0],up:[0,-4],down:[0,4]}[key];
+    let next={...previous};
+    if(offset)next=offsetCut(previous,...offset);
+    if(key==="turn")next.angle=(previous.angle+15)%360;
+    if(key==="front"){
+      const order=layers(draft).filter(k=>k!==pick).sort((a,b)=>getCut(draft,a).z-getCut(draft,b).z);
+      order.forEach((k,i)=>{draft.layout[k]={...getCut(draft,k),z:i+1}});
+      next.z=order.length+1;
+    }
+    if(key==="grow"||key==="shrink")next.size=roundArt(clamp(previous.size+(key==="grow"?.1:-.1),.5,1.55));
+    if(key==="reset")next=defaultCut(pick);
+    draft.layout[pick]=next;
+    updateCollage(state);
+    panel.querySelector(`[data-tool="${key}"]`).focus({preventScroll:true});
+  }
+});
 
 return {views,install,action,strip,readings,selection,menu,tick,indicators,decorateRoom,
   taskHeading,calendarTools,emptyDay,leadField,bindLead,decorateTask,taskBatch};
