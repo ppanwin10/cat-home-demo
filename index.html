@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta name="cat-build" content="388dd1890d8d9201">
+<meta name="cat-build" content="30d1d21671d0580f">
 <meta name="cat-demo" content="V2-P2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4081,15 +4081,50 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
 
 /* Keep the original paper, stitched icons, portrait stage and room controls. */
 #home #petMenu{
-  flex-wrap:wrap;justify-content:center;max-width:min(19rem,calc(100% - 22px));gap:3px 8px;
-  padding:6px 10px;background:var(--fleece),#fff7e4
+  flex-flow:row wrap;justify-content:center;width:min(19rem,calc(100% - 22px));max-width:calc(100% - 22px);
+  gap:4px 7px;padding:9px 10px 11px;background:var(--fleece),#fff7e4;border-radius:23px;
+  box-shadow:var(--lift);outline:1px dashed #a48654a1;outline-offset:-5px
 }
-#home .v-menu-caption{width:100%;text-align:center;font-size:.84rem;color:var(--ink);overflow-wrap:anywhere;line-height:1.35}
+#home:not(.replay):has(#petMenu:not([hidden])) #words .speech{visibility:hidden!important}
+#home .v-menu-caption,#petMenu [data-today-summary]{width:100%;text-align:center;font-size:.82rem;color:var(--ink);overflow-wrap:anywhere;line-height:1.3}
+#home .v-menu-caption{font-size:.78rem;margin-bottom:2px}
+#petMenu [data-today-summary][data-urgent]{color:#92391e}
+#petMenu .v-reaction{
+  display:flex;width:100%;align-items:center;gap:6px;line-height:1.3;padding:0 5px 6px;
+  border-bottom:1px dashed #98754d80
+}
+.reaction-face{width:36px;flex:none;rotate:-9deg}
+.reaction-face svg{width:100%;display:block}
+.reaction-name{flex:1;min-width:0;font-size:.78rem;text-align:start;color:var(--ink);overflow-wrap:anywhere}
+.reaction-name b{display:block;font-size:.97rem;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#petMenu .reply-balloon{
+  position:relative;max-width:56%;padding:7px 12px;border-radius:15px 15px 15px 4px;
+  background:var(--spruce);color:var(--milk);font-size:.89rem;font-weight:650;overflow-wrap:anywhere
+}
+#petMenu .reply-balloon::before{content:"";position:absolute;left:-5px;bottom:0;border:5px solid transparent;border-bottom-color:#225743}
+#home #petMenu[role=group] button{min-height:44px;padding-inline:10px;font-size:var(--label)}
+#home #petMenu[role=group] button .ico{width:1.12em;height:1.12em}
 #home #petMenu button[data-profile]{
-  background:linear-gradient(#28654f,#184e3c);color:#fff;text-shadow:none;padding-inline:14px
+  background:var(--spruce);color:#fff;text-shadow:none
 }
 #home #petMenu button[data-profile]::after{background:none}
-#home #petMenu .v-correct{color:var(--accent)}
+#home #petMenu :is(.v-correct,.v-journal){color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes peek-in{from{opacity:0;transform:translateY(4px) scale(.89)}to{opacity:1;transform:none}}
+  @keyframes paw-nod{0%,100%{transform:none}45%{transform:rotate(16deg) translateY(-3px)}}
+  #petMenu .reply-balloon{animation:peek-in .21s .075s var(--arrive) both;transform-origin:bottom left}
+  #petMenu .reaction-face{animation:paw-nod .54s ease-in-out}
+}
+@media(max-width:370px),(max-height:450px){
+  #home #petMenu.tight{gap:3px 5px}
+  #home #petMenu.tight button{padding-inline:7px;font-size:.89rem}
+  #home #petMenu.tight :is(.v-correct,.v-journal) .ico{display:none}
+}
+@media(orientation:portrait) and (max-height:740px){
+  #home #petMenu.tight{gap:2px 5px;padding:7px 9px 9px}
+  #petMenu .v-reaction{padding-bottom:2px}
+  #home[data-single=true] #petMenu.tight{max-width:calc(100% - var(--tag) - var(--edge) - 18px)}
+}
 #home #careFlag{
   position:absolute;z-index:3;top:var(--inset-top);left:var(--edge);
   width:min(32rem,calc(100% - 2 * var(--edge) - 62px));
@@ -4194,7 +4229,6 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .v-personal{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #sheet .v-personal>.v-row{flex:1 1 11rem;border:0;background:var(--fleece),#e4edd3;border-radius:17px;padding:7px 11px}
-.v-personal>.v-link{margin-inline:auto}
 #sheet:is([data-page=scrapbook],[data-page=atlas],[data-page=lesson],[data-page=discoveryPage],[data-page=bookmarks]){
   --g:12px;--page-ink:#513827;width:min(97vw,570px);max-width:97vw;max-height:calc(100dvh - 2 * var(--inset-top));
   inset:0;margin:auto;height:fit-content;background:var(--spruce);border:2px solid #25553f;
@@ -4224,7 +4258,7 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .book-links,.book-rubric{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 #sheet .book-links,#sheet .book-links button,#sheet[data-page=scrapbook] [data-step="0"]{color:#ffefcd}
 .book-links{padding-inline:6px;font-size:.9rem}
-.book-rubric{padding:8px 0;border-bottom:2px solid #ad714a60;margin-bottom:12px}
+.book-rubric{padding:3px 0;border-bottom:2px solid #ad714a60;margin-bottom:9px}
 .book-rubric b{font-size:1.17rem}
 .leaf .v-date{margin:0}
 .leaf time,.journal-hand,.leaf figcaption{
@@ -4279,8 +4313,15 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .photo-strip button{padding:4px}
 .photo-strip img{border-radius:12px;aspect-ratio:1.8;object-fit:cover}
 .photo-strip [aria-pressed=true]{outline:3px solid var(--accent)}
+.season-pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.season-pins .v-option,.pin-receipt{display:flex;align-items:center;justify-content:start;gap:7px;text-align:start;padding:8px;font-size:.9rem}
+.season-pins svg,.pin-receipt svg{width:38px;height:38px;flex:none;rotate:-8deg}
+.season-pins button[disabled]{opacity:1;border:1px dashed #ad8e6a;background:transparent}
+.season-pins button[disabled] svg{filter:grayscale(1);opacity:.58}
+.season-pins button[aria-pressed=true] small{color:#fff5da}
+.pin-receipt{margin-top:8px;border-top:1px dashed #aa805d;color:var(--accent)}
 .atlas-wrap{display:grid;grid-template-columns:minmax(0,1fr) 46px;isolation:isolate}
-.side-tags{display:flex;flex-direction:column;gap:7px;padding-block:12px}
+.side-tags{display:flex;flex-direction:column;gap:7px;padding-block:12px;position:sticky;top:62px;height:fit-content}
 #sheet .companion .bookmark{
   writing-mode:vertical-rl;letter-spacing:.14em;line-height:1;min-width:44px;max-width:46px;
   padding:13px 9px;border-radius:1px 15px 14px 0;color:#542f21;background:var(--fleece),#ecbb74;
@@ -4290,17 +4331,44 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #sheet .companion .bookmark:nth-child(2){background-color:#e8a194}
 #sheet .companion .bookmark:last-child{background-color:#b9d3be}
 #sheet .companion .bookmark[aria-pressed=true]{outline:2px dashed #654329;outline-offset:-6px}
+#sheet .bookmark[data-new]::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff6be;box-shadow:0 0 0 2px #984728}
+#atlasIndex{padding-inline:7px;min-width:44px}
+.leaf-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+#sheet .atlas-leaf h3{margin:3px 0;color:var(--edge-ink);font-size:1.19rem}
+.atlas-leaf{padding-block:2px 9px}
+.page-stamp{padding:2px 7px;border:1px dashed currentColor;border-radius:10px;font-size:.81rem;color:#734e36;rotate:4deg}
+[data-collected] .page-stamp{border:2px solid currentColor;color:#994329;rotate:-5deg}
+#sheet .atlas-leaf .paper-print{
+  display:flex;flex-direction:column;gap:6px;align-items:center;width:97%;margin:15px auto;padding:9px;
+  color:var(--accent);background:#fffdf4;box-shadow:0 2px #92653844,1px 4px 9px #79471b30;rotate:-1.4deg;border-radius:3px
+}
+#sheet .paper-print .crayon{background:var(--linen),#f6ebd8;height:clamp(88px,23dvh,213px)}
+#sheet .paper-print figcaption{margin:0;font-size:.85rem}
+.paper-print span{display:flex;gap:7px;align-items:center;line-height:1.4}
+.atlas-leaf .paper-print{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sheet .book-turn{border-top:1px dashed #ad8059;padding-top:9px;justify-content:space-between;font-family:Georgia,serif}
+#sheet .book-turn button{padding-inline:6px}
+#sheet .book-turn .ico{width:22px;height:22px}
+#sheet .leaf-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+#sheet .index-entry{
+  display:grid;grid-template-columns:auto 1fr;text-align:start;gap:4px 6px;padding:8px 2px;
+  font-size:.91rem;border-radius:0;border-bottom:1px dashed #af8358;color:var(--ink)
+}
+.index-entry>span{font:italic .85rem Georgia,serif;color:#995130}
+#sheet .index-entry[aria-current]{background:var(--fleece),#e2e9cb;border-radius:8px}
+.index-entry small{grid-column:1/-1;display:flex;align-items:center;gap:5px}
+.index-entry .ico{width:1em;height:1em}
 .v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 11px;margin:16px 0}
 .print-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   background:#fffdf4;box-shadow:0 2px 0 #92653844,1px 4px 8px #51391b25;min-height:121px;
   border-radius:3px;gap:7px;padding:6px 5px 10px;transform:rotate(-1.6deg);font-size:.96rem}
 .print-card:nth-child(2n){transform:rotate(1.8deg)}
-.print-card>span{width:100%;background:#f4ead8}
-.print-card>span .crayon{height:clamp(79px,13dvh,148px)}
 .print-card[data-locked],.locked-scene,#unlockHint{border:2px dashed #977348;background:transparent;box-shadow:none;color:#664b31}
-.print-card[data-locked]>span{background:none;display:grid;justify-items:center}
-#unlockHint{padding:26px 18px;border-radius:13px;text-align:center;margin-block:16px}
+#unlockHint{padding:25px 15px;border-radius:13px;text-align:center;margin-block:16px;background:var(--linen),#efddb65e}
 #unlockHint svg{margin:0 auto 8px}
+#unlockHint :is(b,strong){display:block}
+#unlockHint p{margin-block:7px}
+#unlockHint strong{color:var(--accent);font-size:.9rem}
 #actionReel{width:100%;aspect-ratio:1.5;overflow:hidden;background:radial-gradient(ellipse at 50% 84%,#efcea2 37%,transparent 38%),
   var(--fleece),#f2dda6;position:relative;border-radius:14px}
 .reel-cat{position:absolute;inset:3% 12%;transform-origin:51% 59%}
@@ -4316,13 +4384,19 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   .v-grid{gap:10px 6px}
   .leaf{padding-inline:18px 9px}
   .mood{font-size:.75rem}
+  .season-pins .v-option{padding-inline:4px;gap:4px}
+  .season-pins svg{width:29px;height:29px}
 }
 @media(orientation:landscape) and (max-height:500px){
   #sheet[data-page=atlas]:has(.companion){width:min(760px,97vw);max-width:97vw}
   .atlas-wrap .v-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:9px 0}
   .side-tags{position:sticky;top:61px;height:fit-content;padding-block:3px}
   #sheet .side-tags .bookmark{font-size:.8rem;padding-block:9px;letter-spacing:0}
-  #sheet .atlas-wrap .v-date{display:inline-flex;gap:11px;margin-right:20px}
+  #sheet .atlas-wrap .atlas-leaf{display:flow-root}
+  #sheet .atlas-wrap .paper-print{float:left;width:44%;margin:6px 20px 5px 2px}
+  #sheet .atlas-wrap #unlockHint{padding:6px;margin:6px 0}
+  #sheet .atlas-wrap .paper-print .crayon{height:105px}
+  #sheet .leaf-index{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 #home #myHome{
@@ -4350,6 +4424,40 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   font-size:.96rem;text-align:center;display:flex;align-items:center;justify-content:center}
 .v-scenes .room-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--mint)}
 .v-scenes .back-sample{width:100%;height:auto;border-radius:11px}
+.furniture-icon{display:block;pointer-events:none;width:100%;overflow:visible;filter:drop-shadow(0 2px 2px #54351440)}
+#arrangeRoom .furniture-icon{width:59px}
+.room-workbench{display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
+#roomBoard{
+  position:relative;isolation:isolate;width:100%;aspect-ratio:420/338;margin-inline:auto;
+  border-radius:18px;background:var(--linen),#edd0a1;box-shadow:var(--lift)
+}
+.rug-scene{width:100%;height:100%;border-radius:inherit;overflow:hidden;display:block}
+#sheet #roomBoard .rug-spot,.moving-piece{
+  position:absolute;translate:-50% -50%;padding:0;min-width:44px;min-height:44px;display:grid;
+  place-items:center;border-radius:40%;box-shadow:none;background:transparent;transform:none
+}
+#roomBoard .rug-spot::before{
+  content:"";position:absolute;width:76%;height:41%;bottom:4%;border-radius:50%;z-index:-1;
+  background:#fff9e949;border:1px dashed #654b36a6;box-shadow:0 1px 0 #fff2c69c
+}
+#roomBoard .rug-spot[data-furniture]::before{background:#55300326;border-color:transparent}
+#roomBoard .rug-spot[aria-pressed=true]::before,#roomBoard .rug-spot.landing::before{
+  background:#ffe699bb;border:2px dashed #724019;box-shadow:0 0 0 2px #fff9da
+}
+#roomBoard .rug-spot.landing::before{background:#e2f5bb;border-color:var(--accent)}
+.moving-piece{width:21%;pointer-events:none;z-index:2;rotate:-5deg;filter:drop-shadow(0 6px 4px #3b260b62)}
+#roomBoard [data-furniture],#sheet .piece-library button:enabled{
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#sheet .room-workbench .in-hand{opacity:.44;cursor:grabbing}
+.room-workbench .v-hint{margin:10px 0 2px}
+.piece-library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:4px}
+#sheet .piece-library button{flex-direction:column;padding:6px 2px;gap:2px;font-size:.9rem;border-radius:13px}
+.piece-library svg{height:clamp(36px,6dvh,63px)}
+.piece-library button[aria-pressed=true] small{color:var(--milk)}
+#sheet .piece-library button:disabled{opacity:1;border:1px dashed #af9165;background:transparent}
+.piece-library button:disabled .furniture-icon{filter:grayscale(1);opacity:.55}
+.room-workbench .v-line button{padding-inline:7px}
 .mirror,.v-fitting{text-align:center;position:relative;isolation:isolate}
 .mirror #portraitPreview{width:min(72%,260px);height:clamp(150px,29dvh,268px);padding:12px;
   background:radial-gradient(ellipse at center,#fff6d9,#f5deac);border:2px solid #936745;border-radius:47%;
@@ -4365,7 +4473,35 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #dyes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-block:12px}
 #dyes button{padding:6px 8px;font-size:var(--caption)}
 #dyes i{width:21px;height:21px;border:1px solid #482b2369;border-radius:50%}
-#sheet .v-fitting .life-figure{height:clamp(140px,25dvh,228px);width:min(100%,320px);--cat-scale:1}
+#sheet .v-fitting .life-figure{height:clamp(135px,27dvh,228px);width:min(100%,310px);--cat-scale:1;margin-inline:auto}
+#sheet .v-fitting .life-figure .puppet{height:100%;width:100%;max-width:100%}
+#sheet .fitting-slots{margin-top:0}
+#sheet .fitting-slots button{flex:1 1 44px;padding-inline:2px;font-size:.91rem}
+.fitting-actions{padding:7px 3px 0;border-top:1px dashed #b7905f}
+@media(max-height:730px){
+  #sheet[data-page=furnish] .sheet-head{margin-top:3px;padding-block:3px;min-height:50px}
+  #sheet[data-page=furnish]:has(.companion) #panel{padding-block:4px calc(8px + env(safe-area-inset-bottom))}
+  #sheet .piece-library button{padding-block:3px;font-size:.86rem}
+  .piece-library svg{height:33px}
+  .piece-library small{font-size:.78rem}
+  #sheet .companion #saveRoom{margin-top:8px}
+}
+@media(orientation:portrait) and (max-height:730px){
+  #roomBoard{max-width:max(275px,calc((100dvh - 416px) * 420 / 338))}
+}
+@media(orientation:portrait) and (max-height:620px){
+  .room-workbench>div+div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
+  .room-workbench .piece-library{grid-area:2/1/3/-1}
+  #sheet .companion #saveRoom{grid-area:1/2;margin:0;padding:4px 9px;font-size:.93rem;align-self:center}
+  .room-workbench .v-line .ico{display:none}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #sheet[data-page=furnish]:has(.companion){width:min(96vw,880px);max-width:96vw}
+  .room-workbench{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:14px}
+  #sheet .room-workbench .piece-library button{padding-block:3px}
+  #sheet .room-workbench .primary{margin-top:6px}
+  #roomBoard{max-width:max(280px,calc((100dvh - 142px) * 420 / 338))}
+}
 @media(max-width:370px){
   #home #myHome{font-size:.82rem;padding-inline:9px}
   #home #myHome .ico{display:none}
@@ -4374,6 +4510,18 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 
 #sheet .calendar-tools>.v-link{flex:none}
 #sheet .calendar-tools>b{flex:1}
+#sheet .milestones .date-grid{grid-template-rows:31px repeat(6,var(--slot))}
+.milestones .date-symbols{container-type:inline-size;flex-wrap:nowrap;min-height:0}
+.milestones .date-symbols .calendar-icon{flex-shrink:1;min-width:0}
+.date-symbols .date-more{
+  white-space:nowrap;font-size:clamp(12px,.78rem,14px);font-weight:700;line-height:1.2;
+  padding-inline:2px;border-radius:8px;color:var(--accent);background:var(--fleece),#e1edce
+}
+.date-symbols .date-wide{display:none}
+@container (min-width:62px){
+  .date-symbols>.date-more{display:none}
+  .date-symbols .date-wide{display:contents}
+}
 #sheet .milestones #selectedEvents>.v-hint{margin:12px}
 #sheet #leadPreview{display:block;color:var(--dim);margin:8px 0 14px}
 .advisor-top{display:flex;align-items:center;gap:15px;color:var(--accent);font-size:1.1rem;font-weight:680}
@@ -9532,7 +9680,7 @@ function daylight(){
   }
   syncClockLabel();
   const minute=Math.floor(h*60+1e-6);
-  const rain=h>=14.4&&h<15.1;
+  const rain=companion.rainingAt(h);
   home.dataset.weather=rain?"rain":"clear";
   home.style.setProperty("--lights",String(roundArt(Math.max(1-beat(h,5.75,6.58),beat(h,17.5,18.94)))));
   const night=h>=19.5||h<5.5;
@@ -9545,7 +9693,7 @@ function daylight(){
     $("minute-hand").setAttribute("transform",`rotate(${minute%60*6} 0 -1)`);
     $("hour-hand").setAttribute("transform",`rotate(${minute%720*.5} 0 -1)`);
   }
-  const light=h<5.5||h>=19.5?"night":h<8?"dawn":h<17?"day":"dusk";
+  const light=companion.lightAt(h);
   if(home.dataset.light!==light){
     home.dataset.light=light;
     document.querySelector('meta[name="theme-color"]').content=({night:"#354259",dusk:"#c59b88",day:"#efe6cf",dawn:"#efcdc3"})[light];
@@ -10750,11 +10898,12 @@ function ambientFrame(){
     transform(node,`rotate(${roundArt(tilt)}${node.classList.contains("bough")?" -2 -54":""})`);
   }
 }
-function roomSample(skin,key,small=false){
+function roomSample(skin,key,small=false,projection){
   const world=makeSpace(skin),f=small?{w:500,span:252,cx:252,top:25,room:325,near:350,wide:true}:
     {w:420,span:259,cx:210,top:33,room:566,near:599,wide:false};
   setFloor(world,f);
   fitBookcase(world);
+  if(projection)Object.assign(projection,f);
   return `<g style="--tone:0;--lights:0;--sun:1;--stars:0;--hills:0;--glass:.2;--sky1:#88cade;--sky2:#fcf8da;--sky3:#ffe193">`+
     backdropArt(world,f,key)+Object.values(world.items).sort((a,b)=>a.d-b.d).map(item=>{
     const p=ground(item.u,item.d,0,f);
@@ -15937,7 +16086,7 @@ function reminderView(){
     <p class="fine alert-line">${bi(`仅在小家打开时由${safe(guide.name)}发到对话，不发系统通知。`,
       `Messages appear in ${safe(guide.name)}’s chat while the app is open. No system notifications.`)}</p>
     <p id="inviteSave" data-scope="preference" role="alert" class="error"></p>
-    <h3 class="pref-title">${bi("需要留意","Things to check")}</h3>${reminderRow("health")}
+    <h3 class="pref-title">${companion.attentionTitle()}</h3>${reminderRow("health")}
     <h3 class="pref-title">${bi("我的安排","My reminders")}</h3>${reminderRow("clocks")}${calendarLink("all")}
     ${choices.length?`<details class="reminder-items"><summary>${bi(`已设的日程与订阅 · ${choices.length}`,`Saved schedules and subscriptions · ${choices.length}`)}</summary>
       ${choices.map(t=>`<p data-verbatim>${safe(locale==="en"?englishTask(t):describeTask(t))}</p>`).join("")}</details>`:""}
@@ -16259,10 +16408,10 @@ function openPetMenu(id,keyboard){
   companion.menu(id,stamp);
   actor.body.setAttribute("aria-expanded","true");
   const lower=$("lower").getBoundingClientRect();
-  const bottom=lower.top-6;
+  const bottom=field.wide?lower.top-6:Math.min(lower.top-6,field.block.y-3);
   petMenu.classList.toggle("tight",compact||field.w<=480||s.y>bottom-65||field.room<260);
   const inset=field.h-lower.bottom;
-  const controls={x:lower.left-12,y:bottom-20,w:lower.width+24,h:lower.height+29};
+  const controls=controlBounds($("lower"));
   const below=field.wide&&field.room>354&&controls.x>field.cx+petMenu.offsetWidth/2+10;
   menuBox={w:petMenu.offsetWidth,h:petMenu.offsetHeight,bottom:below?field.h-inset:bottom,controls,side:field.h<=450};
   paint(0,motion.matches);
@@ -16272,14 +16421,14 @@ function openPetMenu(id,keyboard){
 function placePetMenu(dt,snap){
   const box=menuBox;
   box.pending=true;
-  if(box.pressed||box.hold>performance.now())return box;
   const picked=actors.get(focus),s=picked.screen;
-  const {w,h}=box,xMin=field.left-3,xMax=field.w-w-7;
+  if(box.pressed||box.hold>performance.now()&&!intersection(box,s.face))return box;
+  const {w,h}=box,xMax=field.w-w-7,xMin=Math.min(xMax,dock.hidden?7:field.left-3);
   const yMin=Math.max(railBottom,field.top),yMax=box.bottom-h;
   const foot=Math.max(s.y+s.size*.026,...s.pads.map(p=>p.y+p.h))+11;
   const anchorX=s.x-w/2;
   const body={x:s.x-.258*s.size,y:s.y-.32*s.size,w:.516*s.size,h:.368*s.size};
-  const avoid=[field.block,box.controls,...field.tools,s.face,body,...s.pads];
+  const avoid=[field.block,box.controls,controlBounds($("myHome")),...field.tools,s.face,body,...s.pads];
   if(field.nameTag)avoid.push(field.nameTag);
   if(picked.frame.touch||picked.frame.seeking||picked.plan.stage==="relay"||picked.plan.stage==="seekBall"){
     const ball=space.fixtures.ball[0].anchor,r=ball.unit*view.z*(yarnRadius+4);
@@ -16292,7 +16441,7 @@ function placePetMenu(dt,snap){
   const peers=[...actors.values()].filter(a=>a!==picked&&!a.body.hidden).map(a=>a.screen.face);
   const cost=(x,y)=>{
     const hit={x:x-3,y:y-5,w:w+6,h:h+6};
-    return 4*avoid.reduce((sum,area)=>sum+intersection(hit,area),0)+peers.reduce((sum,face)=>sum+intersection(hit,face),0);
+    return 40*intersection(hit,s.face)+4*avoid.reduce((sum,area)=>sum+intersection(hit,area),0)+peers.reduce((sum,face)=>sum+intersection(hit,face),0);
   };
   const step=(from,to)=>snap||from==null||Math.abs(from-to)<.15?to:mix(from,to,1-Math.exp(-dt*15));
   const roomLeft=s.x-xMin,roomRight=field.w-s.x;
@@ -20601,7 +20750,7 @@ function manageView({id}){
     </form>
     <button class="setting-link" data-age="${id}">${icon("clock")}<span class="setting-copy"><b>${bi("生日与年龄","Birthday & age")}</b>
       <small>${age?sourceText(age):bi("选填","Optional")}</small></span>${icon("right")}</button>
-    <button class="setting-link" data-look="${id}">${icon("magic")}<span class="setting-copy"><b>${bi("调整小像","Edit portrait")}</b></span>${icon("right")}</button>
+    <button class="setting-link" data-look="${id}">${icon("magic")}<span class="setting-copy"><b>${bi("装扮","Dress up")}</b></span>${icon("right")}</button>
     <button class="setting-link" data-vault="${id}">${icon("book")}<span class="setting-copy"><b>${bi("档案","Records")}</b></span>${icon("right")}</button>
     <button class="setting-link" data-bind-pet="${id}">${icon("pair")}<span class="setting-copy">
       <b>${collarTitle(pr.collar)}</b><small data-verbatim>${safe(pr.collar||bi("未绑定","Not linked"))}</small></span>${icon("right")}</button>
@@ -20828,7 +20977,7 @@ async function changeMembership(id,mode,reason){
   if(erase){
     saveBook();
     pending=!!(bookNote||storeVotes(votes));
-    try{localStorage.removeItem(`cat-home.v2.birthday-art.v1:${location.pathname}:${id}`)}
+    try{companion.forgetEncounters(id);localStorage.removeItem(`cat-home.v2.birthday-art.v1:${location.pathname}:${id}`)}
     catch(error){if(!(error instanceof DOMException))throw error;pending=true}
   }
   while(screens.length&&screens.at(-1).name!=="pets")screens.pop();
@@ -23760,7 +23909,7 @@ function calendarView(state){
     const cell=date=>{
       const marks=(groups.get(date)||[]).map(eventMarkKey);
       return {caption:[bi(`${marks.length} 个事件`,englishCount(marks.length,"event")),...marks.map(eventMarkName)].join(" · "),
-        stamp:`<span class="date-symbols" aria-hidden="true">${marks.map(key=>eventMark(key,true)).join("")}</span>`};
+        stamp:`<span class="date-symbols" aria-hidden="true">${companion.dayMarks(marks)}</span>`};
     };
     state.day=day;
     section.querySelector("[data-note-add]").dataset.noteAdd=owner;
@@ -24688,7 +24837,7 @@ function observationQuery(raw,refs,now,resolved){
     /明天|下周|下个?月|上个月前|前天|上年|去年|过去\s*\d|近\s*\d|(?:周|星期)[一二三四五六日天]|\d{1,2}月|\d{1,2}[/.-]\d{1,2}[日号]?|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|last year|next (?:week|month)|day before yesterday|(?:past|last) \d+)\b/.test(text))
     return {text:bi("还不能按这个日期查询。可以查今天、昨天、本周、上周、本月、上月和今年至昨天。","That range isn’t available. Try today, yesterday, this or last week, this or last month, or the year through yesterday.")};
   const diagnostic=/健康吗|正常吗|是否正常|危险吗|严重吗|有没有病|\b(?:healthy|normal|dangerous|sick|concerning)\b/.test(text);
-  const guidance=diagnostic||/范围|异常|偏[高低多少]|多了|少了|和平时|平常|需要留意|[高低]吗|正常值|\b(?:unusual|range|outliers?|higher|lower|above|below|usual|high|low|concerns?)\b/.test(text);
+  const guidance=diagnostic||/范围|异常|偏[高低多少]|多了|少了|和平时|平常|需要(?:关注|留意)|[高低]吗|正常值|\b(?:unusual|range|outliers?|higher|lower|above|below|usual|high|low|concerns?)\b/.test(text);
   const general=diagnostic||/(今天|昨天|本周|上周|本月|上月|这个月|这周|今年).{0,5}(怎么样|如何|过得|好不好|留意|注意|异常|变化|健康)|过得怎么样|健康情况|健康状况|近况|一整天|日报|周报|月报|年报|概况|\b(?:health|how (?:is|was|has|did).*(?:day|today|doing|week|month|year)|daily report|weekly report|monthly report|annual report)\b/.test(text);
   const rank=/谁|哪只|which cat|\bwho\b/.test(text)&&/最(爱玩|活跃|活泼|多|少)|更爱|更活跃|\b(?:most|least|fewest|more active)\b/.test(text);
   const peak=/最活跃|活动最多|most active/.test(text)&&!rank;
@@ -26749,7 +26898,7 @@ function action(b){
     return true;
   }
   if(d.go==="chat"||d.go==="fieldGuide"||d.look||d.closet){
-    const next=d.look?"lookbook":d.closet?"outfit":d.go==="chat"?"advisor":"atlas";
+    const next=d.look||d.closet?"lookbook":d.go==="chat"?"advisor":"atlas";
     openPage(next,{id:d.look||d.closet||member()},b);
     return true;
   }
@@ -26802,6 +26951,7 @@ function install(){
   if(names.a&&!profiles.has("a"))profiles.set("a",{id:"a",collar:"C01",breed:""});
   home.insertAdjacentHTML("beforeend",`<button id="myHome" data-v="studio" aria-haspopup="dialog"></button>`);
   initWardrobe();
+  loadEncounters();
   // No camera, file imports or original documents in the shared demo.
   $("identity").hidden=true;
   if(!canSavePets()&&!storageNote)storageNote=bi("只读示例，无法保存。","Read-only demo. Changes can’t be saved.");
@@ -26827,14 +26977,42 @@ function selection(){
   }
   document.querySelector(".skip").href=single?"#vitals":"#dock";
 }
+function reaction(id,signal){
+  const actor=actors.get(id),values=actor.record.values;
+  const quiet=wantsSpace(values),sleeping=["lie","sleep"].includes(values.activity);
+  const mood=quiet?1:sleeping?2:values.mood==="好奇"?3:4;
+  const lines=expressionBook[quiet?"watch":sleeping?"doze":expressionMood(values,temperament(current(),id).style,"")||"chat"];
+  if(petMenu.hidden)actor.greeting=(actor.greeting??-1)+1;
+  const reply=bi(...lines[actor.greeting%lines.length]);
+  const alert=pendingCare(id)[0],data=records(id,todayNumber());
+  const [food,water,tray]=routines.map(kind=>mealCount(data,kind));
+  const today=alert?`${attentionTitle()} · ${healthLabel(alert)}`:!signal.valid?
+    bi(`今天 · ${signal.reason}，记录不完整`,`Today · ${signal.reason}, partial records`):
+    data.length?bi(`今天 · 进食 ${food} · 饮水 ${water} · 进盆 ${tray}`,`Today · ${food} meals · ${water} drinks · ${tray} litter visits`):
+    bi("今天暂无记录","No entries yet today");
+  return `<span class="v-reaction" data-mood-line>
+      <span class="reaction-face" aria-hidden="true">${catStamp(mood)}</span>
+      <span class="reaction-name"><b>${safe(names[id])}</b>${bi("心情","Mood")} · ${safe(tr(values.mood))}</span>
+      <span class="reply-balloon">${safe(reply)}</span>
+    </span>
+    <strong data-today-summary ${alert?"data-urgent":""}>${safe(today)}</strong>`;
+}
 function menu(id,replay){
-  const signal=live(id);
+  const signal=live(id),focused=petMenu.contains(document.activeElement)?document.activeElement.dataset:null;
+  const hello=replay?"":reaction(id,signal);
   petMenu.dataset.id=id;petMenu.hidden=false;
   petMenu.setAttribute("aria-label",bi(`${names[id]}的操作`,`Actions for ${names[id]}`));
-  petMenu.innerHTML=`<span class="v-menu-caption">${safe(names[id])} · ${replay?
-    bi("回放 · 示例","Replay · demo"):signalCaption(signal)}</span>
+  petMenu.innerHTML=`${hello}<span class="v-menu-caption">${replay?
+    `${safe(names[id])} · ${bi("回放 · 示例","Replay · demo")}`:safe(signalCaption(signal))}</span>
     <button data-profile="${id}">${notion("search")}${bi("查看详情","Details")}</button>
-    ${!replay&&signal.valid?correctButton(signal):""}`;
+    ${!replay&&signal.valid?correctButton(signal):""}
+    ${replay?"":btn("journal",icon("book")+bi("手帐","Journal"),`data-menu-journal="${id}"`,"v-journal")}`;
+  if(menuBox){
+    const w=petMenu.offsetWidth,h=petMenu.offsetHeight;
+    if(menuBox.w!==w||menuBox.h!==h)Object.assign(menuBox,{w,h,hold:0,pending:true});
+    if(focused)(petMenu.querySelector(focused.correct?"[data-correct]":focused.menuJournal?"[data-menu-journal]":"[data-profile]")||
+      petMenu.querySelector("button")).focus({preventScroll:true});
+  }
 }
 function strip(){
   const gauges=[
@@ -26883,6 +27061,13 @@ function tick(now,force=false){
   const time=clockLabel(now).slice(0,5),key=localDay(now)+time+family().map(id=>live(id,now).valid).join("");
   if(!force&&lastTick===key)return;
   lastTick=key;
+  const discovered=checkEncounters(now);
+  if(modal.open&&!review&&!openChoice){
+    if(discovered&&currentPage()?.name==="atlas")redraw();
+    if(currentPage()?.name==="collage"&&$("seasonBox")&&
+        (discovered||$("seasonBox").dataset.season!==roomCalendar().season))
+      $("seasonBox").outerHTML=seasonShelf(currentPage().value.draft);
+  }
   if($("familyCalendar").dataset.today!==localDay(now))labelCalendar();
   if(!force&&modal.open&&currentPage()?.name==="calendar"&&$("agenda")&&!openChoice)refreshAgenda(now);
   indicators(now);
@@ -26913,8 +27098,9 @@ const kindName=key=>bi(...labels[key]);
 const routines=["eat","drink","litter"],samples=["heart","temperature"];
 const concerns=["vomit","hairball","loose","noFood","noWater","noTray","strain","other"];
 const behaviors=["tail","ears","rub","roll","gesture"];
-const logTabs={health:["健康关注","Attention"],routine:["吃喝拉撒","Essentials"],
+const logTabs={health:["需要关注","Attention"],routine:["吃喝拉撒","Essentials"],
   motion:["活动与休息","Activity & rest"],vitals:["生理指标","Vitals"]};
+const attentionTitle=()=>bi(...logTabs.health);
 const category=kind=>routines.includes(kind)?"routine":samples.includes(kind)?"vitals":
   concerns.includes(kind)?"health":"motion";
 const scenarioOf=id=>petProfile(id).situation||"normal";
@@ -27046,7 +27232,7 @@ function summary(id,data,now){
   if(latest){
     const day=latest.day===todayNumber(now)?"":shortDate(latest.day)+" · ";
     const line=`${day}${latest.at} ${safe(description(latest))}`;
-    const caption=care?bi("健康关注 · 核对依据","Check this health concern"):
+    const caption=care?bi(`${attentionTitle()} · 核对依据`,"Check this health concern"):
       bi(`${Math.floor((+now-when(latest))/60000)} 分钟前 · ${sourceName(latest)}`,
         `${Math.floor((+now-when(latest))/60000)} min ago · ${sourceName(latest)}`);
     return row("summary",line,caption,`id="v2Summary" data-key="${latest.key}" data-day="${latest.day}"`,
@@ -27083,15 +27269,14 @@ views.overview=state=>{
   const {id}=state,pet=styledPet(id);
   page(safeName(id),`<div class="v-today">
     <div class="v-line">${btn("profile",bi("档案","Profile"),"data-profile-records")}
-      ${btn("dress",bi("自定义","Dress up"),"data-dress")}
+      ${btn("dress",`${icon("magic")}${bi("装扮","Dress up")}`,"data-dress")}
       ${btn("logs",`${bi("全部记录","All entries")}${icon("right")}`,`id="allEntries" data-log="${id}"`,"v-link")}</div>
     <div class="v-switch">${selectedButton("today",bi("今天","Today"),true)}
       ${selectedButton("reports",bi("报告","Reports"),false,"data-report-view")}</div>
     <div id="v2Facts">${facts(id)}</div>
     <div class="life-hero"><button class="life-figure orbit-stage" aria-describedby="orbitKeys"></button>
       ${orbitKeys()}</div>
-    <div class="v-personal">${btn("portrait",`${icon("magic")}${bi("编辑外观","Edit look")}`,"data-portrait","v-link")}
-    ${row("journal",bi("我们的手帐","Our journal"),journalCaption(),`data-diary="${id}"`,icon("book"))}</div>
+    <div class="v-personal">${row("journal",bi("我们的手帐","Our journal"),journalCaption(),`data-diary="${id}"`,icon("book"))}</div>
     </div>`);
   $("sheetTitle").parentElement.insertAdjacentHTML("beforebegin",portraitPin(id));
   const signal=live(id);
@@ -27117,6 +27302,11 @@ function careState(r){
   if(r.status==="rejected")return bi("误识别","Incorrect");
   if(r.status==="watch")return bi("继续关注","Watching");
   return bi("待核对","Check");
+}
+function attentionRow(r){
+  return row("alert",`${attentionTitle()} · ${healthLabel(r)}`,
+    `${safe(names[r.id])} · ${tickDate(r.day)} ${r.at} · ${careState(r)}`,
+    `data-owner="${r.id}" data-key="${r.key}"`,notion("care"));
 }
 function recordRow(r){
   const health=category(r.kind)==="health";
@@ -27149,7 +27339,7 @@ views.log=state=>{
     ${tab==="health"||tab==="motion"?btn("note",icon("add")+(tab==="health"?bi("记异常","Log a concern"):bi("记行为","Add an observation")),
       `data-note-kind="${tab}"`,"v-link"):""}
     <div id="entries" role="tabpanel" aria-labelledby="tab-${tab}">${list.map(recordRow).join("")||
-      empty(tab==="health"?bi("暂无需要核对的记录。","Nothing waiting for review."):
+      empty(tab==="health"?bi(`暂无${attentionTitle()}的记录。`,"No entries need attention."):
         bi("这段时间暂无对应记录。","No matching observations in this period."))}</div>`);
   panel.querySelector('[role="tablist"]').onkeydown=e=>{
     const keys=Object.keys(logTabs),next={ArrowLeft:-1,ArrowRight:1}[e.key];
@@ -27227,7 +27417,7 @@ function noteForm(state){
         <textarea id="observed" name="observed" maxlength="250" ${health?"":"required"} rows="2"
           placeholder="${health?bi("与平常有什么不同？","What changed?"):bi("摸了三下背，它开始左右甩尾。","After three strokes, the tail flicked sideways.")}">${safe(original?.observed||"")}</textarea></label>
       ${health?"":`<label>${bi("我的感受（选填）","My impression (optional)")}<input id="impression" name="impression" maxlength="100"></label>`}
-      <button class="primary" id="saveObservation">${health?bi("保存到健康关注","Save concern"):bi("保存观察","Save observation")}</button>
+      <button class="primary" id="saveObservation">${health?bi(`保存到「${attentionTitle()}」`,"Save concern"):bi("保存观察","Save observation")}</button>
     </form>`);
   bindForm("observation",async form=>{
     const id=state.id,day=parseDay(form.get("day")),at=form.get("at"),kind=state.kind;
@@ -27264,7 +27454,7 @@ views.attention=state=>{
       "Check on your cat. Seek veterinary advice promptly for repeated vomiting. Blood, marked weakness or inability to keep water down needs emergency care now."):
       bi("请核对发生的时间、次数和精神状态。持续或反复出现时，尽快联系兽医。",
         "Check timing, frequency and your cat’s behavior. Contact your vet promptly if this persists or recurs.");
-  page(bi("健康关注","Health attention"),`<section class="v-entry">
+  page(attentionTitle(),`<section class="v-entry">
     <small>${safe(names[r.id])} · ${tickDate(r.day)} ${r.at} · ${sourceName(r)}</small>
     <h3>${healthLabel(r)} · ${careState(r)}</h3>
     ${r.confirmed&&!r.gap&&n?`<p role="status">${bi(`已记录 · 当天${kindName(r.kind)} ${n} 次，最近一次 ${confirmed[0].at}`,
@@ -27342,8 +27532,7 @@ const hasPair=()=>new Set(paired().map(id=>petProfile(id).collar)).size>1;
 views.household=state=>{
   const ids=family(),who=state.id??=member();
   const alerts=ids.flatMap(id=>pendingCare(id)).sort(careOrder);
-  page(bi("今天","Today"),`${alerts.map(r=>row("alert",safe(names[r.id])+" · "+healthLabel(r),
-    `${tickDate(r.day)} ${r.at} · ${careState(r)}`,`data-owner="${r.id}" data-key="${r.key}"`,notion("care"))).join("")}
+  page(bi("今天","Today"),`${alerts.map(attentionRow).join("")}
     ${ids.map(id=>row("logs",safe(names[id]),bi("按时间核对记录","Check entries by time"),
       `data-log="${id}"`,avatar(id))).join("")||empty(bi("还没有在家的猫咪。","No cats at home."))}
     ${hasPair()?row("together",bi("猫咪互动","Together"),bi("看看它们一起玩的时刻","See shared moments"),"data-together",icon("paw")):""}
@@ -27427,6 +27616,7 @@ views.readings=state=>{
   const budget=period==="day"&&kind==="budget";
   const model=currentPage().model=budget?budgetModel(id,end):null;
   const start=rangeStart(period,end),rows=[];
+  const attention=pendingCare(id).find(r=>r.day>=start&&r.day<=end);
   for(let day=end;day>=start;day--){
     const data=records(id,day);
     rows.push({day,value:reportValueFor(data,kind)});
@@ -27436,6 +27626,7 @@ views.readings=state=>{
   page(`${names[id]} · ${bi("报告","Reports")}`,
     `<div class="v-switch">${selectedButton("today",bi("今天","Today"),false)}${selectedButton("reports",bi("报告","Reports"),true)}</div>
     <div class="v-line">${Object.entries(periods).map(([key,label])=>selectedButton("period",bi(...label),key===period,`data-period="${key}"`)).join("")}</div>
+    ${attention?attentionRow(attention):""}
     <div class="v-line v-filters">${series.map(key=>selectedButton("series",seriesName(key),kind===key,`data-series="${key}"`)).join("")}</div>
     ${period==="day"?`<div class="v-line">${btn("reportDay",state.previous?bi("回到今天","Today"):bi("看昨天","Yesterday"),
       `data-report-day="${state.previous?"today":"yesterday"}"`,"v-link")}<small>${isoDay(end)}</small></div>`:""}
@@ -27587,9 +27778,8 @@ Object.assign(commands,{
   basics(b,state){openPage("basics",{id:state.id},b)},
   documents(b,state){openPage("documents",{id:state.id},b)},
   medical(b,state){openPage("medical",{id:state.id,key:b.dataset.medical||b.dataset.sampleDoc},b)},
-  journal(b,{id}){openPage("scrapbook",{id,day:todayNumber()},b)},
-  portrait(b,{id}){openPage("lookbook",{id},b)},
-  dress(b,{id}){openPage("outfit",{id},b)},
+  journal(b,state){openPage("scrapbook",{id:b.dataset.menuJournal||state.id,day:todayNumber()},b)},
+  dress(b,{id}){openPage("lookbook",{id,slot:b.dataset.fitting},b)},
   assistant(b){openPage("advisor",{},b)}
 });
 
@@ -27660,16 +27850,23 @@ function flipPage(el,direction=1){
     {duration:260,easing:"ease-out"});
 }
 function pageSwipe(el,prev,next){
-  let start;
+  if(!prev&&!next)return;
+  let start,swiped=false;
   el.addEventListener("pointerdown",e=>{
-    if(!e.target.closest("button,input,textarea")&&e.isPrimary)start={id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(!e.isPrimary)return;
+    swiped=false;
+    if(!e.target.closest("button:not(.paper-print),input,textarea"))start={id:e.pointerId,x:e.clientX,y:e.clientY};
   });
   el.addEventListener("pointercancel",()=>{start=null});
+  el.addEventListener("click",e=>{
+    if(swiped&&e.detail){e.preventDefault();e.stopPropagation()}
+  },true);
   el.addEventListener("pointerup",e=>{
     if(!start||start.id!==e.pointerId)return;
     const dx=e.clientX-start.x,dy=e.clientY-start.y;
     start=null;
-    if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.6)(dx>0?prev:next)?.click();
+    swiped=Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.6;
+    if(swiped)(dx>0?prev:next)?.click();
   });
 }
 function journalContributors(entry){
@@ -27688,7 +27885,7 @@ function decorateArt(draft){
   if(draft.layout)return freeBoard(draft);
   const photos=(draft.photos||[]).map(i=>`<figure data-print="${i}">
     <img src="${roomExamples[i]}" alt="${bi("示例房间","Demo room")} ${i+1}"></figure>`).join("");
-  const stamp=draft.sticker?fabric(stickerArt(draft.sticker)):"";
+  const stamp=draft.sticker?stickerArt(draft.sticker):"";
   return `<div class="pasteboard" data-trim="${draft.frame||"none"}" data-tape="${draft.tape||"none"}">
     ${photos}${stamp?`<span class="paper-sticker">${stamp}</span>`:""}</div>`;
 }
@@ -27723,7 +27920,7 @@ views.scrapbook=state=>{
         ${btn("decorate",bi("写几句 · 拼贴","Write & collage"),'id="decorate"',"v-link")}</div>
       ${today?"":`<small>${bi("补写回忆不补连续天数。","Past entries don’t extend a streak.")}</small>`}
       ${state.message?`<p role="status" class="v-hint">${state.message}</p>`:""}
-      ${stampedDays()>=3?row("dress",bi("一起过日子 · 试穿星星围巾","Three stamps · Try the star scarf"),"","",notion("love")):""}
+      ${stampedDays()>=3?row("dress",bi("一起过日子 · 试穿星星围巾","Three stamps · Try the star scarf"),"",'data-fitting="neck"',notion("love")):""}
     </article>
     ${today?"":btn("bookDay",bi("回到今天","Today"),'data-step="0"',"v-link")}`);
   pageSwipe($("journalPage"),$("bookPrev"),$("bookNext"));
@@ -27764,9 +27961,11 @@ function collageTools(draft){
   for(const key of Object.keys(earned()))options[key]=finds[key].label;
   return Object.entries({...pasteChoices,sticker:options}).map(([name,choices])=>
     `<fieldset><legend>${group[name]}</legend><div class="v-line">${Object.entries(choices).map(([key,label])=>
-      selectedButton("decorateItem",bi(...label),key===(draft[name]||"none"),`data-${name}="${key}" data-layer="${name}"`)).join("")}</div></fieldset>`).join("");
+      selectedButton("decorateItem",bi(...label),key===(draft[name]||"none"),`data-${name}="${key}" data-layer="${name}"`)).join("")}</div></fieldset>
+      ${name==="sticker"?seasonShelf(draft):""}`).join("");
 }
 views.collage=state=>{
+  checkEncounters(new Date());
   const draft=state.draft??=structuredClone(journal()[state.day]||{});
   draft.photos??=[];
   page(bi("装饰这一页","Decorate this page"),`<form id="collageForm" class="v-form">
@@ -27872,13 +28071,153 @@ Object.assign(commands,{
     snapshotPaste(state);
     const layer=b.dataset.layer;
     state.draft[layer]=b.dataset[layer]==="none"?null:b.dataset[layer];
-    for(const btn of b.parentElement.children)btn.setAttribute("aria-pressed",String(btn===b));
+    for(const btn of panel.querySelectorAll(`[data-layer="${layer}"]`))btn.setAttribute("aria-pressed",String(btn===b));
     updateCollage(state);
   },
   pixels(b,state){openPage("pixels",{id:state.id,year:dayParts(state.day)[0]},b)},
   year(b,state){state.year+=Number(b.dataset.step);redraw(b)},
   pixel(b,state){openPage("scrapbook",{id:state.id,day:parseDay(b.dataset.pixel)},b)}
 });
+
+const lightAt=h=>h<5.5||h>=19.5?"night":h<8?"dawn":h<17?"day":"dusk";
+const rainingAt=h=>h>=14.4&&h<15.1;
+const seasons={
+  spring:{pin:"bloom",label:["春日花环","Spring wreath"],later:["下个春天再来","Back next spring"]},
+  summer:{pin:"sun",label:["夏日暖阳","Summer sun"],later:["下个夏天再来","Back next summer"]},
+  autumn:{pin:"acorn",label:["秋日橡果","Autumn acorn"],later:["下个秋天再来","Back next autumn"]},
+  winter:{label:["冬日雪花","Winter snowflake"],later:["下个冬天再来","Back next winter"]}
+};
+const encounters={
+  dawn:{kind:"groom",art:"groom",title:["第一缕光","First light"],
+    hint:["清晨快过去时，看看谁在忙着收拾胡须。","As morning light fills the room, look for the tidiest whiskers."],
+    story:["窗帘漏进一丝光。它拿湿爪子抹了抹脸，把晨光也抹到了耳朵上。","A beam slipped past the curtain. One damp paw brushed it all the way up to an ear."]},
+  day:{kind:"rest",art:"sun",title:["一小块太阳","A patch of sun"],
+    hint:["白天，等阳光在毯子上停稳了再来。","Drop by in daylight, once the sun settles on the rug."],
+    story:["太阳慢慢挪，它也慢慢挪。午后的毯子上，只有影子醒着。","The sun shuffled over. So did the cat. Only the shadow stayed awake."]},
+  dusk:{kind:"walk",art:"race",title:["影子跟班","My long shadow"],
+    hint:["傍晚，地板上的影子会拉得很长。","At dusk, shadows stretch all the way across the floor."],
+    story:["小爪子走过客厅。一条更长的尾巴，一直跟它走到灯亮。","Little paws crossed the room, followed by a much longer tail until the lights came on."]},
+  night:{kind:"groom",art:"groom",title:["月亮值班","Moon watch"],
+    hint:["深夜，窗外安静下来以后。遇不到也不用熬夜。","Late at night, when the street goes quiet. No need to stay up."],
+    story:["月亮在窗边值班。它收好了今天的声音，只留下一点呼噜声。","The moon took the night shift. Every sound was tucked away except a tiny purr."]},
+  rain:{kind:"sit",art:"cloud",title:["窗上的鼓点","Raindrop rhythms"],
+    hint:["午后小家飘起阵雨时，谁会停下来听？","When a shower taps on the window in the afternoon, who stops to listen?"],
+    story:["雨点敲一下，耳尖动一下。它给窗外的小鼓手当了一会儿听众。","A drop, a twitch. A drop, a twitch. The drummer outside had an audience of one."]},
+  spring:{kind:"play",art:"chase",title:["花瓣小跑","Petal chase"],
+    hint:["春天，花瓣飞起来的日子，地毯上也会热闹。","On a spring day when petals fly, the rug gets busy too."],
+    story:["线头在地毯上兜了个圈。它扑过去，接住了一整个春天。","The yarn curled round on the rug. One pounce caught the whole of spring."]},
+  summer:{kind:"drink",art:"water",title:["一颗凉星星","A cool little star"],
+    hint:["夏天，留心小碗边的微光。","In summer, look for a glimmer by the bowl."],
+    story:["它抬起头，胡须上挂了一滴水。好凉的一颗小星星。","A drop of water hung from a whisker. A tiny, cool star."]},
+  autumn:{kind:"jump",art:"jump",title:["追上落叶","Up with the leaves"],
+    hint:["秋天，落叶掠过高高的窗台，换个角度看看。","In autumn, look up where leaves drift past the sill."],
+    story:["树叶往下，它往上。隔着窗子，刚好打了个照面。","A leaf came down as the cat sprang up. They met at the window."]},
+  winter:{kind:"rest",art:"lie",title:["捂暖一朵雪","A warm snowflake"],
+    hint:["冬天，找找毯子上最暖和的角落。","In winter, look for the warmest corner of the blanket."],
+    story:["窗外落着雪。小爪子缩进肚皮底下，悄悄给毯子捂出一个暖窝。","Snow outside, paws tucked in. A cat-sized patch of blanket slowly warmed up."]}
+};
+
+// One immutable receipt per cat and leaf: a passive visit never rewrites an
+// open profile, calendar or journal draft, even in another browser tab.
+const receipts=new Map(),newLeaves=new Map();
+const receiptKey=(id,key)=>`${sightingsKey}:leaf:${id}:${key}`;
+const receiptForLeaf=(id,key)=>receipts.get(receiptKey(id,key));
+const hasSticker=key=>Object.keys(originalNames).some(id=>receiptForLeaf(id,key));
+let albumIssue=false;
+function albumWarning(){
+  return albumIssue?`<p class="v-hint" role="status">${bi("无法存取部分收藏。新相遇可能只在本页保留。",
+    "Some keepsakes are unavailable. New finds may only last until you reload.")}</p>`:"";
+}
+function readReceipt(slot){
+  const raw=localStorage.getItem(slot);
+  if(raw===null)return null;
+  const entry=JSON.parse(raw);
+  if(!Number.isSafeInteger(entry?.day)||Math.abs(entry.day)>100000||!minuteText(entry.at))
+    throw new SyntaxError("Invalid story date");
+  return {day:entry.day,at:entry.at,sleep:entry.sleep===true};
+}
+function loadEncounters(){
+  for(const id of Object.keys(names))for(const key of Object.keys(encounters)){
+    const slot=receiptKey(id,key);
+    try{
+      const saved=readReceipt(slot);
+      if(saved)receipts.set(slot,saved);
+    }catch(error){
+      if(!(error instanceof DOMException||error instanceof SyntaxError))throw error;
+      albumIssue=true;diagnose("discoveries",error instanceof SyntaxError?"format":"read");
+    }
+  }
+}
+function forgetEncounters(id){
+  newLeaves.delete(id);
+  for(const key of Object.keys(encounters)){
+    const slot=receiptKey(id,key);
+    receipts.delete(slot);
+    localStorage.removeItem(slot);
+  }
+}
+function collectLeaf(id,key,record){
+  const slot=receiptKey(id,key),entry={day:record.day,at:record.at.slice(0,5),sleep:record.kind==="sleep"};
+  try{
+    const prior=readReceipt(slot);
+    if(prior){receipts.set(slot,prior);return}
+    localStorage.setItem(slot,JSON.stringify(entry));
+  }catch(error){
+    if(!(error instanceof DOMException||error instanceof SyntaxError))throw error;
+    albumIssue=true;diagnose("discoveries",error instanceof SyntaxError?"format":"write");
+  }
+  receipts.set(slot,entry);
+  newLeaves.set(id,key);
+  guideLabel(true);
+}
+function encounterWindow(key,h,season){
+  if(Object.hasOwn(seasons,key))return season===key?season:null;
+  if(key==="rain")return rainingAt(h)?"rain":null;
+  // A 00:05 observation belongs to the previous night, not this evening.
+  if(key==="night")return h>=22?"late":h<5.5?"early":null;
+  return lightAt(h)===key?key:null;
+}
+function checkEncounters(now){
+  if(document.hidden||replaying())return false;
+  const today=todayNumber(now),hour=seconds(clockLabel(now))/3600,{season}=roomCalendar();
+  const before=receipts.size;
+  for(const id of family()){
+    const signal=live(id,now);
+    if(!signal.valid||today<knownBirth(id,today)||today<petProfile(id).addedDay)continue;
+    let rows;
+    for(const [key,item] of Object.entries(encounters)){
+      const period=encounterWindow(key,hour,season);
+      if(!period||receiptForLeaf(id,key))continue;
+      const candidates=key==="rain"?[signal]:(rows??=records(id,today,now));
+      const found=candidates.find(r=>r.day===today&&!r.manual&&!r.feederOnly&&
+        (r.kind===item.kind||key==="night"&&r.kind==="sleep")&&encounterWindow(key,seconds(r.at)/3600,season)===period);
+      if(found)collectLeaf(id,key,found);
+    }
+  }
+  return receipts.size!==before;
+}
+function seasonalHint(key){
+  const {season}=roomCalendar();
+  if(season==="neutral")return bi("小家暂时分不清季节","Season unavailable here");
+  return key===season?bi("当季 · 等一次相遇","In season · Not found yet"):bi(...seasons[key].later);
+}
+function seasonalArt(key){
+  const patch=key==="winter"?`<circle cx="50" cy="50" r="45" fill="#446d83" stroke="#234c5d" stroke-width="3"/>
+    <circle cx="50" cy="50" r="41" fill="url(#felt-roving)" stroke="#f4dcac" stroke-dasharray="3 4" stroke-width="2"/>
+    <g stroke="#fff9e0" stroke-width="5" stroke-linecap="round" fill="none">${repeatArt(6,i=>
+      `<path d="M50 50V19M39 24L50 35 61 24" transform="rotate(${60*i} 50 50)"/>`)}</g>`:
+    cutout("pin-"+seasons[key].pin,0,0,100)+(key==="spring"?cutout("pin-leaf",60,58,40):"");
+  return `<svg data-season-art="${key}" viewBox="0 0 100 100" aria-hidden="true">${patch}</svg>`;
+}
+function seasonShelf(draft){
+  return `<fieldset id="seasonBox" data-season="${roomCalendar().season}"><legend>${bi("四季贴纸","Seasonal stickers")}</legend>${albumWarning()}
+    <div class="season-pins">${Object.entries(seasons).map(([key,item])=>{
+      const got=hasSticker(key);
+      return selectedButton("decorateItem",`${seasonalArt(key)}<span>${bi(...item.label)}
+        <small>${got?bi("已收集","Collected"):seasonalHint(key)}</small></span>`,key===draft.sticker,
+        `data-layer="sticker" data-sticker="${key}" ${got?"":"disabled"}`);
+    }).join("")}</div></fieldset>`;
+}
 
 const lessons={
   flick:{art:"tail",note:"tail",hint:["留意尾尖的节奏和当时发生的事。","Notice the tip of the tail and the context."],
@@ -27906,6 +28245,7 @@ const earLesson={
 const lessonFor=key=>key==="ears"?earLesson:fieldPages[key];
 const lessonName=key=>bi(...lessonFor(key).name);
 function foundStory(id,key){
+  if(Object.hasOwn(encounters,key))return receiptForLeaf(id,key);
   const lesson=lessons[key];
   if(lesson.note)return notes(id).find(n=>n.kind===lesson.note&&when(n)<=Date.now());
   const today=todayNumber();
@@ -27920,49 +28260,77 @@ function observationReward(r){
     row("openStory",lessonName(key),bi("翻开相遇故事","Read the story"),`data-open-story="${key}"`,icon("book")):"");
 }
 const atlasTabs={read:["读懂动作","Behaviors"],stories:["相遇故事","Stories"],collection:["收藏","Treasures"]};
-function atlasGrid(state){
-  const {id,section,index}=state,stories=section==="stories";
-  const keys=Object.keys(lessons).slice(index*4,index*4+4);
-  return `<div class="v-grid" id="atlasGrid">${keys.map(key=>{
-    const locked=stories&&!foundStory(id,key);
-    const picture=locked?`${icon("lock")}<small>${bi("看提示","Hint")}</small>`:bookArt(id,lessons[key].art);
-    return btn(stories?"storyCard":"lesson",`<span>${picture}</span><b>${lessonName(key)}</b>`,
-      `data-${stories?"story":"lesson"}-card="${key}" ${locked?"data-locked":""}`,"print-card");
-  }).join("")}</div>
-    <div class="v-date">
+const lessonKeys=Object.keys(lessons),storyKeys=[...Object.keys(encounters),...lessonKeys];
+const leafTitle=key=>encounters[key]?bi(...encounters[key].title):lessonName(key);
+const stampLabel=got=>got?bi("已收集","Collected"):bi("未收集","Not yet found");
+function lessonLeaf(id,key){
+  return `<article class="atlas-leaf" data-leaf="${key}">
+    <h3>${lessonName(key)}</h3>
+    ${btn("lesson",`${bookArt(id,lessons[key].art)}<span>${icon("play")}${bi("看短片和解读","Watch & learn")} · 8s</span>`,
+      `data-lesson-card="${key}"`,"paper-print")}
+    <p class="journal-hand">${bi(...lessonFor(key).clue)}</p>
+    <button class="v-link" data-practice="alert">${icon("play")}${bi("动作示例 · 更多场景","More example scenes")}</button>
+  </article>`;
+}
+function storyLeaf(id,key,found){
+  const special=encounters[key],item=special||lessons[key],seasonal=Object.hasOwn(seasons,key);
+  const art=found?.sleep?"nap":item.art;
+  return `<article class="atlas-leaf" data-leaf="${key}" ${found?"data-collected":"data-locked"}>
+    <div class="leaf-heading"><h3>${leafTitle(key)}</h3><span class="page-stamp">${stampLabel(found)}</span></div>
+    ${found?`<figure class="paper-print" id="storyPicture">${bookArt(id,art)}
+      <figcaption>${safe(names[id])} · ${isoDay(found.day)} · ${found.at}</figcaption></figure>
+      <p class="journal-hand">${bi(...item.story)}</p>
+      ${special?`<small>${bi("初遇 · 示例记录","First seen · Demo")}</small>`:`<small>${sourceName(found)}</small>`}
+      ${found.observed?`<p>${safe(found.observed)}</p>`:""}
+      ${seasonal?`<div class="pin-receipt">${seasonalArt(key)}${bi("手帐贴纸","Journal sticker")} · ${bi(...seasons[key].label)}</div>`:""}`:
+      `<div id="unlockHint">${icon("lock")}<b>${special?bi("什么时候能遇见？","When might we meet?"):bi("相遇提示","A clue")}</b>
+        <p>${bi(...item.hint)}</p>${seasonal?`<strong>${seasonalHint(key)}</strong>`:""}</div>
+       ${item.note?btn("recordDiscovery",bi("我观察到了","I saw this"),'id="recordDiscovery"',"primary"):""}
+       ${special?`<small>${bi("平常打开小家，遇上相应的示例记录就会自动收好。","Visit as usual. A matching demo observation fills the page automatically.")}</small>`:""}`}
+    ${special?"":row("lesson",bi("读懂动作","Read the signs"),lessonName(key),`data-lesson-card="${key}"`,icon("play"))}
+  </article>`;
+}
+function atlasPages(state,id){
+  const stories=state.section==="stories",keys=stories?storyKeys:lessonKeys;
+  if(!keys.includes(state.key))state.key=stories&&newLeaves.get(id)||keys[0];
+  const index=keys.indexOf(state.key);
+  const found=stories?new Map(keys.map(key=>[key,foundStory(id,key)])):null;
+  const count=stories?[...found.values()].filter(Boolean).length:0;
+  const heading=`<div class="book-rubric">
+    <b>${bi(...atlasTabs[state.section])}</b>
+    ${stories?`<small id="storyCount">${bi("已收集","Collected")} ${count} / ${keys.length}</small>`:""}
+    ${btn("contents",state.contents?bi("回书页","Page"):bi("目录","Index"),`id="atlasIndex" aria-expanded="${!!state.contents}"`,"v-link")}
+    </div>`;
+  if(state.contents)return heading+`<div class="leaf-index">${keys.map((key,i)=>{
+    const got=found?.get(key);
+    return btn("jumpLeaf",`<span>${String(i+1).padStart(2,"0")}</span><b>${leafTitle(key)}</b>
+      ${stories?`<small>${got?icon("check"):icon("lock")}${stampLabel(got)}</small>`:""}`,
+      `data-leaf-key="${key}" ${key===state.key?'aria-current="page"':""}`,"index-entry");
+  }).join("")}</div>`;
+  if(stories&&newLeaves.get(id)===state.key){
+    newLeaves.delete(id);guideLabel(family().some(k=>newLeaves.has(k)));
+  }
+  return heading+(stories?storyLeaf(id,state.key,found.get(state.key)):lessonLeaf(id,state.key))+
+    `<nav class="v-date book-turn" aria-label="${bi("翻页","Turn page")}">
       ${btn("turnAtlas",icon("back"),`id="atlasPrev" aria-label="${bi("上一页","Previous page")}" data-step="-1" ${index?"":"disabled"}`)}
-      <small>${index+1} / ${Math.ceil(Object.keys(lessons).length/4)}</small>
-      ${btn("turnAtlas",icon("right"),`id="atlasNext" aria-label="${bi("下一页","Next page")}" data-step="1" ${index?"disabled":""}`)}
-    </div>
-    ${stories?"":`<button class="v-link" data-practice="alert">${icon("play")}${bi("动作示例 · 更多场景","More example scenes")}</button>`}`;
+      <span aria-live="polite">${index+1} / ${keys.length}</span>
+      ${btn("turnAtlas",icon("right"),`id="atlasNext" aria-label="${bi("下一页","Next page")}" data-step="1" ${index===keys.length-1?"disabled":""}`)}
+    </nav>`;
 }
 views.atlas=state=>{
-  state.section??="read";state.index??=0;
+  checkEncounters(new Date());
+  state.section??="read";
   state.id=atHome(state.id)?state.id:member();
   const section=state.section;
   const id=state.id||Object.keys(styles)[0];
+  const content=section==="collection"?`<div class="book-rubric"><b>${bi(...atlasTabs.collection)}</b></div>${collectionGrid(state)}`:
+    !id||section==="stories"&&!state.id?empty(bi("添加示例猫后开始记录相遇。","Add a demo cat to keep stories.")):atlasPages(state,id);
   page(bi("小家图鉴","Field guide"),`<div class="atlas-wrap"><div class="leaf" id="spread">
-    <div class="book-rubric"><b>${bi(...atlasTabs[section])}</b>${section==="read"?
-      `<small>${bi("点开看动作","Tap to watch")}</small>`:""}</div>
     ${section!=="read"&&family().length>1?`<div class="v-line">${family().map(k=>selectedButton("atlasCat",safe(names[k]),k===id,`data-atlas-cat="${k}"`)).join("")}</div>`:""}
-    ${section==="collection"?collectionGrid(state):!id?empty(bi("先添加一只示例猫。","Add a demo cat first.")):
-      section==="stories"&&!state.id?empty(bi("添加示例猫后开始记录相遇。","Add a demo cat to keep stories.")):atlasGrid({...state,id})}
+    ${section==="stories"?albumWarning():""}${content}
     </div><div class="side-tags">${Object.entries(atlasTabs).map(([key,label])=>
-      btn("atlasTab",bi(...label),`data-atlas-tab="${key}" ${pressed(key===section)}`,"bookmark")).join("")}</div></div>`);
+      btn("atlasTab",bi(...label),`data-atlas-tab="${key}" ${pressed(key===section)} ${key==="stories"&&newLeaves.has(id)?"data-new":""}`,"bookmark")).join("")}</div></div>`);
   pageSwipe($("spread"),$("atlasPrev"),$("atlasNext"));
-};
-views.discoveryPage=({id,key})=>{
-  const found=foundStory(id,key),item=lessons[key];
-  page(lessonName(key),`<article class="leaf">
-    <b>${safe(names[id])}</b>
-    ${found?`<figure id="storyPicture">${bookArt(id,item.art)}</figure>
-      <p class="journal-hand">${bi(...item.story)}</p>
-      <small>${isoDay(found.day)} · ${found.at} · ${sourceName(found)}</small>
-      ${found.observed?`<p>${safe(found.observed)}</p>`:""}`:
-      `<div id="unlockHint">${icon("lock")}<p>${bi(...item.hint)}</p></div>
-       ${item.note?btn("recordDiscovery",bi("我观察到了","I saw this"),'id="recordDiscovery"',"primary"):""}`}
-    ${row("lesson",bi("读懂动作","Read the signs"),lessonName(key),`data-lesson-card="${key}"`,icon("play"))}
-  </article>`);
 };
 
 // Sample a short, silent scene using the original rig, independent of the
@@ -28046,12 +28414,21 @@ views.lesson=({id,key})=>{
   mountReel(key,id||Object.keys(styles)[0]);
 };
 Object.assign(commands,{
-  atlasTab(b,state){state.section=b.dataset.atlasTab;state.index=0;redraw(b);flipPage($("spread"))},
+  atlasTab(b,state){
+    state.section=b.dataset.atlasTab;state.key=null;state.contents=false;
+    redraw(b);modal.scrollTop=0;flipPage($("spread"));
+  },
   atlasCat(b,state){state.id=b.dataset.atlasCat;redraw(b)},
-  turnAtlas(b,state){const dir=Number(b.dataset.step);state.index+=dir;redraw(b);flipPage($("spread"),dir)},
+  contents(b,state){state.contents=!state.contents;redraw(b);modal.scrollTop=0},
+  jumpLeaf(b,state){
+    state.contents=false;state.key=b.dataset.leafKey;views.atlas(state);flipPage($("spread"));
+  },
+  turnAtlas(b,state){
+    const dir=Number(b.dataset.step),keys=state.section==="stories"?storyKeys:lessonKeys;
+    state.key=keys[keys.indexOf(state.key)+dir];redraw(b);flipPage($("spread"),dir);
+  },
   lesson(b,{id}){openPage("lesson",{id,key:b.dataset.lessonCard},b)},
-  storyCard(b,{id}){openPage("discoveryPage",{id,key:b.dataset.storyCard},b)},
-  openStory(b,{id}){openPage("discoveryPage",{id,key:b.dataset.openStory},b)},
+  openStory(b,{id}){openPage("atlas",{id,key:b.dataset.openStory,section:"stories"},b)},
   recordDiscovery(b,{id,key}){
     openPage("observation",{id,category:"motion",kind:lessons[key].note},b);
   }
@@ -28074,6 +28451,7 @@ const earned=()=>household().gifts||{};
 const gardenUnlocked=()=>Object.keys(earned()).length>=3;
 const activeRoom=()=>roomLibrary.active;
 function decorateRoom(){
+  showFurniture();
   const peg=$("windowPin");
   if(!peg)return;
   const k=household().placements?.[activeRoom()];
@@ -28127,7 +28505,10 @@ function sceneShelf(){
         <small>${bi("收集 3 种带回物","Find three treasures")} · ${Object.keys(earned()).length}/3</small></div>`}</div>`;
 }
 views.studio=()=>{
-  page(bi("我的小家","My home"),`${outingCard(Date.now())}
+  const count=Object.keys(furniture).filter(ownsPiece).length;
+  page(bi("我的小家","My home"),`${row("furnish",bi("布置房间","Decorate room"),
+    `${roomTitle()} · ${bi("家具库","Furniture")} ${count} / ${Object.keys(furniture).length}`,
+    'id="arrangeRoom"',furnitureIcon("stool"))}${outingCard(Date.now())}
     <h3>${bi("换场景","Choose a scene")}</h3>${roomProblem()}${sceneShelf()}
     ${row("collection",bi("摆收藏品","Place a keepsake"),bi("图鉴 · 收藏","Guide · Treasures"),"",icon("book"))}`);
 };
@@ -28157,7 +28538,7 @@ function collectionGrid(state){
     `<div class="print-card" data-locked>${icon("lock")}<small>${bi("在小家放个玩具","Leave out a toy")}</small></div>`).join("")}</div>
     ${btn("studio",bi("去我的小家","Visit my room"),"","v-link")}`;
   if(shelf==="scenes")return nav+roomProblem()+sceneShelf();
-  if(shelf==="dress")return nav+(state.id?row("dress",safe(names[state.id]),bi("试穿与搭配","Try an outfit"),"",icon("magic")):
+  if(shelf==="dress")return nav+(state.id?row("dress",safe(names[state.id]),bi("装扮与捏脸","Outfits & face"),"",icon("magic")):
     empty(bi("先添加一只猫。","Add a cat first.")));
   const observer=family().some(id=>notes(id).some(n=>behaviors.includes(n.kind)));
   const badges=[
@@ -28208,6 +28589,169 @@ Object.assign(commands,{
   }
 });
 
+const shortLegs=cutout("leg",-68,-65,29,65)+cutout("leg",39,-65,29,65);
+const furniture={
+  stool:{name:["蜂蜜软凳","Honey stool"],art:shortLegs+cutout("stool",-98,-90,196,98)+cutout("pad",-86,-114,172,89)},
+  plant:{name:["窗边绿植","Little fern"],art:cutout("plant03",-67,-129,134,145)},
+  tea:{name:["茶杯小几","Tea table"],art:shortLegs+cutout("tea",-101,-107,202,104)+cutout("cup",-32,-135,72,68)},
+  stack:{name:["枕边书","Bedtime books"],art:cutout("pages",-71,-86,142,102)},
+  chest:{name:["玩具箱","Toy chest"],gifts:1,art:cutout("bench",-98,-118,196,136)},
+  shelf:{name:["小书架","Bookshelf"],gifts:3,art:cutout("shelf",-98,-135,196,155)}
+};
+const pieceLabel=key=>bi(...furniture[key].name);
+const ownsPiece=key=>Object.keys(earned()).length>=(furniture[key].gifts||0);
+const furnitureIcon=key=>`<svg class="furniture-icon" viewBox="-108 -145 216 180" aria-hidden="true">${furniture[key].art}</svg>`;
+const savedLayout=room=>household().furniture?.[room]||Array(9).fill(null);
+// Project the same nine rug anchors into the miniature and the moving room.
+// Low decorations stay behind the cast, away from all touch and toy geometry.
+const rugAnchor=(i,f)=>ground((i%3-1)*245,310+Math.floor(i/3)*292,0,f);
+function showFurniture(){
+  const slots=savedLayout(activeRoom()),root=$("roomPaint");
+  const old=$("rugDecor"),signature=slots.join("/");
+  if(old?.dataset.layout===signature)return;
+  old?.remove();
+  if(!slots.some(Boolean))return;
+  const layer=document.createElementNS(svgNS,"g");
+  layer.id="rugDecor";layer.dataset.layout=signature;
+  layer.innerHTML=slots.map((key,i)=>{
+    if(!key)return "";
+    const {x,y,unit}=rugAnchor(i,field);
+    return `<g data-furniture="${key}" transform="${position(x,y)} scale(${unit})">
+      ${contactShadow(3,5,91,23,.45)}${furniture[key].art}</g>`;
+  }).join("");
+  root.append(layer);
+}
+function revealLayout(){
+  const room=space,previous={...target},edge=rugAnchor(8,field);
+  const radius=edge.x-field.cx+108*edge.unit;
+  const z=Math.max(room.frame.min,Math.min(1,(field.w/2-10)/radius));
+  // Briefly frame the whole rug. Any camera gesture, room change or
+  // selection cancels the return rather than fighting the user's pan.
+  const until=manualUntil=performance.now()+3000;
+  Object.assign(target,{x:field.cx+(field.cx-field.w/2)/z,y:field.cy,z});
+  projectView(0,true,true);
+  setTimeout(()=>{
+    if(space!==room||manualUntil!==until||replaying())return;
+    manualUntil=0;Object.assign(target,previous);
+    if(motion.matches)projectView(0,true,true);
+  },2600);
+}
+function rugSpots(state,projection){
+  return state.slots.map((key,i)=>{
+    const {x,y,unit}=rugAnchor(i,projection);
+    const title=key?pieceLabel(key):bi("空位","Empty");
+    const style=`left:${(x-42)/420*100}%;top:${(y-55*unit-36)/338*100}%;width:${216*unit/420*100}%`;
+    return btn("placePiece",key?furnitureIcon(key):"",
+      `data-spot="${i}" style="${style}" ${key?`data-furniture="${key}"`:""} ${pressed(key&&key===state.selected)}
+       aria-label="${bi(`位置 ${i+1} · ${title}`,`Spot ${i+1} · ${title}`)}"`,"rug-spot");
+  }).join("");
+}
+function shelfPiece(state,key){
+  const {gifts}=furniture[key],placed=state.slots.includes(key),owned=ownsPiece(key);
+  const status=placed?bi("已摆放","In room"):owned?bi("已收集","Collected"):
+    bi(`带回物 ${Object.keys(earned()).length}/${gifts}`,`Finds ${Object.keys(earned()).length}/${gifts}`);
+  return selectedButton("pickPiece",`${furnitureIcon(key)}<b>${pieceLabel(key)}</b><small>${status}</small>`,
+    key===state.selected,`data-shelf-piece="${key}" ${owned?"":"disabled"}`);
+}
+views.furnish=state=>{
+  state.room??=activeRoom();
+  state.slots??=savedLayout(state.room);
+  state.history??=[];
+  const projection={},sample=roomSample(space.skin,"workroom",true,projection);
+  const selected=state.selected;
+  page(bi("布置房间","Decorate room"),`<div class="room-workbench">
+    <div>
+      <div id="roomBoard" role="group" aria-label="${roomTitle()}">
+        <svg class="rug-scene" viewBox="42 36 420 338" aria-hidden="true">${sample}</svg>
+        ${rugSpots(state,projection)}
+      </div>
+      <p class="v-hint" role="status">${selected?
+        bi(`选中${pieceLabel(selected)} · 点空位移动，点另一件对换。`,`${pieceLabel(selected)} · Tap a spot to move or swap.`):
+        bi("拖到地毯上摆放，也可以点选家具和位置。","Drag onto the rug, or tap a piece and a spot.")}</p>
+    </div>
+    <div>
+      <div class="v-line"><b>${bi("家具库","Furniture")}</b>
+        ${btn("removePiece",bi("收起","Put away"),`id="putAwayPiece" ${selected?"":"disabled"}`,"v-link")}
+        ${btn("undoRoom",icon("undo")+bi("撤销","Undo"),`id="undoRoom" ${state.history.length?"":"disabled"}`,"v-link")}</div>
+      <div class="piece-library">${Object.keys(furniture).map(key=>shelfPiece(state,key)).join("")}</div>
+      ${btn("saveRoom",bi("保存布置","Save room"),'id="saveRoom"',"primary")}
+    </div></div>`);
+  currentPage().dirty=!sameData(state.slots,savedLayout(state.room));
+  for(const button of panel.querySelectorAll("[data-shelf-piece]:enabled,[data-spot][data-furniture]"))
+    bindFurnitureDrag(button,state);
+};
+function setPiece(state,key,to,trigger){
+  const from=state.slots.indexOf(key);
+  if(from!==to){
+    const next=state.slots.slice();
+    if(from>=0)next[from]=to<0?null:next[to];
+    if(to>=0)next[to]=key;
+    state.history.push(state.slots);
+    if(state.history.length>40)state.history.shift();
+    state.slots=next;
+  }
+  state.selected=to<0?null:key;
+  redraw(trigger);
+}
+function bindFurnitureDrag(button,state){
+  const board=$("roomBoard"),key=button.dataset.shelfPiece||button.dataset.furniture;
+  let dragged=false;
+  button.addEventListener("click",e=>{if(dragged&&e.detail)e.stopPropagation()});
+  dragEdit(button,e=>{
+    dragged=false;
+    const frame=board.getBoundingClientRect(),spots=[...board.querySelectorAll("[data-spot]")];
+    const centers=spots.map(spot=>{
+      const r=spot.getBoundingClientRect();
+      return {x:r.left+r.width/2,y:r.top+r.height/2};
+    });
+    const ghost=document.createElement("span");
+    ghost.className="moving-piece";ghost.innerHTML=furnitureIcon(key);
+    let to=-1;
+    return {
+      move(dx,dy){
+        if(!dragged){dragged=true;board.append(ghost);button.classList.add("in-hand")}
+        const x=e.clientX+dx,y=e.clientY+dy;
+        ghost.style.left=`${x-frame.left}px`;ghost.style.top=`${y-frame.top}px`;
+        const distance=centers.map(p=>Math.hypot(x-p.x,y-p.y));
+        const nearest=Math.min(...distance);
+        to=nearest<frame.width*.21?distance.indexOf(nearest):-1;
+        spots.forEach((spot,i)=>spot.classList.toggle("landing",i===to));
+      },
+      finish(cancel){
+        ghost.remove();button.classList.remove("in-hand");
+        spots[to]?.classList.remove("landing");
+        if(!cancel&&to>=0)setPiece(state,key,to,button);
+      }
+    };
+  });
+}
+Object.assign(commands,{
+  furnish(b){openPage("furnish",{},b)},
+  pickPiece(b,state){
+    const key=b.dataset.shelfPiece;
+    if(!ownsPiece(key))return;
+    const slot=state.slots.indexOf(key);
+    setPiece(state,key,slot>=0?slot:state.slots.indexOf(null),b);
+  },
+  placePiece(b,state){
+    const i=Number(b.dataset.spot),key=state.selected||state.slots[i];
+    if(key)setPiece(state,key,i,b);
+  },
+  removePiece(b,state){setPiece(state,state.selected,-1,b)},
+  undoRoom(b,state){
+    state.slots=state.history.pop();
+    state.selected=null;redraw(b);
+  },
+  async saveRoom(b,state){
+    if(state.room!==activeRoom())return warn(changedSince().text);
+    const all=household(),furniture={...all.furniture,[state.room]:state.slots};
+    if(await saveData({...all,furniture})){
+      showFurniture();closeSheet();
+      if(state.slots.some(Boolean))revealLayout();
+    }
+  }
+});
+
 const lookParts={
   face:["脸型","Face"],eyes:["眼睛","Eyes"],ears:["耳朵","Ears"],nose:["鼻口","Nose"],coat:["毛色花纹","Coat"]
 };
@@ -28232,6 +28776,16 @@ function lookChanges(pet,changes){
   return next;
 }
 const portraitArt=(id,pet)=>petArt({...pet,clothModel:originalModels[id]},"stand",`mirror-${++serial}`,true);
+const fittingSlots={head:["帽子","Hats"],neck:["围巾","Scarves"],collar:["项圈","Collars"],body:["衣物","Clothes"],face:["捏脸","Face"]};
+const bands={
+  pine:["松针绿","Pine","ivy"],rust:["柿子橙","Persimmon","ochre"],violet:["鸢尾紫","Iris","iris"]
+};
+// The felt band belongs to the illustration, never the paired device.
+const fittingTheme=state=>state.band?{...state.pet,collar:state.band}:state.pet;
+function updateFitting(state){
+  const {id,rack}=state;
+  currentPage().dirty=!sameData(fittingTheme(state),styles[id])||!sameData(rack.outfits[id]||{},wardrobe.outfits[id]||{});
+}
 function renderLook(state){
   const {id,pet,part}=state;
   $("portraitPreview").innerHTML=portraitArt(id,pet);
@@ -28245,7 +28799,7 @@ function renderLook(state){
   $("dyes").hidden=!swatches[part];
   for(const b of panel.querySelectorAll("[data-part]"))b.setAttribute("aria-pressed",String(b.dataset.part===part));
   $("undoLook").disabled=!state.history.length;
-  currentPage().dirty=!sameData(pet,styles[id]);
+  updateFitting(state);
   renderFineControls(state);
 }
 function previewLook(state,changes){
@@ -28253,19 +28807,18 @@ function previewLook(state,changes){
   state.pet=lookChanges(state.pet,changes);
   renderLook(state);
 }
-views.lookbook=state=>{
-  state.pet??=structuredClone(styles[state.id]);state.history??=[];state.part??="face";
-  page(bi("编辑外观","Edit look"),`<div class="mirror">
+function faceTools(){
+  return `<div class="mirror">
     <button type="button" id="portraitPreview" aria-label="${bi("点脸部选部件，或使用下面的标签","Choose a feature or use the tabs below")}"></button>
-    <small>${bi("点小像选部件 · 不改变穿搭","Tap a feature · Outfits stay as they are")}</small></div>
+    <small>${bi("点脸选部件 · 捏脸时暂时隐藏穿搭","Tap a feature · Outfits are hidden while editing")}</small></div>
     <div class="v-line part-nav">${Object.entries(lookParts).map(([k,label])=>selectedButton("part",bi(...label),false,`data-part="${k}"`)).join("")}</div>
     <div id="partChoices"></div><div id="dyes"></div>
     ${btn("fine",bi("精细调整","Fine tune"),'id="fineTune" aria-controls="fineControls"',"v-link")}
     <div id="fineControls" hidden></div>
-    <div class="v-line">${btn("undoLook",bi("撤销","Undo"),'id="undoLook"',"v-link")}
-      ${btn("resetLook",bi("还原原貌","Original look"),"","v-link")}
-      ${btn("cancelLook",bi("取消","Cancel"),'id="cancelLook"',"v-link")}</div>
-    ${btn("saveLook",bi("保存外观","Save look"),'id="saveLook"',"primary")}`);
+    <div class="v-center">${btn("undoLook",bi("撤销","Undo"),'id="undoLook"',"v-link")}
+      ${btn("resetLook",bi("还原原貌","Original look"),"","v-link")}</div>`;
+}
+function bindFace(state){
   renderLook(state);
   bindFineDrag(state);
   $("portraitPreview").onclick=e=>{
@@ -28273,7 +28826,7 @@ views.lookbook=state=>{
     const box=e.currentTarget.getBoundingClientRect(),y=(e.clientY-box.top)/box.height,x=(e.clientX-box.left)/box.width;
     state.part=!e.detail?"face":y<.36?"ears":y<.62&&x>.2&&x<.8?"eyes":y<.82&&Math.abs(x-.5)<.15?"nose":"face";
     renderLook(state);
-  };
+  }
 };
 const starScarf={uid:"diary-scarf",name:"星星围巾",slot:"neck",kind:"scarf",motif:"star",fit:1,color:"#355e74",trim:"#fada78"};
 function initWardrobe(){
@@ -28285,26 +28838,42 @@ function wearLabel(item){
     return bi("记一次行为","Log a gesture");
   return null;
 }
-views.outfit=state=>{
-  const {id}=state,rack=state.rack??=structuredClone(wardrobe);
-  state.slot??="all";
-  const outfit=rack.outfits[id]||{},pet=wearing(styles[id],rack,id);
-  const slots={all:["全部","All"],head:["头饰","Hats"],neck:["颈饰","Scarves"],body:["衣物","Clothes"]};
-  const tools=Object.entries(slots).map(([k,label])=>selectedButton("slot",bi(...label),state.slot===k,`data-slot-filter="${k}"`)).join("");
-  const pieces=rack.items.filter(item=>state.slot==="all"||item.slot===state.slot).map(item=>{
+function fittingPieces(state){
+  const {id,rack,slot}=state,outfit=rack.outfits[id]||{};
+  if(slot==="collar")return Object.entries(bands).map(([key,[zh,en,art]])=>{
+    const selected=!outfit.neck&&state.band===paintbox[key];
+    return selectedButton("band",`<svg viewBox="-70 -50 140 100" class="cloth-icon" aria-hidden="true">
+      ${cutout("lanyard"+art,-64,-33,128,66)}</svg><b>${bi(zh,en)}</b><small>${selected?bi("已选","Selected"):bi("试戴","Try on")}</small>`,
+      selected,`data-band="${key}"`);
+  }).join("");
+  return rack.items.filter(item=>item.slot===slot).map(item=>{
     const locked=wearLabel(item),selected=outfit[item.slot]===item.uid;
-    const caption=locked||(["garden-stars","garden-scroll"].includes(item.uid)?bi("已购示例","Owned · demo"):bi("已解锁","Unlocked"));
+    const caption=locked||bi("已解锁","Unlocked");
     const title=item.uid==="diary-scarf"?bi("星星围巾","Star scarf"):itemTitle(item);
     return btn("wear",`${pieceIcon(item)}<b>${safe(title)}</b><small>${selected?bi("试穿中 · 取下","On · Remove"):caption}</small>`,
       `data-wear="${item.uid}" ${pressed(selected)} ${locked?"disabled":""}`,"v-option");
   }).join("");
-  page(`${names[id]} · ${bi("自定义","Dress up")}`,`<div class="v-fitting">
-    <button class="orbit-stage life-figure" aria-describedby="orbitKeys"></button>${orbitKeys()}</div>
-    <div class="v-line">${tools}</div><div class="wear-grid">${pieces}</div>
-    <div class="v-line">${btn("cancelLook",bi("取消","Cancel"),'id="cancelOutfit"')}
-      ${btn("wearOutfit",bi("穿上这套","Save outfit"),'id="wearOutfit"',"v-stamp")}</div>`);
+}
+views.lookbook=state=>{
+  const {id}=state;
+  state.pet??=structuredClone(styles[id]);state.history??=[];state.part??="face";
+  state.band??=styles[id].collar||"";
+  state.rack??=structuredClone(wardrobe);state.slot??="head";
+  const face=state.slot==="face";
+  const tools=Object.entries(fittingSlots).map(([key,label])=>
+    selectedButton("slot",bi(...label),state.slot===key,`data-slot-filter="${key}"`)).join("");
+  const hint=state.slot==="collar"?bi("试戴会取下围巾或领结，不改变设备绑定。","Trying a collar removes neckwear, not device pairing."):
+    bi("拖动小猫转一圈 · 再点一次取下","Drag to turn · Tap a worn piece to remove it");
+  page(`${names[id]} · ${bi("装扮","Dress up")}`,`<div class="v-switch fitting-slots">${tools}</div>
+    ${face?faceTools():`<div class="v-fitting">
+      <button class="orbit-stage life-figure" aria-describedby="orbitKeys"></button>${orbitKeys()}
+      <small>${hint}</small></div><div class="wear-grid">${fittingPieces(state)}</div>`}
+    <div class="v-line fitting-actions">${btn("cancelLook",bi("取消","Cancel"),'id="cancelLook"',"v-link")}
+      ${btn("saveLook",bi("保存装扮","Save look"),'id="saveLook"',"v-stamp")}</div>`);
+  if(face)return bindFace(state);
+  const pet=wearing(fittingTheme(state),state.rack,id);
   mountViewer(state,panel.querySelector(".life-figure"),stillFrame("stand",pet.shape),pet,"stand",names[id]);
-  currentPage().dirty=!sameData(outfit,wardrobe.outfits[id]||{});
+  updateFitting(state);
 };
 Object.assign(commands,{
   part(b,state){state.part=b.dataset.part;renderLook(state)},
@@ -28321,18 +28890,22 @@ Object.assign(commands,{
   undoLook(b,state){if(state.history.length){state.pet=state.history.pop();renderLook(state)}},
   cancelLook(){back()},
   async saveLook(b,state){
-    if(await saveLook({...petProfile(state.id),theme:state.pet},wardrobe,$("archiveError")))back();
+    const theme=fittingTheme(state);
+    const profile=sameData(theme,styles[state.id])?null:{...petProfile(state.id),theme};
+    if(await saveLook(profile,state.rack,$("archiveError")))back();
   },
-  slot(b,state){state.slot=b.dataset.slotFilter;redraw(b)},
+  slot(b,state){state.slot=b.dataset.slotFilter;redraw(b);modal.scrollTop=0},
+  band(b,state){
+    state.band=paintbox[b.dataset.band];
+    putOn(state.rack,state.id,"neck",null);
+    redraw(b);
+  },
   wear(b,state){
     const item=findPiece(state.rack,b.dataset.wear);
     if(wearLabel(item))return;
     const selected=state.rack.outfits[state.id]?.[item.slot]===item.uid;
     putOn(state.rack,state.id,item.slot,selected?null:item.uid);
     redraw(b);
-  },
-  async wearOutfit(b,state){
-    if(await saveLook(null,state.rack,$("archiveError")))back();
   }
 });
 
@@ -28344,6 +28917,14 @@ function calendarTools(state){
     ${btn("monthBook",bi("手帐贴纸","Mood stickers"),'data-stickers',"v-link")}</div>`;
 }
 const emptyDay=()=>`<p class="v-hint">${bi("这天还没有安排，可直接添加。","Nothing planned. Add an event for this day.")}</p>`;
+// The date button keeps its full accessible label and opens the unabridged list.
+function dayMarks(marks){
+  const count=marks.length;
+  if(count<=2)return marks.map(key=>eventMark(key,true)).join("");
+  const more=n=>`<span class="date-more">+${n}</span>`;
+  return `${eventMark(marks[0],true)}${more(count-1)}
+    <span class="date-wide">${eventMark(marks[1],true)}${count===3?eventMark(marks[2],true):more(count-2)}</span>`;
+}
 function plannerLead(day,time,lead){
   if(!lead||lead==="none")return bi("不提醒","No reminder");
   if(!Number.isInteger(day))return bi("请选择有效日期","Choose a date");
@@ -28518,7 +29099,7 @@ function answerQuestion(raw){
     return bi("排尿困难、反复用力却少尿或无尿、呼吸费力都需要立即联系急诊兽医。不要等待设备提醒。",
       "Trouble urinating, repeated straining with little or no urine, or labored breathing needs emergency veterinary care now. Don’t wait for a device alert.");
   if(/呕吐|吐毛球|拉稀|不吃|不喝|便血|vomit|diarrh|hairball|not eating/i.test(raw))
-    return bi("请核对时间、次数和精神状态。反复出现或明显不适，请尽快联系兽医；吐血、虚弱或连水也留不住时请立即联系急诊兽医。小栗不能诊断。",
+    return bi(`请在「全部记录 → ${attentionTitle()}」核对时间和次数，也看看猫咪的精神状态。反复出现或明显不适，请尽快联系兽医；吐血、虚弱或连水也留不住时请立即联系急诊兽医。小栗不能诊断。`,
       "Check the timing, frequency and your cat’s behavior. Contact a vet promptly for repeated symptoms. Blood in vomit, weakness or inability to keep water down warrants emergency care. I can’t diagnose.");
   const key=["weight","kitten","adult","food"].find(k=>expertTopics[k].match.test(raw));
   if(key)return bi(...expertTopics[key].answer);
@@ -28568,8 +29149,7 @@ views.advisor=state=>{
   const due=book.preferences.clocks&&taskList("active").filter(task=>task.day<=todayNumber()).length;
   page(bi("小栗 · 养猫问答","Chestnut · Cat care"),`<div class="advisor-top">${spirit()}
     <p>${bi("今天想聊聊什么？","What’s on your mind?")}<small>${bi("本地示例问答 · 不替代兽医","On-device examples · not veterinary care")}</small></p></div>
-    ${priority?row("alert",safe(names[priority.id])+" · "+healthLabel(priority),careState(priority),
-      `data-owner="${priority.id}" data-key="${priority.key}"`,notion("care")):""}
+    ${priority?attentionRow(priority):""}
     ${row("tracker",bi("待办与备忘","Tracker"),due?bi(`截至今天 · ${due} 件待办`,`${due} due by today`):
       bi("查看、改期或完成","Review, reschedule or complete"),'id="tracker"',icon("clock"))}
     <div class="ask-topics">${Object.entries(expertTopics).map(([k,item])=>
@@ -28666,7 +29246,7 @@ function bindFineDrag(state){
     };
   });
 }
-const stickerArt=key=>finds[key]?.art||`pin-${key}`;
+const stickerArt=key=>Object.hasOwn(seasons,key)?seasonalArt(key):fabric(finds[key]?.art||`pin-${key}`);
 function layers(draft){
   const keys=draft.photos.map(i=>"photo"+i);
   if(draft.sticker)keys.push("sticker");
@@ -28683,7 +29263,7 @@ function freeBoard(draft){
   return `<div class="pasteboard arranged" data-trim="${draft.frame||"none"}" data-tape="${draft.tape||"none"}">${
     layers(draft).map(key=>{
       const attr=`data-cut="${key}" style="${cutStyle(getCut(draft,key))}"`;
-      if(key==="sticker")return `<span class="paper-sticker" ${attr}>${fabric(stickerArt(draft.sticker))}</span>`;
+      if(key==="sticker")return `<span class="paper-sticker" ${attr}>${stickerArt(draft.sticker)}</span>`;
       const n=Number(key.at(-1));
       return `<figure ${attr} data-print="${n}"><img src="${roomExamples[n]}" alt="${cutTitle(key)}" draggable="false"></figure>`;
     }).join("")}</div>`;
@@ -28780,8 +29360,8 @@ Object.assign(commands,{
   }
 });
 
-return {views,install,action,strip,readings,selection,menu,tick,indicators,decorateRoom,
-  taskHeading,calendarTools,emptyDay,leadField,bindLead,decorateTask,taskBatch};
+return {views,install,action,strip,readings,selection,menu,tick,indicators,decorateRoom,lightAt,rainingAt,forgetEncounters,
+  attentionTitle,taskHeading,calendarTools,dayMarks,emptyDay,leadField,bindLead,decorateTask,taskBatch};
 })();
 /* end companion */
 async function startHome(){
