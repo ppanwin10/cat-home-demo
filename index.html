@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
+<meta name="cat-build" content="8854a1c82494fdd9">
 <meta name="cat-demo" content="V2-P0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -19173,12 +19174,12 @@ function demoVisit(id,reference){
   const birth=id==="b"?"出生年月：2021-06":"出生日期：2022-04-18";
   const text=`虚构示例 · 猫咪小家\n${id==="b"?"预防接种记录":"年度体检报告"}\n\n宠物姓名：${names[id]}\n${birth}\n就诊日期：${isoDay(day)}\n医院：${clinic}\n${id==="b"?"结论：本次接种已完成，按预约回院复核记录。":"检查结论：完成口腔检查，建议复查牙龈情况。"}\n复查日期：${isoDay(review)}\n\n仅用于体验档案和来源追溯。`;
   return {uid:"demo-"+id,pet:id,type:id==="b"?"vaccine":"visit",day,text,facts:extractFields(text),
-    original:new Blob([text],{type:"text/plain"}),filename:`${names[id]}-示例就诊记录.txt`,demo:true,note:"",created:0};
+    filename:`${names[id]}-示例就诊记录.txt`,demo:true,note:"",created:0};
 }
 function demoAdoption(){
   const text="虚构示例 · 领养记录\n宠物姓名：南瓜\n领养日期：2022-07-30\n出生日期：2022-04-18\n\n仅用于体验年龄来源核对。";
   return {uid:"demo-adopt-a",pet:"a",type:"adoption",day:parseDay("2022-07-30"),text,facts:extractFields(text),
-    original:new Blob([text],{type:"text/plain"}),filename:"南瓜-示例领养记录.txt",demo:true,note:"",created:0};
+    filename:"南瓜-示例领养记录.txt",demo:true,note:"",created:0};
 }
 
 const profiles=new Map(),documentsById=new Map();
@@ -27207,6 +27208,7 @@ views.documents=({id})=>{
     row("medical",item.label,item.note,`data-sample-doc="${key}"`)).join("")||empty(bi("示例已全部归档。","All samples have been saved.")));
 };
 views.folder=views.profile;
+views.file=views.profile;
 views.import=views.documents;
 views.medical=({id,key})=>{
   const p=petProfile(id),file={...fileSamples(id)[key],...p.healthFiles?.[key]};
