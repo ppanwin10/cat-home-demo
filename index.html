@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta name="cat-build" content="30d1d21671d0580f">
+<meta name="cat-build" content="a17620a96542549a">
 <meta name="cat-demo" content="V2-P2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4089,6 +4089,11 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
 #home .v-menu-caption,#petMenu [data-today-summary]{width:100%;text-align:center;font-size:.82rem;color:var(--ink);overflow-wrap:anywhere;line-height:1.3}
 #home .v-menu-caption{font-size:.78rem;margin-bottom:2px}
 #petMenu [data-today-summary][data-urgent]{color:#92391e}
+#petMenu [data-today-summary][role=img],#petMenu [data-today-summary] span{
+  display:flex;align-items:center;justify-content:center;gap:5px;font-variant-numeric:tabular-nums
+}
+#petMenu [data-today-summary][role=img]{gap:14px}
+#petMenu [data-today-summary] svg{width:22px;height:22px}
 #petMenu .v-reaction{
   display:flex;width:100%;align-items:center;gap:6px;line-height:1.3;padding:0 5px 6px;
   border-bottom:1px dashed #98754d80
@@ -4102,8 +4107,8 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
   background:var(--spruce);color:var(--milk);font-size:.89rem;font-weight:650;overflow-wrap:anywhere
 }
 #petMenu .reply-balloon::before{content:"";position:absolute;left:-5px;bottom:0;border:5px solid transparent;border-bottom-color:#225743}
-#home #petMenu[role=group] button{min-height:44px;padding-inline:10px;font-size:var(--label)}
-#home #petMenu[role=group] button .ico{width:1.12em;height:1.12em}
+#home #petMenu[role=group] button{min-height:44px;padding-inline:9px;font-size:var(--label);gap:5px}
+#home #petMenu[role=group] button .ico{width:23px;height:23px}
 #home #petMenu button[data-profile]{
   background:var(--spruce);color:#fff;text-shadow:none
 }
@@ -4117,8 +4122,7 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
 }
 @media(max-width:370px),(max-height:450px){
   #home #petMenu.tight{gap:3px 5px}
-  #home #petMenu.tight button{padding-inline:7px;font-size:.89rem}
-  #home #petMenu.tight :is(.v-correct,.v-journal) .ico{display:none}
+  #home #petMenu.tight button{padding-inline:6px;font-size:.88rem}
 }
 @media(orientation:portrait) and (max-height:740px){
   #home #petMenu.tight{gap:2px 5px;padding:7px 9px 9px}
@@ -4129,8 +4133,9 @@ html[lang=en] #sheet #storyWords{line-height:1.42;font-size:clamp(21px,1.4rem,29
   position:absolute;z-index:3;top:var(--inset-top);left:var(--edge);
   width:min(32rem,calc(100% - 2 * var(--edge) - 62px));
   background:var(--fleece),#ffe4bb;border:2px solid #944427;color:#73250e;
-  padding:5px 9px;min-height:44px;line-height:1.25;font-size:.94rem;box-shadow:var(--lift)
+  padding:5px 9px;min-height:44px;line-height:1.25;font-size:.94rem;box-shadow:var(--lift);gap:7px
 }
+#careFlag .ico{width:22px;height:22px}
 #home:has(#careFlag:not([hidden])) .rail{top:calc(var(--inset-top) + var(--care-height,48px))}
 #home[data-single=true] #heads,#home[data-single=true] #dock{display:none}
 #home #sampleTag{max-width:90%;white-space:normal;overflow-wrap:anywhere}
@@ -4166,7 +4171,7 @@ html[lang=en] #home #vitals .gauge>b{font-size:clamp(12px,16.5cqi,1.15rem)}
 .companion .v-option:is([aria-selected=true],[aria-pressed=true]){
   color:#fff;background:var(--accent);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px #ffffff66
 }
-.v-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.v-tabs{display:grid;grid-template-columns:1.25fr repeat(3,1fr)}
 .v-tabs .v-option{font-size:.875rem}
 html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .companion .v-tabs .v-option{white-space:normal;word-break:normal;overflow-wrap:normal}
@@ -4198,7 +4203,8 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .v-meals span{display:flex;gap:4px;align-items:center;font-size:var(--caption);color:var(--accent)}
 .v-meals b{font-size:1.1rem}
 .v-live{justify-content:space-between;border-block:1px dashed #baa578;padding-block:8px}
-.v-live span{flex:1}
+.v-live>span{flex:1}
+.v-meals span svg{width:23px!important;height:23px!important}
 #sheet .v-today .life-hero{display:grid;grid-template-columns:1fr;justify-items:center;padding:3px;margin:0;background:none;border:none;box-shadow:none}
 #sheet .v-today .life-figure{width:min(100%,210px);height:clamp(112px,19dvh,182px);--cat-scale:1}
 .v-paper,.v-entry{border-radius:19px;background:var(--fleece),#fff7e5;padding:15px;margin:13px 0;box-shadow:var(--lift)}
@@ -4268,6 +4274,7 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .journal-hand,.leaf figcaption{font-size:1.075rem;color:#593e29;margin:6px 0}
 .leaf .crayon,#storyPicture .crayon{display:block;width:100%;max-height:245px}
 .day-art{position:relative}
+#otherMoment{display:flex;margin-left:auto}
 .day-art .crayon{height:clamp(115px,23dvh,212px)}
 .day-art .seal{position:absolute;right:0;top:6px;display:grid;justify-items:center;transform:rotate(12deg);border-radius:50%;
   color:#9a462d;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:3px;padding:6px;font-size:.75rem}
@@ -4313,18 +4320,27 @@ html[lang=en] .v-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .photo-strip button{padding:4px}
 .photo-strip img{border-radius:12px;aspect-ratio:1.8;object-fit:cover}
 .photo-strip [aria-pressed=true]{outline:3px solid var(--accent)}
-.season-pins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.season-pins .v-option,.pin-receipt{display:flex;align-items:center;justify-content:start;gap:7px;text-align:start;padding:8px;font-size:.9rem}
+.paper-options .v-line{justify-content:flex-start;gap:6px}
+#sheet .paper-options button{padding:4px;border-radius:14px}
+.paper-options button svg{width:36px;height:36px}
+.season-pins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.season-pins .v-option{position:relative;display:flex;align-items:center;flex-direction:column;padding:8px 3px;border-radius:14px}
+.season-pins .corner-tag{position:absolute;bottom:0;right:0;background:#fff7e1;border-radius:50%;display:grid;place-items:center}
+#sheet .season-pins .corner-tag .ico{width:16px;height:16px;rotate:0}
+.next-season{margin-top:4px;text-align:end}
+.pin-receipt{display:flex;align-items:center;gap:7px;text-align:start;padding:8px;font-size:.9rem}
 .season-pins svg,.pin-receipt svg{width:38px;height:38px;flex:none;rotate:-8deg}
 .season-pins button[disabled]{opacity:1;border:1px dashed #ad8e6a;background:transparent}
-.season-pins button[disabled] svg{filter:grayscale(1);opacity:.58}
-.season-pins button[aria-pressed=true] small{color:#fff5da}
+.season-pins button[disabled]>svg{filter:grayscale(1);opacity:.58}
+#sheet .paper-options [aria-pressed=true],#sheet .season-pins [aria-pressed=true]{
+  background:var(--fleece),#e3eccd;box-shadow:inset 0 0 0 2px var(--accent)
+}
 .pin-receipt{margin-top:8px;border-top:1px dashed #aa805d;color:var(--accent)}
 .atlas-wrap{display:grid;grid-template-columns:minmax(0,1fr) 46px;isolation:isolate}
 .side-tags{display:flex;flex-direction:column;gap:7px;padding-block:12px;position:sticky;top:62px;height:fit-content}
 #sheet .companion .bookmark{
   writing-mode:vertical-rl;letter-spacing:.14em;line-height:1;min-width:44px;max-width:46px;
-  padding:13px 9px;border-radius:1px 15px 14px 0;color:#542f21;background:var(--fleece),#ecbb74;
+  padding:13px 5px;border-radius:1px 15px 14px 0;color:#542f21;background:var(--fleece),#ecbb74;
   box-shadow:inset 0 0 0 2px #faefd563,0 3px 5px #173d3440;border-left:4px solid #9c654724
 }
 html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacing:.02em}
@@ -4333,6 +4349,11 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #sheet .companion .bookmark[aria-pressed=true]{outline:2px dashed #654329;outline-offset:-6px}
 #sheet .bookmark[data-new]::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff6be;box-shadow:0 0 0 2px #984728}
 #atlasIndex{padding-inline:7px;min-width:44px}
+#storyCount{display:grid;gap:3px;justify-items:center;font-variant-numeric:tabular-nums}
+#storyCount progress{width:65px;height:8px;accent-color:var(--accent)}
+#sheet .shelf-tabs{gap:4px}
+#sheet .shelf-tabs button{font-size:.82rem}
+.atlas-leaf .first-tip{margin-block:8px}
 .leaf-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
 #sheet .atlas-leaf h3{margin:3px 0;color:var(--edge-ink);font-size:1.19rem}
 .atlas-leaf{padding-block:2px 9px}
@@ -4354,10 +4375,8 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   display:grid;grid-template-columns:auto 1fr;text-align:start;gap:4px 6px;padding:8px 2px;
   font-size:.91rem;border-radius:0;border-bottom:1px dashed #af8358;color:var(--ink)
 }
-.index-entry>span{font:italic .85rem Georgia,serif;color:#995130}
 #sheet .index-entry[aria-current]{background:var(--fleece),#e2e9cb;border-radius:8px}
-.index-entry small{grid-column:1/-1;display:flex;align-items:center;gap:5px}
-.index-entry .ico{width:1em;height:1em}
+.index-entry :is(.ico,.cloth-mark){width:20px;height:20px}
 .v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 11px;margin:16px 0}
 .print-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   background:#fffdf4;box-shadow:0 2px 0 #92653844,1px 4px 8px #51391b25;min-height:121px;
@@ -4404,38 +4423,50 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   background:var(--spruce);color:var(--milk);font-size:.94rem;padding:6px 12px;
   border-radius:21px;box-shadow:var(--pressed);outline:1px dashed #fcdf97a1;outline-offset:-5px
 }
-#home #myHome .ico{width:24px;height:24px}
+#home #myHome :is(.ico,.calendar-icon){width:28px;height:28px}
 #home #myHome[data-phase=gift]{background:var(--fleece),#9a3f2f}
 #home.replay #myHome{display:none}
 #home:not(.replay) #dock{bottom:calc(var(--inset-bottom) + 55px)}
 .felt-piece{width:70px;height:70px;max-width:100%}
 .gift-stage,.v-surprise,.badge-line{display:flex;align-items:center;gap:12px}
 .badge-line{border-bottom:1px dashed #ad9164;padding-block:12px}
-.badge-line svg{width:44px;height:44px}
+.badge-line>svg{width:44px;height:44px}
+.badge-line span .ico{display:inline-block;vertical-align:middle;margin-inline-start:8px}
 .gift-stage{justify-content:center}
 #sheet .gift-stage .puppet{position:static;width:68%;max-height:192px;height:auto;aspect-ratio:420/360}
 #sheet .v-pair .tiny-preview{background:none}
 #sheet .v-pair .tiny-preview svg{max-height:none}
 .gift-stage>.felt-piece{height:45px;margin:16% 0 0 -14%;transform:rotate(-14deg)}
-.v-surprise{width:100%;color:var(--accent)}
-.v-surprise .felt-piece{width:62px;height:53px}
+.v-surprise{width:100%;color:var(--accent);gap:10px}
+.v-surprise .felt-piece{width:52px;height:48px}
+#outing{padding:8px 10px;text-align:center}
+#exploring{display:flex;gap:7px;align-items:center;justify-content:center}
+#sheet .studio-tools button{display:flex;flex-direction:column;padding:10px 2px;gap:5px;font-size:.94rem}
+#sheet .studio-tools .tool-art>svg,#arrangeRoom .furniture-icon{width:43px;height:43px}
+#shareStatus{font-size:var(--caption);text-align:center;color:var(--accent);margin:8px 0}
+#shareStatus input{display:block;font-size:1rem;padding:8px;min-height:44px;width:100%}
 .v-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;margin:14px 0}
+#sheet[data-page=studio] .v-scenes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.locked-scene .cloth-mark{width:44px;height:44px}
+.locked-scene b{display:flex;align-items:center;gap:4px}
+.locked-scene .ico{width:16px;height:16px}
 .v-scenes .room-card,.locked-scene{min-width:0;flex-direction:column;gap:6px;padding:5px 5px 9px;border-radius:15px;
   font-size:.96rem;text-align:center;display:flex;align-items:center;justify-content:center}
 .v-scenes .room-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--mint)}
 .v-scenes .back-sample{width:100%;height:auto;border-radius:11px}
 .furniture-icon{display:block;pointer-events:none;width:100%;overflow:visible;filter:drop-shadow(0 2px 2px #54351440)}
-#arrangeRoom .furniture-icon{width:59px}
 .room-workbench{display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
 #roomBoard{
   position:relative;isolation:isolate;width:100%;aspect-ratio:420/338;margin-inline:auto;
   border-radius:18px;background:var(--linen),#edd0a1;box-shadow:var(--lift)
 }
 .rug-scene{width:100%;height:100%;border-radius:inherit;overflow:hidden;display:block}
+#sheet #roomBoard .first-tip{position:absolute;top:4px;left:50%;translate:-50% 0;width:max-content;max-width:95%;z-index:1}
 #sheet #roomBoard .rug-spot,.moving-piece{
-  position:absolute;translate:-50% -50%;padding:0;min-width:44px;min-height:44px;display:grid;
+  position:absolute;translate:-50% -50%;padding:0;min-width:44px;height:max(44px,14%);min-height:44px;display:grid;
   place-items:center;border-radius:40%;box-shadow:none;background:transparent;transform:none
 }
+#roomBoard .rug-spot .furniture-icon{height:100%;max-height:100%;position:absolute}
 #roomBoard .rug-spot::before{
   content:"";position:absolute;width:76%;height:41%;bottom:4%;border-radius:50%;z-index:-1;
   background:#fff9e949;border:1px dashed #654b36a6;box-shadow:0 1px 0 #fff2c69c
@@ -4450,11 +4481,21 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
 }
 #sheet .room-workbench .in-hand{opacity:.44;cursor:grabbing}
-.room-workbench .v-hint{margin:10px 0 2px}
+.room-workbench .room-tools b{flex:1 1 84px;text-align:start;overflow-wrap:normal}
 .piece-library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:4px}
-#sheet .piece-library button{flex-direction:column;padding:6px 2px;gap:2px;font-size:.9rem;border-radius:13px}
-.piece-library svg{height:clamp(36px,6dvh,63px)}
-.piece-library button[aria-pressed=true] small{color:var(--milk)}
+#sheet .piece-library button{padding:7px 4px;font-size:.9rem;border-radius:13px}
+.piece-library .furniture-icon{height:clamp(48px,8dvh,75px)}
+#sheet :is(.piece-library,.wear-grid) .v-option{position:relative}
+#sheet :is(.piece-library,.wear-grid) .v-option[aria-pressed=true]{
+  background:var(--fleece),#e3eccd;box-shadow:inset 0 0 0 2px var(--accent)
+}
+#sheet :is(.piece-library,.wear-grid) .corner-tag,.companion .locked-tag{
+  display:flex;align-items:center;justify-content:center;gap:4px;background:var(--linen),#fff8df;
+  border-radius:14px;position:absolute;color:#503c29;font-weight:690
+}
+.corner-tag{width:24px;height:24px;top:3px;right:4px}
+.companion .locked-tag{font-size:.78rem;padding:2px 6px;bottom:4px}
+.corner-tag .ico,.locked-tag .ico{width:16px;height:16px}
 #sheet .piece-library button:disabled{opacity:1;border:1px dashed #af9165;background:transparent}
 .piece-library button:disabled .furniture-icon{filter:grayscale(1);opacity:.55}
 .room-workbench .v-line button{padding-inline:7px}
@@ -4462,17 +4503,17 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 .mirror #portraitPreview{width:min(72%,260px);height:clamp(150px,29dvh,268px);padding:12px;
   background:radial-gradient(ellipse at center,#fff6d9,#f5deac);border:2px solid #936745;border-radius:47%;
   box-shadow:inset 0 0 0 5px #c28e5c,inset 0 0 0 7px #895733,0 5px 5px #835c3738;margin-bottom:8px}
-.mirror svg,.part-nav svg{width:100%;height:100%;pointer-events:none}
+#portraitPreview svg{width:100%;height:100%;pointer-events:none}
 .part-nav{margin:12px 0 6px;gap:4px}
 #sheet .part-nav button{flex:1 1 auto;padding:4px 7px}
 #partChoices,.wear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0}
 #sheet :is(#partChoices,.wear-grid) .v-option{flex-direction:column;padding:7px 3px;gap:5px}
 #partChoices svg,.wear-grid .cloth-icon{width:100%;height:clamp(54px,9dvh,86px)}
-.wear-grid .v-option[aria-pressed=true] small{color:#fff7de}
-.wear-grid button[disabled]{opacity:.79;border-style:dashed}
+.wear-grid button[disabled]{opacity:1;border:1px dashed #aa8b6c}
+.wear-grid button[disabled] .cloth-icon{opacity:.52;filter:grayscale(.8)}
 #dyes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-block:12px}
 #dyes button{padding:6px 8px;font-size:var(--caption)}
-#dyes i{width:21px;height:21px;border:1px solid #482b2369;border-radius:50%}
+#dyes i{width:25px;height:25px;border:1px solid #482b2369;border-radius:50%;background-image:var(--fleece)}
 #sheet .v-fitting .life-figure{height:clamp(135px,27dvh,228px);width:min(100%,310px);--cat-scale:1;margin-inline:auto}
 #sheet .v-fitting .life-figure .puppet{height:100%;width:100%;max-width:100%}
 #sheet .fitting-slots{margin-top:0}
@@ -4482,8 +4523,7 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   #sheet[data-page=furnish] .sheet-head{margin-top:3px;padding-block:3px;min-height:50px}
   #sheet[data-page=furnish]:has(.companion) #panel{padding-block:4px calc(8px + env(safe-area-inset-bottom))}
   #sheet .piece-library button{padding-block:3px;font-size:.86rem}
-  .piece-library svg{height:33px}
-  .piece-library small{font-size:.78rem}
+  .piece-library .furniture-icon{height:52px}
   #sheet .companion #saveRoom{margin-top:8px}
 }
 @media(orientation:portrait) and (max-height:730px){
@@ -4493,7 +4533,6 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
   .room-workbench>div+div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
   .room-workbench .piece-library{grid-area:2/1/3/-1}
   #sheet .companion #saveRoom{grid-area:1/2;margin:0;padding:4px 9px;font-size:.93rem;align-self:center}
-  .room-workbench .v-line .ico{display:none}
 }
 @media(orientation:landscape) and (max-height:540px){
   #sheet[data-page=furnish]:has(.companion){width:min(96vw,880px);max-width:96vw}
@@ -4504,8 +4543,7 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 }
 @media(max-width:370px){
   #home #myHome{font-size:.82rem;padding-inline:9px}
-  #home #myHome .ico{display:none}
-  .wear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #home #myHome span{display:none}
 }
 
 #sheet .calendar-tools>.v-link{flex:none}
@@ -4524,15 +4562,14 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 }
 #sheet .milestones #selectedEvents>.v-hint{margin:12px}
 #sheet #leadPreview{display:block;color:var(--dim);margin:8px 0 14px}
-.advisor-top{display:flex;align-items:center;gap:15px;color:var(--accent);font-size:1.1rem;font-weight:680}
-.advisor-top .spirit{height:81px;width:72px}
+.advisor-top{display:flex;align-items:center;gap:10px;margin:12px 0 6px;color:var(--accent)}
+.advisor-top .spirit{height:64px;width:58px}
 .advisor-top small{font-weight:500}
-.ask-topics{display:flex;flex-direction:column;align-items:start;gap:9px;margin-block:12px}
-#sheet .ask-topics .v-option{text-align:left;border-radius:18px 18px 18px 5px;padding-inline:15px}
+#sheet .ask-topics .v-option{border-radius:18px 18px 18px 5px}
 #expertReply{padding:14px 16px;line-height:1.7}
 #expertReply p{margin-top:10px}
 #sheet .companion #question{width:100%;max-height:8rem;overflow:auto;font-size:1rem}
-#sheet .companion #send{width:auto;min-width:86px;border-radius:18px;font-size:1rem}
+#sheet .companion #send{width:50px;min-width:50px;height:50px;border-radius:50%}
 @media(max-width:360px){
   #sheet .calendar-tools .v-link{font-size:.84rem;padding:4px}
   #sheet .calendar-tools .watch-select>span{display:none}
@@ -4541,9 +4578,7 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #sheet .mirror #portraitPreview.is-sculpting{
   touch-action:none;cursor:ew-resize;outline:2px dashed var(--accent);outline-offset:2px
 }
-#fineTune{display:flex;margin-inline:auto}
-#fineTune::after{content:"＋";font-weight:700}
-#fineTune[aria-expanded=true]::after{content:"−"}
+#fineTune{display:flex}
 #sheet[data-page=lookbook]:has(#fineTune[aria-expanded=true]) #partChoices{display:none}
 #sheet[data-page=lookbook]:has(#fineTune[aria-expanded=true]) .mirror small{display:none}
 #fineControls,#placementControls:not(:empty){padding:10px 12px;border-radius:16px;background:var(--fleece),#ead6ad55}
@@ -4562,8 +4597,13 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 #collagePreview [data-cut]{cursor:move;touch-action:none;-webkit-touch-callout:none}
 #collagePreview [data-cut]>*{pointer-events:none}
 #collagePreview [data-cut].picked{outline:2px dashed #195a42;outline-offset:2px}
-.layout-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
-.layout-tools button{border-radius:10px;background:#fff9e9}
+.layout-tools{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:5px;margin-top:9px}
+.layout-tools button{border-radius:12px;background:var(--linen),#fff9e9}
+.layout-tools [data-tool=shrink]{grid-column:1}
+.cut-actions{gap:5px}
+#sheet .cut-actions button{padding:4px}
+.cut-actions :is(img,svg){width:34px;height:34px;object-fit:cover;border-radius:6px}
+.cut-actions #undoPaste{margin-left:auto}
 @media(max-height:730px) and (orientation:portrait){
   #sheet[data-page=lookbook] .mirror #portraitPreview{height:min(23dvh,153px);margin-block:3px}
   #sheet .v-today .life-figure{height:clamp(94px,16dvh,109px)}
@@ -4577,6 +4617,88 @@ html[lang=en] #sheet .companion .bookmark{writing-mode:vertical-rl;letter-spacin
 @media(orientation:landscape) and (max-height:530px){
   #sheet .mirror #portraitPreview{height:143px}
   #collagePreview .pasteboard.arranged{max-width:340px;margin-inline:auto}
+}
+
+/* A cloth mark, optional short caption, and a full-size hit area. */
+#sheet .companion button:not(.pixel,.date-cell),#sheet .v-tool,#sheet .plain-icon,
+#home #myHome,#home #petMenu button{min-width:44px;min-height:44px}
+#sheet .v-tool,#home .v-tool{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tool-art{display:grid;place-items:center;flex:none;pointer-events:none}
+.tool-label{line-height:1.25;text-wrap:balance}
+.cloth-mark{width:26px;height:26px;filter:drop-shadow(-.5px 1px 1px #6d422e40)}
+#sheet .tool-art>svg{width:25px;height:25px;flex:none}
+#sheet .tool-art,#sheet .tool-label{pointer-events:none}
+#sheet .v-tool:not(:has(.tool-label)){padding:6px}
+#sheet .v-tool:is(.primary,.v-stamp) .ico:has(use[href="#ic-check"]){filter:brightness(0) invert(1)}
+#sheet .v-tool:is(.v-option,[data-lesson])[aria-pressed=true],
+#sheet .v-tabs [aria-selected=true]{
+  color:var(--accent);background:var(--fleece),#e4eed4;box-shadow:inset 0 0 0 2px var(--accent)
+}
+#sheet #calendarModes [aria-pressed=true] .ico{filter:brightness(0) invert(1)}
+#sheet .v-tool:focus-visible,#sheet .v-option:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+#sheet .sheet-head :is(#back,#close),#sheet :is(#choiceBack,#reviewBack,#choiceCancel){
+  background:var(--fleece),#fcf3db;border-radius:50%;box-shadow:0 1px 3px #56331b30;
+  color:var(--accent);border:1px dashed #af8c5d9c
+}
+#sheet .sheet-head #close .ico{filter:drop-shadow(0 1px 1px #56331b38)}
+#sheet .sheet-head #back .ico{stroke-width:3.5}
+#sheet .first-tip{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;padding-left:14px;
+  text-align:start;font-size:var(--caption);font-weight:600;line-height:1.35;
+  width:fit-content;max-width:100%;margin:6px auto;background:var(--fleece),#f8e3ac;
+  border-radius:18px 18px 18px 5px;color:#573d29;box-shadow:0 2px 4px #61401c2b
+}
+#sheet .first-tip button{flex:none;border-radius:50%}
+#sheet .first-tip .tool-art>svg{width:16px;height:16px}
+#sheet .quick-tools{gap:6px}
+#sheet .quick-tools .v-tool{
+  flex:1 1 44px;min-width:44px;border-radius:15px;padding:5px 3px;
+  background:var(--fleece),#fff8e3;box-shadow:0 2px 0 #93603930
+}
+#sheet :is(.fitting-slots,.part-nav,.v-tabs,.series-icons,.scenarios,.shelf-tabs,.studio-tools,.ask-topics) .v-tool{
+  padding:6px 3px;flex-direction:column;gap:3px;border-radius:15px;font-size:.88rem
+}
+#sheet :is(.fitting-slots,.series-icons,.studio-tools,.ask-topics) .tool-art>svg{width:32px;height:32px}
+#sheet :is(.part-nav,.fitting-slots) .v-tool{flex:1 1 44px}
+#sheet .v-row>.cloth-mark,#sheet .v-row>.calendar-icon{width:27px;height:27px}
+#sheet .v-row>.avatar{flex:0 0 44px}
+#sheet .companion .v-row[data-record]{padding-block:8px;gap:9px}
+.source-line{text-align:end}
+.scenarios,.studio-tools,.periods,.series-icons,.shelf-tabs,.ask-topics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0
+}
+.scenarios,.studio-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet .periods .v-tool{padding-inline:3px;font-size:.92rem}
+#sheet .practice-group .v-tool{gap:5px;font-size:.93rem;padding:6px 3px}
+#sheet .practice-group .v-tool:only-of-type{justify-content:center}
+#sheet .practice-group .tool-art>svg{width:27px;height:27px}
+#sheet .v-options:has([data-symptom=strain]) [data-symptom=strain]{grid-column:1/-1}
+#sheet .v-form :is([data-symptom],[data-actual]){justify-content:start;padding-inline:12px}
+#sheet .correction-picks .tiny-preview{width:38px;height:32px}
+#sheet .correction-picks .tiny-preview svg{width:100%;height:100%}
+#sheet .correction-picks button{justify-content:start}
+#sheet .correction-picks .tool-art{width:38px}
+#sheet .v-row#nightPlay{color:var(--accent);background:var(--fleece),#e2ecd4;border-radius:18px;padding-inline:12px}
+.v-tool[aria-pressed=true] .tool-label,.v-tabs [aria-selected=true] .tool-label{font-weight:740}
+@media(max-width:370px),(max-height:520px){
+  #sheet .companion .v-tool{padding-inline:5px;font-size:.86rem}
+  #sheet .companion :is(.series-icons,.v-tabs,.scenarios,.ask-topics,.fitting-slots) .tool-art>svg{width:25px;height:25px}
+  #sheet .quick-tools .v-tool{gap:4px}
+  #sheet .series-icons,#sheet .periods{gap:4px}
+  #sheet .practice-group .v-tool{flex-direction:column}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #sheet .practice-group .v-tool{flex-direction:row}
+}
+@media(max-width:369px){
+  html[lang=en] #sheet .fitting-slots button{font-size:.8rem;padding-inline:1px}
+  html[lang=en] #home #petMenu.tight :is(.v-correct,.v-journal) .tool-label,
+  html[lang=en] #sheet :is(#putAwayPiece,#saveRoom) .tool-label{display:none}
+  #sheet[data-page=stickers] .v-month .date-grid{gap:0;margin-inline:calc(1px - var(--g))}
+  #sheet[data-page=stickers]{width:calc(100vw - 4px);max-width:calc(100vw - 4px);--g:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .first-tip{animation:peek-in .18s var(--arrive)}
 }
 
 </style>
@@ -14536,7 +14658,7 @@ function practiceView({kind}){
         ${group(bi("好奇与探索","Curiosity"),["watchPom","aroundCorner","testBall"])}
         ${group(bi("小家里的庆祝","Celebrations"),["welcome","birthday","room"])}
         ${group(bi("身体行为 · 非诊断","Physical behavior · Not a diagnosis"),["heat"])}
-        <p>${bi("虚构示例，不是家里的记录。不播放声音，也不会保存到报告。","Fictional, silent scenes. These aren’t your pets’ records and won’t appear in reports.")}</p>
+        <p>${bi("示例动画，不计入报告。","Demo scenes stay out of reports.")}</p>
       </div>
     </div>`);
   const stage=$("practiceStage"),scrub=$("practiceScrub"),spaceButton=$("practiceSpace"),toggle=$("practiceToggle");
@@ -14601,7 +14723,7 @@ function practiceView({kind}){
       put(spaceButton,"aria-disabled",String(!active));
       if(stage.classList.contains("can-wait")!==active)stage.classList.toggle("can-wait",active);
       const label=gave?bi("已留出空间","Space given"):active?bi("留出空间","Give space"):bi("静静等候","Wait quietly");
-      if(spaceButton.textContent!==label)spaceButton.textContent=label;
+      if(spaceButton.getAttribute("aria-label")!==label)companion.setTool(spaceButton,gave?"check":"back",label,gave?bi("已退","Done"):active?bi("退开","Step back"):bi("等候","Wait"));
     }
   }
   function tick(now){
@@ -16057,9 +16179,9 @@ function drawOccasion(protectedAreas,occupied){
 
 const invitations=()=>book.items.filter(t=>taskActive(t)&&t.type==="event"&&t.event==="invite");
 const reminderRows={
-  health:["健康变化","Health changes","在小栗中显示待核对的事。关闭不会隐藏首页预警。","Show pending health checks in the assistant. Home alerts remain visible."],
+  health:["健康变化","Health changes","关闭不影响首页预警。","Home alerts stay visible."],
   follow:["复查日期","Follow-ups","档案原文明确列出的复查，提前一周内提醒一次。","One reminder within seven days of a documented follow-up."],
-  clocks:["家庭待办","Family tasks","仅在小栗中显示到期事项，不会调用系统。","See due tasks in the assistant only. No system notification."],
+  clocks:["家庭待办","Family tasks","显示到期事项。","Show tasks due."],
   events:["活动订阅","Activity subscriptions","只提醒已订阅的活动，如喝水、进食。邀玩单独设置。","Only activities you subscribe to, like eating or drinking. Play invitations are separate."],
   milestones:["生日与事件","Birthdays & events","只在当天上午 9 点提醒已开启的生日或事件。新建事件不会自动提醒。","At 9 am for birthdays and events you opted into. New events don’t set reminders."],
   mood:["日常心情","Mood changes","新片段的心情与上次不同时提醒，每只猫每天最多一次。","When a new clip shows a change, at most once per cat per day."],
@@ -16083,15 +16205,14 @@ function reminderRow(key){
 function reminderView(){
   const choices=book.items.filter(t=>taskActive(t)&&t.type!=="memo"&&t.event!=="invite");
   openSheet(bi("提醒","Reminders"),`
-    <p class="fine alert-line">${bi(`仅在小家打开时由${safe(guide.name)}发到对话，不发系统通知。`,
-      `Messages appear in ${safe(guide.name)}’s chat while the app is open. No system notifications.`)}</p>
+    <p class="fine alert-line">${bi("仅小栗内提醒，不发系统通知。","In-app reminders only. No system notifications.")}</p>
     <p id="inviteSave" data-scope="preference" role="alert" class="error"></p>
     <h3 class="pref-title">${companion.attentionTitle()}</h3>${reminderRow("health")}
     <h3 class="pref-title">${bi("我的安排","My reminders")}</h3>${reminderRow("clocks")}${calendarLink("all")}
     ${choices.length?`<details class="reminder-items"><summary>${bi(`已设的日程与订阅 · ${choices.length}`,`Saved schedules and subscriptions · ${choices.length}`)}</summary>
       ${choices.map(t=>`<p data-verbatim>${safe(locale==="en"?englishTask(t):describeTask(t))}</p>`).join("")}</details>`:""}
 
-    ${settingsLink("chat","idea",bi(`让${safe(guide.name)}设置提醒`,`Ask ${safe(guide.name)} for a reminder`),bi("例如：每天晚上八点提醒我换水","Try: Remind me every day at 8 pm to change the water."))}`);
+    ${settingsLink("chat","idea",bi("小栗","Chestnut"))}`);
 }
 function toggleReminder(button,approved=false){
   const key=button.dataset.reminder;
@@ -16548,7 +16669,7 @@ function flagSelection(){
   syncClockLabel();
   const empty=$("emptyHome");
   empty.hidden=actors.size!==0;
-  if(!actors.size)empty.innerHTML=icon("paw")+bi("添加或恢复宠物","Add or restore a pet");
+  if(!actors.size)companion.setTool(empty,"paw",bi("添加或恢复宠物","Add or restore a pet"),bi("添加","Add"));
   document.body.dataset.cat=!focus?"all":residents.includes(focus)||homePair.includes(focus)?focus:"custom";
   $("allPets").setAttribute("aria-pressed",String(framing==="all"));
   for(const [id,a] of actors){
@@ -16708,6 +16829,7 @@ function openSheet(title,html){
       {duration:182,easing:"cubic-bezier(.2,.74,.28,1)"});
   }
   localizePart(panel);
+  companion.sheetControls();
   installChoices();
   rememberDraft();
   if(!modal.open)modal.showModal();
@@ -20992,9 +21114,9 @@ function settingsLink(page,symbol,label,detail=""){
 }
 function settingsView(){
   openSheet("设置",[
-    settingsLink("pets","paw",bi("宠物管理","Manage pets"),bi("添加、编辑和归档","Add, edit or archive a pet")),
-    settingsLink("rooms","home",bi("我的小家","My rooms"),roomTitle()),
-    settingsLink("reminders","clock",bi("提醒","Reminders"),bi(`${guide.name}的对话消息`,`Messages from ${guide.name}`)),
+    settingsLink("pets","paw",bi("猫咪","Cats")),
+    settingsLink("rooms","home",bi("小家","Rooms"),roomTitle()),
+    settingsLink("reminders","clock",bi("提醒","Reminders")),
     settingsLink("language","voice",bi("语言","Language"),languageLabel(locale)),
     settingsLink("about","book",bi("关于","About"))
   ].join(""));
@@ -21923,9 +22045,10 @@ function reflectLanguage(){
   document.title=bi("猫咪小家 · 一起过一天","Cats at Home · A day together");
   labelGuide();
   labelCalendar();
+  $("now").setAttribute("aria-label",bi("回到现在","Back to live"));
   document.querySelector(".skip").textContent=tr("选择宠物");
   document.querySelector("noscript").textContent=tr("请用支持 JavaScript 的浏览器打开猫咪小家。");
-  const badges={allPets:["全家","All"],now:["回到现在","Live"],identity:["编辑","Edit"],manageCloset:["管理","Manage"],editTimeline:["更正","Edit"]};
+  const badges={allPets:["全家","All"],now:["现在","Live"],identity:["编辑","Edit"],manageCloset:["管理","Manage"],editTimeline:["更正","Edit"]};
   for(const [id,label] of Object.entries(badges))$(id).lastChild.textContent=bi(...label);
   $("sampleTag").textContent=tr("示例状态");
   home.querySelector("h1").textContent=tr("猫咪小家");
@@ -23099,7 +23222,7 @@ function dayBudget(m){
   const keys=sliceOrder.map((key,i)=>{
     const n=sample.portions[i],share=sample.shares[i];
     return `<button class="pie-key" data-slice="${key}" data-minutes="${n}" data-share="${share}"
-      aria-controls="sliceDetail" aria-pressed="false" style="--wool:${daySlices[key][2]}">
+      aria-label="${safe(daySliceName(key))} · ${n?legendTime(n):"—"} · ${n?safe(shareText(share,n)):"—"}" aria-controls="sliceDetail" aria-pressed="false" style="--wool:${daySlices[key][2]}">
       <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--wool)"/>${sliceSymbol(key,18,18,13)}</svg>
       <span><b>${daySliceName(key)}</b><small>${n?legendTime(n):"—"}</small></span>
       <strong>${n?safe(shareText(share,n)):"—"}</strong></button>`;
@@ -23448,7 +23571,7 @@ function noteView(state){
     const n=buttons.filter(b=>b.getAttribute("aria-pressed")==="true").length;
     const full=n===buttons.length;
     $("peopleCount").textContent=bi(`已选 ${n} / ${buttons.length}`,`${n} of ${buttons.length} selected`);
-    $("pickEveryone").textContent=full?bi("取消全选","Clear all"):bi("全选","Select all");
+    companion.setTool($("pickEveryone"),full?"close":"check",full?bi("取消全选","Clear all"):bi("全选","Select all"),full?bi("清空","Clear"):bi("全选","All"));
     $("pickEveryone").setAttribute("aria-pressed",String(full));
   };
   if(buttons.length){
@@ -23843,7 +23966,7 @@ function milestoneRow(e,agenda=null){
   const names=all?familyLabel():participantNames(ids);
   const when=[!agenda&&dateSource(e.day),eventTime(e),repeats(e)&&repeatLabel(e),safe(names)].filter(Boolean).join(" · ");
   const past=agenda&&pastInList(e,agenda);
-  return `<button class="record-line milestone-line" data-open-event="${safe(occurrenceToken(e))}" data-verbatim
+  return `<button class="record-line milestone-line" data-open-event="${safe(occurrenceToken(e))}" aria-label="${safe(eventHeading(e))} · ${when}" data-verbatim
     ${past?"data-past":""} ${agenda?`aria-describedby="date-${e.day}" data-at="${safe((e.time||e.at||"").slice(0,5))}"`:""}
     data-id="${e.id}" data-event="${e.kind}" data-date="${isoDay(e.day)}" ${e.personal?`data-personal="${safe(e.uid)}"`:""}>
     ${eventMark(eventMarkKey(e))}<span><b>${safe(eventHeading(e))}</b>
@@ -24124,6 +24247,8 @@ function bindCalendarModes(state){
     <button data-calendar-mode="month" aria-pressed="${!state.list}">${bi("月历","Month")}</button>
     <button data-calendar-mode="list" aria-pressed="${!!state.list}">${bi("列表","List")}</button>
   </div>`);
+  companion.setTool($("calendarModes").firstElementChild,"month",bi("月历","Month"));
+  companion.setTool($("calendarModes").lastElementChild,"list",bi("列表","List"));
   $("calendarModes").onclick=e=>{
     const next=e.target.closest("button")?.dataset.calendarMode;
     if(!next||!!state.list===(next==="list"))return;
@@ -24166,7 +24291,7 @@ function agendaDay(pool,day,now){
   const time=`<time>${bi("现在","Now")} ${clock}</time>`;
   const date=`<button id="date-${day}" class="agenda-date" data-agenda-date="${stamp}"
     aria-label="${bi(`在月历中查看${title}`,`Show ${title} in Month`)}" ${past?"data-past":""}
-    ${today&&split<0?"data-agenda-now":""}><span>${label}${icon("right")}</span>${today&&split<0?time:""}</button>`;
+    ${today&&split<0?"data-agenda-now":""}><span>${icon("clock")}${label}${icon("right")}</span>${today&&split<0?time:""}</button>`;
   const rows=events.map((event,i)=>milestoneRow(event,now)+(i===split?
     `<div class="now-line" data-agenda-now><span>${shortDate(day)}</span>${time}</div>`:"")).join("");
   return `<section class="agenda-day" data-agenda-day="${day}">${date}${rows}</section>`;
@@ -26590,7 +26715,7 @@ function showChoices(field,face){
   $("choiceTitle").textContent=clips?bi("关联片段","Link a clip"):face.getAttribute("aria-label");
   $("choiceBack").innerHTML=icon("back");
   $("choiceBack").setAttribute("aria-label",bi("返回，不更改","Go back without changing"));
-  $("choiceCancel").textContent=bi("取消","Cancel");
+  companion.setTool($("choiceCancel"),"close",bi("取消","Cancel"));
   $("choiceBack").hidden=$("choiceExpand").hidden=$("choiceEmpty").hidden=true;
   $("choiceFind").hidden=!clips;
   choiceQuery.value="";
@@ -26739,13 +26864,14 @@ function requestReview(options,apply,trigger=reviewTrigger||document.activeEleme
     <footer><button type="button" class="secondary" id="reviewCancel">${safe(options.cancelText||bi("取消","Cancel"))}</button>
       <button type="button" class="primary${danger?" danger":""}" id="reviewApply">${safe(action)}</button></footer>`;
   reviewPanel.hidden=false;
+  companion.reviewControls();
   const footer=reviewPanel.querySelector("footer");
   const canSeeCancel=getComputedStyle(footer).position==="sticky"||modal.scrollHeight<=modal.clientHeight;
   $(canSeeCancel?"reviewCancel":"reviewBack").focus({preventScroll:true});
   modal.scrollTop=0;
   if(scopes.length){
     const options={one:["删除这一次","Delete this one"],before:["删除此前的","Delete earlier"],from:["删除这次及以后","Delete from here"],all:["删除整个系列","Delete series"]};
-    const selected=()=>$("reviewApply").textContent=bi(...options[reviewPanel.querySelector("input:checked").value]);
+    const selected=()=>companion.setTool($("reviewApply"),"delete",bi(...options[reviewPanel.querySelector("input:checked").value]),bi("删除","Delete"));
     $("reviewScopes").onchange=selected;selected();
   }
 }
@@ -26861,8 +26987,9 @@ const household=()=>petProfile("all");
 const currentPage=()=>screens.at(-1);
 const btn=(command,label,attributes="",style="v-button")=>
   `<button type="button" class="${style}" data-v="${command}" ${attributes}>${label}</button>`;
-const row=(command,title,caption="",attributes="",art="")=>btn(command,
-  `${art}<span><b>${title}</b>${caption?`<small>${caption}</small>`:""}</span>${icon("right")}`,attributes,"v-row");
+const row=(command,title,caption="",attributes="",art="",label=title)=>btn(command,
+  `${art}<span><b>${title}</b>${caption?`<small>${caption}</small>`:""}</span>${icon("right")}`,
+  `${attributes} aria-label="${label}${caption?" · "+caption:""}"`,"v-row");
 const empty=message=>`<p class="v-empty">${message}</p>`;
 const pressed=selected=>`aria-pressed="${Boolean(selected)}"`;
 const selectedButton=(command,label,selected,attributes="")=>
@@ -26957,16 +27084,10 @@ function install(){
   if(!canSavePets()&&!storageNote)storageNote=bi("只读示例，无法保存。","Read-only demo. Changes can’t be saved.");
 }
 views.about=()=>page(bi("关于猫咪小家","About Cats at Home"),`
-  <p class="v-hint">${bi("V2 · 互动试玩","V2 · Interactive demo")}</p>
-  <h3>${bi("这里是示例家庭","Meet a sample household")}</h3>
-  <p>${bi("猫、活动、设备信号、位置和体征都是虚构示例。没有连接项圈、相册、医院或云端服务。画面不是录像，提示不是诊断。",
-    "The cats, actions, locations and readings are simulated. No collar, photo library, clinic or cloud service is connected. Scenes aren’t recordings. Alerts aren’t diagnoses.")}</p>
-  <h3>${bi("怎么玩","Getting started")}</h3>
-  <p>${bi("点猫看详情或更正，点时钟试试离线或异常情境。添加第二只示例猫，分别绑定项圈后，可以查看猫咪互动。",
-    "Tap a cat for details or corrections. Try offline or health scenarios at the clock. Link two demo cats to separate collars to see shared moments.")}</p>
-  <h3>${bi("保存范围","What gets saved")}</h3>
-  <p>${bi("仅存于这个浏览器。请勿输入真实个人或病历信息。清除网站数据会丢失试玩内容。不会发送系统通知。",
-    "Stored in this browser only. Don’t enter personal details or medical records. Clearing site data removes the demo changes. No system notifications.")}</p>`);
+  <h3>${bi("V2 · 互动试玩","V2 · Interactive demo")}</h3>
+  <p>${bi("猫和读数都是示例。未连接设备、医院或云端；提示不是诊断。","Simulated cats and readings. No devices, clinics or cloud services. Alerts aren’t diagnoses.")}</p>
+  <p>${bi("只存在此浏览器，清除网站数据会丢失。请勿输入真实病历或个人信息。","Clearing site data erases your demo. Don’t enter real records or personal details.")}</p>
+  <p>${bi("提醒仅在小家内显示，不发系统通知。","In-app reminders only. No system notifications.")}</p>`);
 function selection(){
   const single=actors.size===1;
   home.dataset.single=String(single);
@@ -26986,16 +27107,20 @@ function reaction(id,signal){
   const reply=bi(...lines[actor.greeting%lines.length]);
   const alert=pendingCare(id)[0],data=records(id,todayNumber());
   const [food,water,tray]=routines.map(kind=>mealCount(data,kind));
+  const counts=!alert&&signal.valid&&data.length>0;
   const today=alert?`${attentionTitle()} · ${healthLabel(alert)}`:!signal.valid?
     bi(`今天 · ${signal.reason}，记录不完整`,`Today · ${signal.reason}, partial records`):
     data.length?bi(`今天 · 进食 ${food} · 饮水 ${water} · 进盆 ${tray}`,`Today · ${food} meals · ${water} drinks · ${tray} litter visits`):
     bi("今天暂无记录","No entries yet today");
   return `<span class="v-reaction" data-mood-line>
       <span class="reaction-face" aria-hidden="true">${catStamp(mood)}</span>
-      <span class="reaction-name"><b>${safe(names[id])}</b>${bi("心情","Mood")} · ${safe(tr(values.mood))}</span>
+      <span class="reaction-name" role="img" ${named(`${names[id]} · ${bi("心情","Mood")} · ${tr(values.mood)}`)}>
+        <b>${safe(names[id])}</b>${safe(tr(values.mood))}</span>
       <span class="reply-balloon">${safe(reply)}</span>
     </span>
-    <strong data-today-summary ${alert?"data-urgent":""}>${safe(today)}</strong>`;
+    <strong data-today-summary ${alert?"data-urgent":""} ${counts?`role="img" ${named(today)}`:""}>
+      ${counts?bi("今天","Today")+routines.map((k,i)=>`<span>${mealIcon(k)}<b>${[food,water,tray][i]}</b></span>`).join(""):safe(today)}
+    </strong>`;
 }
 function menu(id,replay){
   const signal=live(id),focused=petMenu.contains(document.activeElement)?document.activeElement.dataset:null;
@@ -27003,10 +27128,11 @@ function menu(id,replay){
   petMenu.dataset.id=id;petMenu.hidden=false;
   petMenu.setAttribute("aria-label",bi(`${names[id]}的操作`,`Actions for ${names[id]}`));
   petMenu.innerHTML=`${hello}<span class="v-menu-caption">${replay?
-    `${safe(names[id])} · ${bi("回放 · 示例","Replay · demo")}`:safe(signalCaption(signal))}</span>
-    <button data-profile="${id}">${notion("search")}${bi("查看详情","Details")}</button>
+    `${safe(names[id])} · ${bi("回放 · 示例","Replay · demo")}`:signal.valid?
+      `${bi("设备识别","Demo device")} · ${kindName(signal.kind)} · ${signal.at.slice(0,5)}`:safe(signalCaption(signal))}</span>
+    <button data-profile="${id}" ${named(bi("查看详情","View details"))}>${notion("search")}${bi("详情","Details")}</button>
     ${!replay&&signal.valid?correctButton(signal):""}
-    ${replay?"":btn("journal",icon("book")+bi("手帐","Journal"),`data-menu-journal="${id}"`,"v-journal")}`;
+    ${replay?"":tool("journal","book",bi("打开手帐","Open journal"),bi("手帐","Journal"),`data-menu-journal="${id}"`,"v-journal")}`;
   if(menuBox){
     const w=petMenu.offsetWidth,h=petMenu.offsetHeight;
     if(menuBox.w!==w||menuBox.h!==h)Object.assign(menuBox,{w,h,hold:0,pending:true});
@@ -27034,8 +27160,8 @@ function readings(id){
     const brief={lie:"Resting",cool:"Resting",none:"Cleared",jump:"Jump",litter:"Litter"};
     const value=activity?unavailable||locale==="en"&&brief[signal.kind]||kindName(signal.kind):last?reading(last):"—";
     gauge.querySelector("b").textContent=value;
-    put(gauge,"aria-label",`${names[id]} · ${gauge.querySelector("span").textContent} · ${value} · ${
-      activity?signalCaption(signal):last?last.at:bi("暂无记录","No data")}`);
+    const detail=activity?signalCaption(signal):last?[value,...(samples.includes(key)?[last.at]:[])].join(" · "):bi("暂无记录","No data");
+    put(gauge,"aria-label",`${names[id]} · ${activity?"":gauge.querySelector("span").textContent+" · "}${detail}`);
   }
   rail.hidden=replaying();
 }
@@ -27046,7 +27172,9 @@ function indicators(now){
   if(first){
     const count=alerts.length>1?` · +${alerts.length-1}`:"";
     const day=first.day===todayNumber(now)?"":shortDate(first.day)+" ";
-    flag.textContent=`${names[first.id]} · ${day}${first.at} ${healthLabel(first)}${count} ›`;
+    const message=`${names[first.id]} · ${day}${first.at} ${healthLabel(first)}${count}`;
+    flag.innerHTML=`${notion("care")}<span>${safe(message)}</span>${icon("right")}`;
+    flag.setAttribute("aria-label",`${attentionTitle()} · ${message}`);
     flag.dataset.key=first.key;
     flag.dataset.owner=first.id;
     home.style.setProperty("--care-height",`${flag.offsetHeight+5}px`);
@@ -27078,6 +27206,161 @@ function tick(now,force=false){
   if(!force&&modal.open&&!review&&currentPage()?.name==="overview"){
     const {id}=currentPage().value;
     $("v2Facts").innerHTML=facts(id);
+  }
+}
+
+// Use the room's original cutouts. Only tools missing from the cloth kit
+// need new shapes; the dark backing and light thread follow the same path.
+const cuts={
+  guide:["fieldBook",100,100],hat:["capPeach",113,90],scarf:["scarfBerry",118,94],
+  collar:["lanyardivy",99,52],shirt:["iconshirt",94,94],face:["pinginger",100,100],
+  leaf:["pin-leaf",92,92],sun:["pin-sun",92,92],ball:["pin-ball",92,92],star:["pin-star",92,92],
+  fern:["plant03",84,94],bed:["basket",106,92],
+  stool:["stool",105,68]
+};
+const thread={
+  share:"M10 17H6V35H34V17H30M20 24V4M12 12L20 4 28 12",
+  delete:"M6 10H34M15 5H25M10 15L12 35H28L30 15M20 16V29",
+  tune:"M5 11H12M21 11H35M5 29H22M31 29H35M14 6V16M26 24V34",
+  pause:"M13 7V33M27 7V33",play:"M11 6V34L33 20Z",
+  undo:"M13 5L5 13 13 21M6 13H24A10 10 0 0 1 24 33H16",
+  reset:"M34 17A14 14 0 1 0 32 28M34 7V17H24",
+  turn:"M30 12A13 13 0 1 0 32 26M32 4V14H22",
+  front:"M15 30V35H5V15H10M15 25H35V5H15Z",
+  left:"M17 7L5 20 17 33M6 20H35",right:"M23 7L35 20 23 33M34 20H5",
+  up:"M7 17L20 5 33 17M20 6V35",down:"M7 23L20 35 33 23M20 34V5",
+  minus:"M6 20H34",plus:"M6 20H34M20 6V34",
+  clear:"M7 29A16 16 0 1 1 8 30ZM10 30L30 10",
+  arrange:"M14 5H5V14M26 5H35V14M14 35H5V26M26 35H35V26M14 14H26V26H14Z",
+  template:"M5 6H35V34H5ZM18 7V33M19 20H33",
+  storage:"M5 23V34H35V23M20 5V25M12 17L20 25 28 17",
+  balance:"M8 6H32Q36 6 36 11L33 34H7L4 11Q4 6 8 6M12 15Q20 9 28 15M20 21L24 14",
+  offline:"M5 14Q20 0 35 14M11 22Q20 13 29 22M19 30H21M5 5L35 35",
+  question:"M12 12C12 1 30 2 29 13Q29 16 23 20Q20 21 20 25M20 33V34",
+  eye:"M3 20Q20 0 37 20Q20 40 3 20ZM20 15A5 5 0 1 0 20.1 15",
+  ears:"M5 28L6 6 17 17H23L34 6 35 28M11 33Q20 37 29 33",
+  nose:"M13 10H27L20 17ZM20 17V24Q14 34 6 25M20 24Q26 34 34 25",
+  coat:"M10 5L5 13 15 34M20 5L16 13 24 30M30 5L27 13 35 25",
+  tail:"M5 31Q29 39 23 18C17 -2 40 1 34 13",
+  narrow:"M18 5Q11 5 11 20T20 35Q29 35 29 20T22 5Z",
+  round:"M19 7Q4 7 4 21T20 35Q36 35 36 21T21 7Z"
+};
+function patchIcon(key){
+  if(Object.hasOwn(cuts,key)){
+    const [cut,w,h]=cuts[key];
+    return `<svg class="cloth-mark" viewBox="0 0 100 100" aria-hidden="true">${cutout(cut,50-w/2,50-h/2,w,h)}</svg>`;
+  }
+  if(Object.hasOwn(thread,key)){
+    const path=thread[key];
+    return `<svg class="cloth-mark" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="${path}" stroke="#3a3327" stroke-width="5.2" transform="translate(0 .9)"/>
+      <path d="${path}" stroke="${key==="delete"?"#b34b37":"#28705c"}" stroke-width="4.6" ${key==="play"?'fill="#28705c"':""}/>
+      <path d="${path}" stroke="#fff4ce" stroke-width="1.1" stroke-dasharray="2.5 3.2" opacity=".72"/></svg>`;
+  }
+  if(["day","week","month","year"].includes(key)){
+    const [cols,rows]={day:[1,1],week:[3,1],month:[3,2],year:[2,2]}[key];
+    return `<svg class="cloth-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="3" y="5" width="34" height="32" rx="6" fill="#fff1cc" stroke="#835137" stroke-width="2"/>
+      <path fill="#ae4936" d="M3 15V11Q3 5 9 5H31Q37 5 37 11V15Z"/>
+      <path d="M11 4V9M29 4V9" stroke="#533725" stroke-width="4" stroke-linecap="round"/>
+      ${repeatArt(cols*rows,i=>`<rect x="${8+i%cols*25/cols}" y="${19+Math.floor(i/cols)*15/rows}"
+        width="${25/cols-2}" height="${15/rows-2}" rx="1.5" fill="${i?"#528875":"#cd6945"}"/>`)}
+      <rect x="4" y="6" width="32" height="30" rx="5" fill="url(#felt-roving)" opacity=".67"/></svg>`;
+  }
+  if(Object.hasOwn(eventMarks,key)&&!["care","paw","home"].includes(key))return eventMark(key,true);
+  if(key==="budget")return `<svg class="cloth-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="17" fill="#428070"/><path d="M20 3V20H37A17 17 0 0 0 20 3" fill="#eba44c"/>
+    <path d="M37 20H20L9 33A17 17 0 0 0 37 20" fill="#ca6253"/>
+    <circle cx="20" cy="20" r="15" fill="url(#felt-roving)" stroke="#fff4cd" stroke-dasharray="3 2"/></svg>`;
+  return icon(key);
+}
+const named=label=>`aria-label="${safe(label)}"`;
+const toolFace=(key,caption)=>`<span class="tool-art" aria-hidden="true">${patchIcon(key)}</span>`+
+  (caption?`<span class="tool-label">${safe(caption)}</span>`:"");
+const tool=(command,key,name,caption="",attrs="",style="v-button")=>
+  btn(command,toolFace(key,caption),`${named(name)} ${caption?"":`title="${safe(name)}"`} ${attrs}`,`${style} v-tool`);
+const toolOption=(command,key,name,selected,attrs,caption=name)=>
+  tool(command,key,name,caption,`${pressed(selected)} ${attrs}`,"v-option");
+const catOption=(command,id,selected,attrs)=>selectedButton(command,`${avatar(id)}${safe(names[id])}`,
+  id===selected,`${named(names[id])} ${attrs}`);
+const saveButton=(attrs,name,caption=bi("保存","Save"))=>
+  `<button type="submit" class="primary v-tool" ${attrs} ${named(name)}>${toolFace("check",caption)}</button>`;
+function setTool(b,key,name,caption=""){
+  b.classList.add("v-tool");
+  b.setAttribute("aria-label",name);
+  b.title=name;
+  b.innerHTML=toolFace(key,caption);
+}
+
+const seenTips=new Set();
+function cue(key,zh,en){
+  if(seenTips.has(key))return "";
+  seenTips.add(key);
+  const slot=`cat-home.v2.tip:${location.pathname}:${key}`;
+  try{
+    if(localStorage.getItem(slot))return "";
+    localStorage.setItem(slot,"1");
+  }catch(error){
+    if(!(error instanceof DOMException))throw error;
+    diagnose("discoveries","write");
+  }
+  return `<aside class="first-tip" data-cue="${key}">
+    <span role="status">${bi(zh,en)}</span>${tool("dismissCue","close",bi("关闭提示","Dismiss tip"),"","","v-link")}</aside>`;
+}
+commands.dismissCue=b=>{
+  b.closest("[data-cue]").remove();
+  $("sheetTitle").focus({preventScroll:true});
+};
+
+const sceneMarks={
+  fear:["offline","退避","Retreat"],underSofa:["stool","躲藏","Hide"],inBed:["bed","猫窝","Bed"],
+  alert:["ears","警觉","Alert"],enough:["paw","停手","Pause"],yield:["left","让路","Yield"],
+  person:["voice","对人","People"],cats:["pair","对猫","Cats"],watchPom:["eye","观察","Watch"],
+  aroundCorner:["leaf","探路","Explore"],testBall:["ball","试探","Toy"],welcome:["home","到家","Arrival"],
+  birthday:["cake","生日","Birthday"],room:["fern","新家","New room"],heat:["pulse","发情","Heat"]
+};
+function reviewControls(){
+  const cancel=$("reviewCancel"),apply=$("reviewApply");
+  setTool(cancel,"close",cancel.textContent,review.options.cancelText?bi("继续","Keep editing"):bi("取消","Cancel"));
+  const label=apply.textContent;
+  const remove=/删除|Delete/i.test(label);
+  setTool(apply,remove?"delete":"check",label,
+    remove?bi("删除","Delete"):apply.classList.contains("danger")?label:bi("确认","Confirm"));
+}
+// These controls come from shared 1.6.22 templates, not the V2 page builders.
+function sheetControls(){
+  const type=currentPage().name;
+  const dress=(selector,key,caption="")=>{
+    for(const b of panel.querySelectorAll(selector))setTool(b,key,b.getAttribute("aria-label")||b.textContent.trim(),caption);
+  };
+  if(type==="calendar"){
+    dress("[data-note-add]","add",bi("添加","Add"));
+    dress("[data-go-today]","clock");
+  }
+  if(type==="note"||type==="manage"||type==="bind"){
+    dress("form button.primary","check",bi("保存","Save"));
+    dress("form button.secondary","close",bi("取消","Cancel"));
+  }
+  if(type==="pets"||type==="manage"||type==="depart"){
+    dress("[data-restore-pet]","undo",bi("恢复","Restore"));
+    for(const b of panel.querySelectorAll("[data-depart]")){
+      const archived=b.dataset.depart&&petProfile(b.dataset.depart).departure;
+      setTool(b,archived?"delete":"storage",b.getAttribute("aria-label")||b.textContent,
+        archived?bi("删除","Delete"):bi("离家","Leave"));
+    }
+    dress("[data-leave-pet=archive]","storage",bi("归档","Archive"));
+    dress("[data-leave-pet=remove]","delete",bi("删除","Delete"));
+    dress("#add","add",bi("添加","Add"));
+  }
+  if(type==="practice"){
+    for(const b of panel.querySelectorAll("[data-lesson]")){
+      const [key,zh,en]=sceneMarks[b.dataset.lesson];
+      setTool(b,key,b.textContent,bi(zh,en));
+    }
+    dress("#practiceToggle","right");
+  }
+  for(const b of panel.querySelectorAll(".setting-link,.open-calendar,.room-card,.pet-id[data-profile]")){
+    if(!b.hasAttribute("aria-label"))b.setAttribute("aria-label",(b.querySelector("b")||b).textContent.trim());
   }
 }
 
@@ -27247,36 +27530,50 @@ function summary(id,data,now){
   return `<p id="v2Summary" class="v-summary">${safe(label)}</p>`;
 }
 
-const mealIcon=key=>icon({eat:"meal",drink:"drop",litter:"paw"}[key]);
+const mealIcon=key=>key==="litter"?eventMark("litter",true):icon(key==="eat"?"meal":"drop");
 const mealTitle=key=>bi(kindName(key),{eat:"Food",drink:"Drinks",litter:"Litter"}[key]);
-const correctButton=r=>btn("correct",`${icon("edit")}${bi("更正","Correct")}`,
+const correctButton=r=>tool("correct","edit",bi("更正设备识别","Correct device reading"),bi("更正","Correct"),
   `data-correct="${r.id}" data-key="${r.key}"`,"v-correct");
+const recordIcons={
+  eat:"meal",drink:"drop",litter:"litter",heart:"pulse",temperature:"temp",budget:"budget",
+  stand:"face",sit:"stool",rest:"rest",sleep:"rest",lie:"rest",cool:"leaf",walk:"paw",active:"paw",
+  groom:"brush",play:"ball",jump:"star",run:"paw",turn:"eye",tail:"tail",ears:"ears",rub:"leaf",
+  roll:"sun",gesture:"paw",none:"clear",all:"list",vomit:"care",hairball:"ball",loose:"litter",
+  noFood:"meal",noWater:"drop",noTray:"litter",strain:"hospital",other:"care"
+};
+const recordIcon=kind=>patchIcon(recordIcons[kind]);
+const shortKind=k=>k==="litter"?bi("砂盆","Litter"):k==="budget"?bi("时长","Time"):kindName(k);
+function dayViews(report){
+  return `<div class="v-switch">
+    ${toolOption("today","sun",bi("今天","Today"),!report,"")}
+    ${toolOption("reports","wave",bi("报告","Reports"),report,"data-report-view")}
+  </div>`;
+}
 function facts(id){
   const now=new Date(),data=records(id,todayNumber(now),now),signal=live(id,now);
   return `${summary(id,data,now)}
     <div class="v-meals">${routines.map(key=>{
-      const latest=data.find(r=>r.kind===key);
+      const latest=data.find(r=>r.kind===key),time=latest?.at||bi("暂无时间","No time"),amount=total(id,data,key);
       return btn("logs",`<span>${mealIcon(key)}${mealTitle(key)}</span>
-        <b>${total(id,data,key)}</b><small>${latest?latest.at:bi("暂无时间","No time")}</small>`,
-        `data-meal="${key}" data-log="${id}"`,"");
+        <b>${amount}</b><small>${time}</small>`,
+        `data-meal="${key}" data-log="${id}" ${named(`${mealTitle(key)} · ${amount} · ${time}`)}`,"");
     }).join("")}</div>
     <div class="v-live"><span>${signal.valid?`<b>Live · ${kindName(signal.kind)}</b>
       <small>${bi("设备识别 · 示例","Demo device")} · ${signal.at}</small>`:
-      `<b>${safe(signalCaption(signal))}</b><small>${bi("当前没有有效的设备识别","No current device reading")}</small>`}
-    </span>${signal.valid?correctButton(signal):btn("household",bi("看设备","Devices"))}</div>`;
+      `<b>${safe(signalCaption(signal))}</b>`}
+    </span>${signal.valid?correctButton(signal):tool("household","collar",bi("查看设备","View devices"),bi("设备","Devices"))}</div>`;
 }
 views.overview=state=>{
   const {id}=state,pet=styledPet(id);
   page(safeName(id),`<div class="v-today">
-    <div class="v-line">${btn("profile",bi("档案","Profile"),"data-profile-records")}
-      ${btn("dress",`${icon("magic")}${bi("装扮","Dress up")}`,"data-dress")}
-      ${btn("logs",`${bi("全部记录","All entries")}${icon("right")}`,`id="allEntries" data-log="${id}"`,"v-link")}</div>
-    <div class="v-switch">${selectedButton("today",bi("今天","Today"),true)}
-      ${selectedButton("reports",bi("报告","Reports"),false,"data-report-view")}</div>
+    <div class="v-line quick-tools">${tool("profile","checkup",bi("猫咪档案","Cat profile"),bi("档案","Profile"),"data-profile-records","v-link")}
+      ${tool("dress","shirt",bi("装扮与捏脸","Dress up & edit face"),bi("装扮","Dress up"),"data-dress","v-link")}
+      ${tool("logs","list",bi("全部记录","All entries"),bi("记录","Log"),`id="allEntries" data-log="${id}"`,"v-link")}</div>
+    ${dayViews(false)}
     <div id="v2Facts">${facts(id)}</div>
     <div class="life-hero"><button class="life-figure orbit-stage" aria-describedby="orbitKeys"></button>
       ${orbitKeys()}</div>
-    <div class="v-personal">${row("journal",bi("我们的手帐","Our journal"),journalCaption(),`data-diary="${id}"`,icon("book"))}</div>
+    <div class="v-personal">${row("journal",bi("手帐","Journal"),journalCaption(),`data-diary="${id}"`,icon("book"))}</div>
     </div>`);
   $("sheetTitle").parentElement.insertAdjacentHTML("beforebegin",portraitPin(id));
   const signal=live(id);
@@ -27310,12 +27607,13 @@ function attentionRow(r){
 }
 function recordRow(r){
   const health=category(r.kind)==="health";
-  const day=r.day===todayNumber()?"":shortDate(r.day)+" · ";
-  const extra=health?` · ${careState(r)}`:r.edit?.delivery==="pending"?
-    bi(" · 反馈未送达"," · Feedback pending"):r.minutes?` · ${r.minutes} min`:"";
-  return row("record",`${r.feed&&r.kind!=="none"?bi("出粮 · ","Food dispensed · "):""}${safe(description(r))}`,
-    day+(r.feed?bi("喂食器 · ","Feeder · "):"")+sourceName(r)+extra,
-    `data-record="${r.key}" data-day="${r.day}"`,`<time>${r.at}</time>`);
+  const day=r.day===todayNumber()?"":shortDate(r.day);
+  const extra=health?careState(r):r.edit?.delivery==="pending"?
+    bi("反馈未送达","Feedback pending"):r.minutes?`${r.minutes} min`:"";
+  const title=`${r.feed&&r.kind!=="none"?bi("出粮 · ","Dispensed · "):""}${safe(description(r))}`;
+  const source=r.manual||r.edit||r.feederOnly||health?sourceName(r):r.feed?bi("喂食器","Feeder"):"";
+  return row("record",title,[day,source,extra].filter(Boolean).join(" · "),`data-record="${r.key}" data-day="${r.day}"`,
+    `<time>${r.at}</time>${recordIcon(r.kind)}`,`${r.at} · ${title}`);
 }
 views.log=state=>{
   const {id}=state,day=state.day??=todayNumber(),data=records(id,day);
@@ -27324,20 +27622,23 @@ views.log=state=>{
   const filters=tab==="routine"?routines:tab==="vitals"?samples:tab==="motion"?["all","active","rest"]:[];
   const filter=state.filter=filters.includes(state.filter)?state.filter:filters[0];
   const list=available(tab).filter(r=>!filter||filter==="all"||matchesSeries(r,filter)||filter==="eat"&&r.feed);
-  const hint=tab==="vitals"?bi("静息采样示例 · 为省电每 12 小时一次，08:00 和 20:00。不是连续监测。",
-    "Demo at rest · Sampled every 12 hours at 08:00 and 20:00, not continuously."):
-    filter==="eat"?bi("出粮不等于吃了。只统计已确认的进食动作。","Dispensing isn’t eating. Only confirmed meals count."):
+  const tabs={health:["care",attentionTitle()],routine:["meal",bi("日常","Basics")],
+    motion:["paw",bi("活动","Activity")],vitals:["pulse",bi("体征","Vitals")]};
+  const hint=tab==="vitals"?bi("静息采样：每 12 小时一次（08:00、20:00），非连续监测。",
+    "Resting sample every 12 hours (08:00 and 20:00), not continuous."):
+    filter==="eat"?bi("出粮不等于进食，只计已确认的次数。","Dispensing isn’t eating. Only confirmed meals count."):
     filter==="litter"?litterLimit():filter==="drink"?bi("饮水次数不代表喝了多少。","Drinking events don’t measure volume."):"";
   page(`${names[id]} · ${bi("全部记录","Log")}`,
     `${dateArrows(day,"logDay",todayNumber()-365)}
     <div class="v-switch v-tabs" role="tablist" aria-label="${bi("记录分类","Entry category")}">${Object.entries(logTabs).map(([key,title])=>
-      btn("logTab",bi(...title),`data-log-tab="${key}" role="tab" aria-controls="entries" aria-selected="${tab===key}"
+      tool("logTab",tabs[key][0],bi(...title),tabs[key][1],`data-log-tab="${key}" role="tab" aria-controls="entries" aria-selected="${tab===key}"
         tabindex="${tab===key?0:-1}" id="tab-${key}"`,"v-option")).join("")}</div>
-    ${filters.length?`<div class="v-line v-filters">${filters.map(k=>selectedButton("filter",k==="all"?bi("全部","All"):kindName(k),filter===k,
-      `data-filter="${k}"`)).join("")}</div>`:""}
+    ${filters.length?`<div class="v-line v-filters">${filters.map(k=>toolOption("filter",recordIcons[k],
+      k==="all"?bi("全部","All"):kindName(k),filter===k,`data-filter="${k}"`,k==="all"?bi("全部","All"):shortKind(k))).join("")}</div>`:""}
     ${hint?`<p class="v-hint">${hint}</p>`:""}
-    ${tab==="health"||tab==="motion"?btn("note",icon("add")+(tab==="health"?bi("记异常","Log a concern"):bi("记行为","Add an observation")),
-      `data-note-kind="${tab}"`,"v-link"):""}
+    ${tab==="health"||tab==="motion"?tool("note","add",tab==="health"?bi("记异常","Log a concern"):bi("记行为","Log behavior"),
+      tab==="health"?bi("异常","Concern"):bi("行为","Behavior"),`data-note-kind="${tab}"`,"v-link"):""}
+    ${list.some(r=>!r.manual&&!r.edit&&!r.feederOnly)&&tab!=="health"?`<small class="source-line">${bi("设备识别 · 示例","Demo readings")}</small>`:""}
     <div id="entries" role="tabpanel" aria-labelledby="tab-${tab}">${list.map(recordRow).join("")||
       empty(tab==="health"?bi(`暂无${attentionTitle()}的记录。`,"No entries need attention."):
         bi("这段时间暂无对应记录。","No matching observations in this period."))}</div>`);
@@ -27359,8 +27660,8 @@ function feedback(edit){
   return `<p class="v-hint" data-delivery="${edit.delivery}" role="status">${sent?
     bi("模拟项圈已收到反馈。","Demo collar received your feedback."):
     bi("已保存在本机，反馈未送达。请在原项圈恢复后重试。","Saved locally. Retry when the original collar is back online.")}</p>
-    <div class="v-line">${sent?"":btn("retry",bi("重试","Retry"),"data-retry")}
-    ${btn("revert",bi("撤销更正","Undo correction"),"data-revert")}</div>`;
+    <div class="v-line">${sent?"":tool("retry","reset",bi("重新发送","Retry sending"),bi("重试","Retry"),"data-retry")}
+    ${tool("revert","undo",bi("撤销更正","Undo correction"),bi("撤销","Undo"),"data-revert")}</div>`;
 }
 views.evidence=state=>{
   const r=state.record=adjusted({...state.record,kind:state.record.original||state.record.kind,edit:null});
@@ -27378,11 +27679,13 @@ views.evidence=state=>{
 views.correction=state=>{
   const r=state.record;
   page(bi("更正识别","Correct a reading"),`<p class="v-hint">${safe(names[r.id])} · ${safe(r.unit||bi("示例项圈","Demo collar"))} · ${r.at}</p>
-    <h3>${bi("设备识别为","Detected as")}「${kindName(r.kind)}」</h3>
-    <p>${bi("实际是？只更正这一条。","What happened? Only this event will change.")}</p>
-    <div class="v-options">${["stand","sit","rest","walk","groom","play",...routines,"none"].map(k=>
-      selectedButton("actual",kindName(k),state.actual===k,`data-actual="${k}"`)).join("")}</div>
-    ${btn("sendCorrection",bi("确认更正","Send correction"),`id="sendCorrection" ${state.actual?"":"disabled"}`,"primary")}`);
+    <h3>${bi("设备识别","Detected")} · ${kindName(r.kind)}</h3>
+    <div class="v-options correction-picks">${["stand","sit","rest","walk","groom","play",...routines,"none"].map(k=>
+      ["stand","sit","walk"].includes(k)?selectedButton("actual",tile(r.id,k)+kindName(k),state.actual===k,
+        `data-actual="${k}" ${named(kindName(k))}`):toolOption("actual",recordIcons[k],kindName(k),state.actual===k,
+          `data-actual="${k}"`,k==="none"?bi("未发生","Didn't happen"):shortKind(k))).join("")}</div>
+    ${tool("sendCorrection","check",bi("确认更正这一条","Confirm this correction"),bi("更正","Correct"),
+      `id="sendCorrection" ${state.actual?"":"disabled"}`,"primary")}`);
 };
 views.receipt=state=>{
   const r=state.record,edit=edits(r.id)[r.key];
@@ -27402,14 +27705,15 @@ function noteForm(state){
   const health=state.category==="health",original=state.incident;
   const now=new Date(),day=state.day??todayNumber(now);
   const kinds=health?concerns:behaviors;
-  page(health?bi("记异常","Log a concern"):bi("记行为","Observe behavior"),`
-    <p class="v-hint">${safe(names[state.id])} · ${bi("只写亲眼看到的事","Record only what you saw")}</p>
+  const titles={tail:["甩尾","Tail"],ears:["转耳","Ears"],rub:["蹭蹭","Rub"],roll:["翻身","Roll"],gesture:["其他","Other"]};
+  page(`${names[state.id]} · ${health?bi("记异常","Log a concern"):bi("记行为","Observe behavior")}`,`
     <form id="observation" class="v-form">
       <div class="v-line">
         <label>${bi("日期","Date")}<input type="date" name="day" max="${isoDay(todayNumber(now))}" required ${original?"readonly":""} value="${isoDay(day)}"></label>
         <label>${bi("时间","Time")}<input type="time" name="at" required ${original?"readonly":""} value="${original?.at||clockLabel(now).slice(0,5)}"></label>
       </div>
-      <div class="v-options">${kinds.map(k=>selectedButton("symptom",kindName(k),k===state.kind,`data-symptom="${k}"`)).join("")}</div>
+      <div class="v-options">${kinds.map(k=>toolOption("symptom",recordIcons[k],kindName(k),k===state.kind,
+        `data-symptom="${k}"`,health?kindName(k):bi(...titles[k]))).join("")}</div>
       ${health?`<label>${original?bi("这次合计（替换原次数）","Total for this event (replaces previous count)"):
         bi("观察到的次数","Occurrences")}<input id="noteCount" name="count" type="number" min="1" max="99" required value="${original?.count||1}"></label>
         <p id="urgentSign" class="v-danger" ${state.kind==="strain"?"":"hidden"}>${urgentLine()}</p>`:""}
@@ -27417,7 +27721,7 @@ function noteForm(state){
         <textarea id="observed" name="observed" maxlength="250" ${health?"":"required"} rows="2"
           placeholder="${health?bi("与平常有什么不同？","What changed?"):bi("摸了三下背，它开始左右甩尾。","After three strokes, the tail flicked sideways.")}">${safe(original?.observed||"")}</textarea></label>
       ${health?"":`<label>${bi("我的感受（选填）","My impression (optional)")}<input id="impression" name="impression" maxlength="100"></label>`}
-      <button class="primary" id="saveObservation">${health?bi(`保存到「${attentionTitle()}」`,"Save concern"):bi("保存观察","Save observation")}</button>
+      ${saveButton('id="saveObservation"',health?bi(`保存到「${attentionTitle()}」`,"Save concern"):bi("保存观察","Save observation"))}
     </form>`);
   bindForm("observation",async form=>{
     const id=state.id,day=parseDay(form.get("day")),at=form.get("at"),kind=state.kind;
@@ -27448,25 +27752,24 @@ views.attention=state=>{
   const n=confirmed.reduce((sum,item)=>sum+item.count,0);
   const detail=r.status==="rejected"?bi("已标为误识别，不计入异常次数。","Marked incorrect. Not counted as an incident."):
     r.kind==="strain"?urgentLine():r.gap?
-    bi("与平常同段的示例记录相比间隔较长。请先核实设备和实际情况，缺少记录不等于没有发生。",
-      "A longer gap than usual during comparable hours. Check the device and your cat. Missing data isn’t proof."):
-    r.kind==="vomit"?bi("请先查看猫咪，反复呕吐要尽快联系兽医。吐血、明显虚弱或连水也留不住时，请立即联系急诊兽医。",
-      "Check on your cat. Seek veterinary advice promptly for repeated vomiting. Blood, marked weakness or inability to keep water down needs emergency care now."):
+    bi("先看看猫咪和设备。缺少记录不等于没有发生。","Check your cat and the device. A gap isn’t proof that nothing happened."):
+    r.kind==="vomit"?bi("反复呕吐请尽快联系兽医；吐血、明显虚弱或喝水也吐，请立即联系急诊兽医。",
+      "Call your vet promptly for repeated vomiting. Blood, marked weakness or inability to keep water down needs emergency care now."):
       bi("请核对发生的时间、次数和精神状态。持续或反复出现时，尽快联系兽医。",
         "Check timing, frequency and your cat’s behavior. Contact your vet promptly if this persists or recurs.");
   page(attentionTitle(),`<section class="v-entry">
     <small>${safe(names[r.id])} · ${tickDate(r.day)} ${r.at} · ${sourceName(r)}</small>
-    <h3>${healthLabel(r)} · ${careState(r)}</h3>
+    <h3>${healthLabel(r)}${!r.confirmed&&!r.gap&&r.count?` · ${timesText(r.count)}`:""} · ${careState(r)}</h3>
     ${r.confirmed&&!r.gap&&n?`<p role="status">${bi(`已记录 · 当天${kindName(r.kind)} ${n} 次，最近一次 ${confirmed[0].at}`,
       `Recorded · ${n} that day. Most recent: ${confirmed[0].at}`)}</p>`:""}
     ${r.observed?`<p>${safe(r.observed)}</p>`:""}
     <p class="v-danger">${detail}</p><small>${bi("示例提示，不是诊断。","Demo guidance, not a diagnosis.")}</small>
-    ${!r.gap&&r.status!=="rejected"?btn("supplement",bi("补充这次记录","Update this event"),'id="supplement"',"v-link"):""}
+    ${!r.gap&&r.status!=="rejected"?tool("supplement","edit",bi("补充这次记录","Update this event"),bi("补充","Update"),'id="supplement"',"v-link"):""}
     ${unresolved(r)?`<div class="v-options">${!r.confirmed?`
-      ${btn("careStatus",bi("确认并继续关注","Confirm & watch"),'data-care-status="watch"')}
-      ${btn("careStatus",bi("误识别","False detection"),'data-care-status="rejected"')}
-      ${btn("careStatus",bi("暂不确定","Not sure"),'data-care-status="later"')}`:
-      btn("careStatus",bi("这次已处理","Mark handled"),'data-care-status="done"')}</div>`:
+      ${tool("careStatus","eye",bi("确认并继续关注","Confirm & watch"),bi("确认并关注","Confirm & watch"),'data-care-status="watch"')}
+      ${tool("careStatus","clear",bi("标记为误识别","Mark as incorrect"),bi("误识别","Incorrect"),'data-care-status="rejected"')}
+      ${tool("careStatus","question",bi("暂不确定","Not sure yet"),bi("不确定","Not sure"),'data-care-status="later"')}`:
+      tool("careStatus","check",bi("这次已处理","Mark handled"),bi("已处理","Handled"),'data-care-status="done"')}</div>`:
       `<p data-handled role="status">${bi("已保留这次记录。","Kept in the log.")}</p>`}
   </section>`);
 };
@@ -27523,9 +27826,9 @@ Object.assign(commands,{
 });
 
 const scenarios={
-  normal:["日常","Daily"],alert:["疑似呕吐","Possible vomiting"],gap:["饮水间隔","Drinking gap"],
-  foodGap:["进食间隔","Meal gap"],trayGap:["进砂盆间隔","Litter gap"],
-  offline:["项圈离线","Offline"],hold:["暂停上报","Hold signal"],stale:["上报过期","Stale"],empty:["暂无记录","Empty"]
+  normal:["日常","Daily","sun"],alert:["疑似呕吐","Possible vomiting","care"],empty:["无记录","No data","clear"],
+  gap:["饮水间隔","Drinking gap","drop"],foodGap:["进食间隔","Meal gap","meal"],trayGap:["进砂盆间隔","Litter gap","litter"],
+  offline:["离线","Offline","offline"],hold:["暂停","Pause","pause"],stale:["过期","Stale","history"]
 };
 const paired=()=>family().filter(id=>petProfile(id).collar);
 const hasPair=()=>new Set(paired().map(id=>petProfile(id).collar)).size>1;
@@ -27533,36 +27836,35 @@ views.household=state=>{
   const ids=family(),who=state.id??=member();
   const alerts=ids.flatMap(id=>pendingCare(id)).sort(careOrder);
   page(bi("今天","Today"),`${alerts.map(attentionRow).join("")}
-    ${ids.map(id=>row("logs",safe(names[id]),bi("按时间核对记录","Check entries by time"),
+    ${ids.map(id=>row("logs",safe(names[id]),bi("记录","Log"),
       `data-log="${id}"`,avatar(id))).join("")||empty(bi("还没有在家的猫咪。","No cats at home."))}
-    ${hasPair()?row("together",bi("猫咪互动","Together"),bi("看看它们一起玩的时刻","See shared moments"),"data-together",icon("paw")):""}
+    ${hasPair()?row("together",bi("互动","Together"),"","data-together",icon("paw"),bi("猫咪互动","Shared moments")):""}
     <h3>${bi("家中设备","Devices")}</h3>
     ${ids.map(id=>row("pairing",`${safe(names[id])} · ${safe(petProfile(id).collar||bi("未绑定","Unlinked"))}`,
-        signalCaption(live(id)),`data-bind="${id}"`,icon("pair"))).join("")}
-    ${ids.length>1?`<p class="v-hint">${bi("共用喂食器 · 仅按猫的识别计次。","Shared feeder · Only confirmed meals count for each cat.")}</p>
+        signalCaption(live(id)),`data-bind="${id}"`,patchIcon("collar"))).join("")}
+    ${ids.length>1?`<p class="v-hint">${bi("共用喂食器，只计已确认的进食。","Shared feeder · Confirmed meals only.")}</p>
     ${!petProfile("a").collar||scenarioOf("a")==="foodGap"?`<p>${bi("未归属的出粮","Unattributed feedings")} · ${["03:00","06:00","09:00"].filter(t=>t<=clockLabel(new Date())).join(" · ")||"—"}</p>`:""}`:""}
-    ${btn("manage",bi("管理示例猫","Manage demo cats"),"","v-link")}
-    ${who?`<div class="v-paper"><h3>${bi("切换试玩情境","Try a scenario")}</h3>
-    <p class="v-hint">${petProfile(who).collar?bi("只改变示例信号，不连接真实设备。","Demo readings only. No devices are connected."):
-      bi("请先为它绑定示例项圈。主人仍可记异常和行为。","Link a demo collar to try readings. You can still log your own observations.")}</p>
-    ${ids.length>1?`<div class="v-line">${ids.map(id=>selectedButton("demoOwner",safe(names[id]),who===id,`data-demo-owner="${id}"`)).join("")}</div>`:""}
-    <div class="v-options">${Object.entries(scenarios).map(([key,label])=>
-      selectedButton("scenario",bi(...label),scenarioOf(who)===key,
+    ${tool("manage","settings",bi("管理示例猫","Manage demo cats"),bi("管理","Manage"),"","v-link")}
+    ${who?`<div class="v-paper"><h3>${bi("示例情境","Demo scenarios")}</h3>
+    ${petProfile(who).collar?"":`<p class="v-hint">${bi("请先绑定示例项圈，仍可手记。","Link a demo collar. Manual entries are still available.")}</p>`}
+    ${ids.length>1?`<div class="v-line">${ids.map(id=>catOption("demoOwner",id,who,`data-demo-owner="${id}"`)).join("")}</div>`:""}
+    <div class="v-options scenarios">${Object.entries(scenarios).map(([key,[zh,en,glyph]])=>
+      toolOption("scenario",glyph,bi(zh,en),scenarioOf(who)===key,
         `data-scenario="${key}" ${!petProfile(who).collar?"disabled":""}`)).join("")}</div></div>`:""}`);
 };
 views.add=state=>{
   const available=Object.keys(originalNames).filter(id=>!names[id]&&!removed.has(id));
   const id=state.id??=available[0];
   if(!id)return page(bi("添加宠物","Add a pet"),empty(bi("暂无可添加的示例猫。已归档的猫可在宠物管理中恢复。","No more demo cats. You can restore an archived cat in Manage pets.")));
-  page(bi("添加宠物","Add a pet"),`<p class="v-hint">${bi("选一只示例猫加入小家，无需相册或蓝牙。","Choose a demo cat. No photos or Bluetooth needed.")}</p>
+  page(bi("添加示例猫","Add a demo cat"),`
     <div class="v-options">${available.map(key=>selectedButton("selectDemo",`${avatar(key)}${safe(originalNames[key])}`,key===id,
-      `data-demo-cat="${key}"`)).join("")}</div>
+      `data-demo-cat="${key}" ${named(originalNames[key])}`)).join("")}</div>
     <form id="joinSample" class="v-form">
       <label>${bi("名字","Name")}<input name="name" maxlength="12" required value="${safe(originalNames[id])}"></label>
       <label>${bi("示例项圈","Demo collar")}<select name="collar" id="sampleCollar">
         ${collarOptions(id,Array.from({length:6},(_,i)=>`C0${i+1}`).find(n=>!collarInUse(n,id)))}
         <option value="">${bi("稍后绑定","Link later")}</option></select></label>
-      <button class="primary" id="joinDemo">${bi("加入小家","Join home")}</button></form>`);
+      ${saveButton('id="joinDemo"',bi("加入小家","Join home"),bi("加入","Join"))}</form>`);
   bindForm("joinSample",async form=>{
     const name=form.get("name").trim(),collar=form.get("collar");
     if(!validLabel(name,12)||nameTaken(name,id))
@@ -27577,9 +27879,8 @@ views.together=()=>{
   const available=paired().includes("a")&&paired().includes("b")&&hasPair();
   page(bi("猫咪互动","Together"),available?
     `<div class="v-pair">${tile("a","sit")}${tile("b","sit")}</div>
-     ${row("paws",bi("互拍爪爪","Paw taps"),`${safe(names.a)} × ${safe(names.b)} · ${duetTime} · ${bi("动画还原 · 示例","Animated demo")}`,'id="nightPlay"',icon("play"))}
-     <p class="v-hint">${bi("这是共同片段示例，不是监控录像，也不会写入健康记录。","A shared demo scene, not a camera recording or health event.")}</p>
-     ${btn("pasteDuet",bi("把这段示例贴进手帐","Add this example to our journal"),'id="pasteDuet"')}`:
+     ${row("paws",bi("互拍爪爪","Paw taps"),`${safe(names.a)} × ${safe(names.b)} · ${duetTime} · ${bi("示例动画","Demo")}`,'id="nightPlay"',patchIcon("play"))}
+     ${tool("pasteDuet","book",bi("贴进今天的手帐","Add to today’s journal"),bi("手帐","Journal"),'id="pasteDuet"')}`:
     empty(bi("还没有一起玩耍的记录。","No shared play recorded.")));
 };
 
@@ -27624,18 +27925,20 @@ views.readings=state=>{
   const peak=Math.max(1,...rows.map(r=>r.value?.n||0));
   const series=[...routines,"active","rest",...samples,...(period==="day"?["budget"]:[])];
   page(`${names[id]} · ${bi("报告","Reports")}`,
-    `<div class="v-switch">${selectedButton("today",bi("今天","Today"),false)}${selectedButton("reports",bi("报告","Reports"),true)}</div>
-    <div class="v-line">${Object.entries(periods).map(([key,label])=>selectedButton("period",bi(...label),key===period,`data-period="${key}"`)).join("")}</div>
+    `${dayViews(true)}
+    <div class="periods">${Object.entries(periods).map(([key,label])=>toolOption("period",key,bi(...label),key===period,`data-period="${key}"`)).join("")}</div>
     ${attention?attentionRow(attention):""}
-    <div class="v-line v-filters">${series.map(key=>selectedButton("series",seriesName(key),kind===key,`data-series="${key}"`)).join("")}</div>
-    ${period==="day"?`<div class="v-line">${btn("reportDay",state.previous?bi("回到今天","Today"):bi("看昨天","Yesterday"),
+    <div class="series-icons">${series.map(key=>toolOption("series",recordIcons[key],seriesName(key),kind===key,`data-series="${key}"`,
+      key==="eat"||key==="drink"?mealTitle(key):shortKind(key))).join("")}</div>
+    ${period==="day"?`<div class="v-line">${tool("reportDay",state.previous?"clock":"history",
+      state.previous?bi("回到今天","Today"):bi("看昨天","Yesterday"),state.previous?bi("今天","Today"):bi("昨天","Yesterday"),
       `data-report-day="${state.previous?"today":"yesterday"}"`,"v-link")}<small>${isoDay(end)}</small></div>`:""}
     ${budget?dayBudget(model):`<p class="v-hint">${period==="day"?"":`${isoDay(start)} — ${isoDay(end)} · `}${samples.includes(kind)?
       bi("每天最近一次静息采样","Latest resting sample each day"):bi("按记录计次，不估算摄入量","Observed events, not intake")}</p>
     ${rows.map(({day,value})=>btn("drill",`<span>${tickDate(day)}</span>
       <i><i style="width:${(value?.n||0)/peak*100}%"></i></i><b>${value?.text||"—"}</b>${icon("right")}`,
-      `data-report-row="${day}"`,"v-chart")).join("")}
-    <small>${bi("— 表示没有对应记录，并不代表没有发生。","A dash means no matching records, not that nothing happened.")}</small>`}`);
+      `data-report-row="${day}" ${named(`${tickDate(day)} · ${seriesName(kind)} · ${value?.text||bi("暂无记录","No data")}`)}`,"v-chart")).join("")}
+    ${rows.some(r=>!r.value)?`<small>${bi("— 暂无记录，不代表没有发生。","— No record, not necessarily zero.")}</small>`:""}`}`);
   if(budget)bindDayBudget(model,state);
 };
 
@@ -27685,7 +27988,7 @@ views.profile=({id})=>{
       <h3>${bi("健康档案","Health records")}</h3>
       ${medicalItems(id).map(file=>row("medical",file.label,`${medicalDate(file)} · ${safe(file.memo||bi(...fileTypes[file.type]))}`,
         `data-medical="${file.key}"`,eventMark(file.type==="vaccine"?"vaccine":"hospital",true))).join("")}
-      ${btn("documents",icon("add")+bi("添加示例资料","Add a sample"),'id="sampleDocuments"',"v-link")}`);
+      ${tool("documents","add",bi("添加示例资料","Add sample record"),bi("资料","Record"),'id="sampleDocuments"',"v-link")}`);
 };
 function birthdayOne(birth){
   const [year,month,day]=dayParts(parseDay(birth));
@@ -27696,7 +27999,7 @@ views.basics=({id})=>{
   const p=petProfile(id),birth=birthFor(id);
   page(bi("基础信息","About my cat"),`<form id="basics" class="v-form">
     ${memberFields(names[id],p.breed||"",birth?.kind==="date"?birth.birth:"")}
-    <button class="primary">${bi("保存","Save")}</button></form>`);
+    ${saveButton("",bi("保存基础信息","Save details"))}</form>`);
   bindForm("basics",async()=>{
     const name=$("nickname").value.trim(),breed=$("breed").value.trim(),birth=$("joinBirth").value;
     const error=identityProblem(id,name,breed);
@@ -27710,7 +28013,7 @@ views.basics=({id})=>{
 views.documents=({id})=>{
   const samples=Object.entries(fileSamples(id)).filter(([key])=>!medicalItems(id).some(f=>f.key===key));
   page(bi("示例资料","Sample documents"),samples.map(([key,item])=>
-    row("medical",item.label,item.note,`data-sample-doc="${key}"`)).join("")||empty(bi("示例已全部归档。","All samples have been saved.")));
+    row("medical",item.label,item.note,`data-sample-doc="${key}"`,eventMark(item.type==="lab"?"checkup":"hospital",true))).join("")||empty(bi("示例已全部归档。","All samples have been saved.")));
 };
 views.folder=views.profile;
 views.file=views.profile;
@@ -27718,7 +28021,7 @@ views.import=views.documents;
 views.medical=({id,key})=>{
   const p=petProfile(id),file={...fileSamples(id)[key],...p.healthFiles?.[key]};
   const field=key==="shot"?bi("接种日期","Vaccination date"):key==="multiple"?bi("就诊日期","Visit date"):bi("检查日期","Exam date");
-  page(file.label,`<p class="v-hint">${bi("示例报告 · 仅在本机识别明确标注的日期","Sample report · only labeled dates are read, on this device")}</p>
+  page(file.label,`<p class="v-hint">${bi("示例报告 · 本机识别","Sample report · On device")}</p>
     <form class="v-form" id="healthForm">
     <label>${bi("资料类型","Document type")}<select name="category" id="medicalType">${Object.entries(fileTypes).map(([k,title])=>
       `<option value="${k}" ${k===file.type?"selected":""}>${bi(...title)}</option>`).join("")}</select></label>
@@ -27727,7 +28030,7 @@ views.medical=({id,key})=>{
     ${file.candidates?`<label>${bi("报告内的候选日期","Dates found in this report")}<select id="candidateDate" name="candidate">
       <option value="">${bi("日期待确认","Not sure")}</option>${file.candidates.map(day=>`<option value="${day}" ${day===file.date?"selected":""}>${isoDay(day)}</option>`).join("")}</select></label>`:""}
     <label>${bi("备忘","Memo")}<textarea id="fileMemo" name="memo" rows="3" maxlength="240" placeholder="${bi("例如：下个月复诊","For example, follow up next month")}">${safe(file.memo||"")}</textarea></label>
-    <button id="saveMemo" class="primary">${bi("保存","Save")}</button></form>`);
+    ${saveButton('id="saveMemo"',bi("保存健康资料","Save health record"))}</form>`);
   bindForm("healthForm",async data=>{
     const date=file.candidates?Number(data.get("candidate"))||null:file.date;
     const item={type:data.get("category"),date,memo:data.get("memo").trim()};
@@ -27807,7 +28110,7 @@ function streak(){
   return n;
 }
 const journalCaption=()=>journal()[todayNumber()]?.stamped?
-  bi(`连续 ${streak()} 天`,`${streak()} day streak`):bi("今天还没盖爪印","Stamp today’s page");
+  bi(`连续 ${streak()} 天`,`${streak()} day streak`):bi("待盖章","Not stamped");
 const bookArt=(id,art)=>{
   const key="wax"+(++serial);
   return crayonPicture(id,art).replaceAll("scribble",key+"grain").replaceAll('id="wax"',`id="${key}"`).replaceAll("#wax)",`#${key})`);
@@ -27877,9 +28180,8 @@ function pageArtFor(id,day){
   return picture?`<figure>${bookArt(id,picture.art)}
     <figcaption>${safe(names[id])} · ${safe(picture.caption)}</figcaption>
     ${picture.words?`<p class="v-voice">${safe(picture.words)}</p>`:""}</figure>
-    ${candidates.length>1?`<div class="v-line"><small>${bi("本地插画示例","Local illustration")}</small>
-      ${btn("otherMoment",bi("换个瞬间","Another moment"),'id="otherMoment"',"v-link")}</div>`:""}`:
-    empty(bi("这天没有可靠的动作记录，留一块地方给你。","No observed moment for this date. This space is yours."));
+    ${candidates.length>1?tool("otherMoment","cross",bi("换个瞬间","Another moment"),bi("换画","Change"),'id="otherMoment"',"v-link"):""}`:
+    empty(bi("这天暂无动作记录。","No observations that day."));
 }
 function decorateArt(draft){
   if(draft.layout)return freeBoard(draft);
@@ -27896,33 +28198,33 @@ views.scrapbook=state=>{
   const mood=state.mood??=entry.mood;
   const signed=entry.stamped,extra=entry.mood!=null&&!signed;
   const signLabel=today?(signed?bi("更新这一页","Update page"):bi("盖爪印","Stamp page")):bi("补写这一页","Save past page");
+  const stampText=today?(signed?bi("更新","Update"):bi("盖章","Stamp")):bi("补写","Save");
   page(bi("我们的手帐","Our journal"),`<div class="book-links">
-    ${btn("monthBook",bi("心情月格","Month"),'id="stickerMonth"',"v-link")}
+    ${tool("monthBook","month",bi("心情月格","Mood calendar"),bi("月格","Month"),'id="stickerMonth"',"v-link")}
     <span id="streak">${bi(`连续 ${streak()} 天`,`${streak()} day streak`)}</span>
-    ${btn("bookmarks",bi("纪念日","Milestones"),'id="milestones"',"v-link")}</div>
+    ${tool("bookmarks","cake",bi("纪念日","Milestones"),bi("纪念","Dates"),'id="milestones"',"v-link")}</div>
     <article id="journalPage" class="leaf" data-stamped="${!!signed}" ${extra?"data-supplement":""}>
       <div class="v-date">
         ${btn("bookDay",icon("back"),`id="bookPrev" data-step="-1" aria-label="${bi("前一天","Previous day")}" ${day<=calendarFirst?"disabled":""}`,"v-link")}
         <time id="pageDate" datetime="${isoDay(day)}">${chineseDay(day)}</time>
         ${btn("bookDay",icon("right"),`id="bookNext" data-step="1" aria-label="${bi("后一天","Next day")}" ${today?"disabled":""}`,"v-link")}
       </div>
-      ${family().length>1?`<div class="v-line">${family().map(pid=>selectedButton("writeAs",safe(names[pid]),pid===id,
+      ${family().length>1?`<div class="v-line">${family().map(pid=>catOption("writeAs",pid,id,
         `data-journal-cat="${pid}"`)).join("")}</div>`:""}
       <div class="day-art">${pageArtFor(id,day)}
         ${signed?`<span class="seal">${inkPaw()}${bi("已盖章","Stamped")}</span>`:""}</div>
       ${entry.ids?.length?`<small>${bi("一起写下","With")} · ${journalContributors(entry)}</small>`:""}
       ${entry.shared?`<p class="journal-hand">${safe(entry.shared)}</p>`:""}
       ${entry.text?`<p class="journal-hand">${safe(entry.text)}</p>`:""}${decorateArt(entry)}
-      <h3>${bi("我眼里的它","Through my eyes")}</h3>
-      <div class="moods">${moodScale.map((_,i)=>btn("mood",`${catStamp(i)}<span>${moodName(i)}</span>`,
-        `data-mood="${i}" ${pressed(i===mood)}`,"mood")).join("")}</div>
-      <div class="v-line">${btn("stamp",`${inkPaw()}${signLabel}`,`id="stampPage" ${mood==null?"disabled":""}`,"v-stamp")}
-        ${btn("decorate",bi("写几句 · 拼贴","Write & collage"),'id="decorate"',"v-link")}</div>
+      <div class="moods" role="group" ${named(bi("我眼里的它","My cat’s mood"))}>${moodScale.map((_,i)=>btn("mood",catStamp(i),
+        `data-mood="${i}" ${named(moodName(i))} title="${moodName(i)}" ${pressed(i===mood)}`,"mood")).join("")}</div>
+      <div class="v-line">${btn("stamp",`${inkPaw()}${stampText}`,`id="stampPage" ${named(signLabel)} ${mood==null?"disabled":""}`,"v-stamp")}
+        ${tool("decorate","edit",bi("写几句 · 拼贴","Write & collage"),bi("拼贴","Create"),'id="decorate"',"v-link")}</div>
       ${today?"":`<small>${bi("补写回忆不补连续天数。","Past entries don’t extend a streak.")}</small>`}
       ${state.message?`<p role="status" class="v-hint">${state.message}</p>`:""}
-      ${stampedDays()>=3?row("dress",bi("一起过日子 · 试穿星星围巾","Three stamps · Try the star scarf"),"",'data-fitting="neck"',notion("love")):""}
+      ${stampedDays()>=3?tool("dress","scarf",bi("试穿星星围巾","Try the star scarf"),bi("试穿","Try on"),'data-fitting="neck"',"v-link"):""}
     </article>
-    ${today?"":btn("bookDay",bi("回到今天","Today"),'data-step="0"',"v-link")}`);
+    ${today?"":tool("bookDay","clock",bi("回到今天","Go to today"),bi("今天","Today"),'data-step="0"',"v-link")}`);
   pageSwipe($("journalPage"),$("bookPrev"),$("bookNext"));
 };
 function inkPaw(){
@@ -27955,13 +28257,24 @@ const pasteChoices={
   tape:{none:["不贴","None"],leaf:["绿叶","Leaf"],rose:["蔷薇","Rose"]},
   frame:{none:["原色","Plain"],wood:["木纹","Wood"],pine:["松绿","Pine"]}
 };
+function paperSample(layer,key){
+  if(key==="none")return patchIcon("clear");
+  if(layer==="sticker")return stickerArt(key);
+  const tint={leaf:"#568870",rose:"#ce6c6c",wood:"#ac7745",pine:"#23614b"}[key];
+  return `<svg viewBox="0 0 44 42" aria-hidden="true" class="cloth-mark">${layer==="frame"?
+    `<rect x="4" y="4" width="36" height="34" rx="2" fill="${tint}"/><rect x="9" y="9" width="26" height="22" fill="#fff3d8"/>`:
+    `<g transform="rotate(-12 22 21)"><path d="M2 12H42L39 17 42 21 39 25 42 30H2L5 25 2 21 5 17Z" fill="${tint}"/>
+      <path d="M8 30L14 12M17 30L23 12M26 30L32 12" stroke="#fff1c6" opacity=".6" stroke-width="3"/></g>`}
+    <rect x="4" y="4" width="36" height="34" fill="url(#felt-roving)" opacity=".42"/></svg>`;
+}
 function collageTools(draft){
   const group={sticker:bi("贴纸","Stickers"),tape:bi("胶带","Tape"),frame:bi("相框","Frames")};
   const options={...pasteChoices.sticker};
   for(const key of Object.keys(earned()))options[key]=finds[key].label;
   return Object.entries({...pasteChoices,sticker:options}).map(([name,choices])=>
-    `<fieldset><legend>${group[name]}</legend><div class="v-line">${Object.entries(choices).map(([key,label])=>
-      selectedButton("decorateItem",bi(...label),key===(draft[name]||"none"),`data-${name}="${key}" data-layer="${name}"`)).join("")}</div></fieldset>
+    `<fieldset class="paper-options"><legend>${group[name]}</legend><div class="v-line">${Object.entries(choices).map(([key,label])=>
+      selectedButton("decorateItem",paperSample(name,key),key===(draft[name]||"none"),
+        `data-${name}="${key}" data-layer="${name}" ${named(`${group[name]} · ${bi(...label)}`)} title="${bi(...label)}"`)).join("")}</div></fieldset>
       ${name==="sticker"?seasonShelf(draft):""}`).join("");
 }
 views.collage=state=>{
@@ -27969,14 +28282,15 @@ views.collage=state=>{
   const draft=state.draft??=structuredClone(journal()[state.day]||{});
   draft.photos??=[];
   page(bi("装饰这一页","Decorate this page"),`<form id="collageForm" class="v-form">
-    <label>${bi("想留下的话","A few words")}<textarea id="journalText" maxlength="320" rows="2">${safe(draft.text||"")}</textarea></label>
+    <textarea id="journalText" maxlength="320" rows="2" ${named(bi("想留下的话","A few words"))}
+      placeholder="${bi("写几句…","Write a few words…")}">${safe(draft.text||"")}</textarea>
     <div id="collagePreview">${decorateArt(draft)}</div>
     <div id="placementControls"></div>
-    <fieldset><legend>${bi("示例照片 · 选一张或拼两张","Sample photos · Choose one or two")}</legend>
+    <fieldset><legend>${bi("示例照片","Sample photos")}</legend>
     <div class="photo-strip">${roomExamples.map((src,i)=>btn("pickPrint",`<img src="${src}" alt="${bi("房间示例","Room sample")} ${i+1}">`,
-      `data-photo="${i}" ${pressed(draft.photos.includes(i))}`)).join("")}</div></fieldset>
+      `data-photo="${i}" ${named(cutTitle("photo"+i))} ${pressed(draft.photos.includes(i))}`)).join("")}</div></fieldset>
     ${collageTools(draft)}
-    <button class="primary" id="saveCollage">${bi("保存这一页","Save page")}</button></form>`);
+    ${saveButton('id="saveCollage"',bi("保存这一页","Save page"))}</form>`);
   bindPaste(state);
   bindForm("collageForm",async()=>{
     state.draft.text=$("journalText").value.trim();
@@ -27999,9 +28313,10 @@ views.stickers=state=>{
     return {caption:m!=null?moodName(m):bi("留白","Blank"),stamp:m!=null?catStamp(m):"",attrs:d>today?"disabled":""};
   }});
   page(bi("手帐贴纸","Mood stickers"),`<div class="v-line">
-    ${btn("planner",bi("家庭事件","Events"))}${btn("pixels",bi("这一年","Year in Pixels"),'id="yearPixels"')}</div>
+    ${tool("planner","month",bi("家庭事件日历","Family calendar"),bi("日历","Calendar"))}
+    ${tool("pixels","year",bi("全年心情","Year in Pixels"),bi("全年","Year"),'id="yearPixels"')}</div>
     <div class="v-month">${monthSteps(day,calendarFirst,lastOfMonth(today))}${grid}</div>
-    <small>${bi("点日期读手帐。空白表示还没有贴心情。","Choose a day to read. Blank days don’t have a mood yet.")}</small>`);
+    ${cue("moodMonth","点日期翻看那天的手帐。","Tap a date to read that day's page.")}`);
   bindDates(panel.querySelector(".v-month"),picked=>openPage("scrapbook",{id:state.id,day:picked}),step=>{
     state.day=clamp(shiftMonth(state.day,step),calendarFirst,today);
     redraw();
@@ -28043,7 +28358,7 @@ Object.assign(commands,{
     const selected=pictureFor(id,day).picture;
     if(selected)pictures[id]=selected;
     if(await writePage(day,{ids,mood,stamped,pictures})){
-      state.message=stamped?bi("盖好啦。今天只算一次。","Stamped! One day, one stamp."):bi("已补写这一页。","Past page saved.");
+      state.message=stamped?bi("已盖章","Stamped"):bi("已补写","Saved");
       redraw(b);
     }
   },
@@ -28210,13 +28525,15 @@ function seasonalArt(key){
   return `<svg data-season-art="${key}" viewBox="0 0 100 100" aria-hidden="true">${patch}</svg>`;
 }
 function seasonShelf(draft){
+  const keys=Object.keys(seasons),{season}=roomCalendar();
+  const order=keys.indexOf(season);
+  const next=keys.slice(order+1).concat(keys.slice(0,order+1)).find(key=>!hasSticker(key));
   return `<fieldset id="seasonBox" data-season="${roomCalendar().season}"><legend>${bi("四季贴纸","Seasonal stickers")}</legend>${albumWarning()}
     <div class="season-pins">${Object.entries(seasons).map(([key,item])=>{
-      const got=hasSticker(key);
-      return selectedButton("decorateItem",`${seasonalArt(key)}<span>${bi(...item.label)}
-        <small>${got?bi("已收集","Collected"):seasonalHint(key)}</small></span>`,key===draft.sticker,
-        `data-layer="sticker" data-sticker="${key}" ${got?"":"disabled"}`);
-    }).join("")}</div></fieldset>`;
+      const got=hasSticker(key),hint=got?bi("已收集","Collected"):seasonalHint(key);
+      return selectedButton("decorateItem",`${seasonalArt(key)}${got?"":`<span class="corner-tag">${icon("lock")}</span>`}`,key===draft.sticker,
+        `data-layer="sticker" data-sticker="${key}" ${named(`${bi(...item.label)} · ${hint}`)} title="${hint}" ${got?"":"disabled"}`);
+    }).join("")}</div>${next?`<small class="next-season">${seasonalHint(next)}</small>`:""}</fieldset>`;
 }
 
 const lessons={
@@ -28257,21 +28574,24 @@ function observationReward(r){
   const caption=first?bi("第一次发现 · 观察者印章","First discovery · Observer stamp"):
     bi("已收好这次观察","Observation saved");
   return `<p class="v-hint" role="status">${caption}</p>`+(key?
-    row("openStory",lessonName(key),bi("翻开相遇故事","Read the story"),`data-open-story="${key}"`,icon("book")):"");
+    row("openStory",bi("故事","Story"),lessonName(key),`data-open-story="${key}"`,patchIcon("guide")):"");
 }
 const atlasTabs={read:["读懂动作","Behaviors"],stories:["相遇故事","Stories"],collection:["收藏","Treasures"]};
+const tabMarks={read:["paw","动作","Signs"],stories:["book","故事","Stories"],collection:["gift","收藏","Finds"]};
 const lessonKeys=Object.keys(lessons),storyKeys=[...Object.keys(encounters),...lessonKeys];
 const leafTitle=key=>encounters[key]?bi(...encounters[key].title):lessonName(key);
 const stampLabel=got=>got?bi("已收集","Collected"):bi("未收集","Not yet found");
 function lessonLeaf(id,key){
   return `<article class="atlas-leaf" data-leaf="${key}">
     <h3>${lessonName(key)}</h3>
-    ${btn("lesson",`${bookArt(id,lessons[key].art)}<span>${icon("play")}${bi("看短片和解读","Watch & learn")} · 8s</span>`,
-      `data-lesson-card="${key}"`,"paper-print")}
+    ${btn("lesson",`${bookArt(id,lessons[key].art)}<span>${patchIcon("play")} 8 s</span>`,
+      `data-lesson-card="${key}" ${named(bi(`看${lessonName(key)}短片和解读，8 秒`,`Watch ${lessonName(key)} and read tips, 8 seconds`))}`,"paper-print")}
     <p class="journal-hand">${bi(...lessonFor(key).clue)}</p>
-    <button class="v-link" data-practice="alert">${icon("play")}${bi("动作示例 · 更多场景","More example scenes")}</button>
+    ${practiceLink("alert")}
   </article>`;
 }
+const practiceLink=key=>`<button type="button" class="v-link v-tool" data-practice="${key}" ${named(bi("动作示例","Example scenes"))}>
+  ${toolFace("album",bi("示例","Examples"))}</button>`;
 function storyLeaf(id,key,found){
   const special=encounters[key],item=special||lessons[key],seasonal=Object.hasOwn(seasons,key);
   const art=found?.sleep?"nap":item.art;
@@ -28282,12 +28602,13 @@ function storyLeaf(id,key,found){
       <p class="journal-hand">${bi(...item.story)}</p>
       ${special?`<small>${bi("初遇 · 示例记录","First seen · Demo")}</small>`:`<small>${sourceName(found)}</small>`}
       ${found.observed?`<p>${safe(found.observed)}</p>`:""}
-      ${seasonal?`<div class="pin-receipt">${seasonalArt(key)}${bi("手帐贴纸","Journal sticker")} · ${bi(...seasons[key].label)}</div>`:""}`:
-      `<div id="unlockHint">${icon("lock")}<b>${special?bi("什么时候能遇见？","When might we meet?"):bi("相遇提示","A clue")}</b>
+      ${seasonal?`<div class="pin-receipt">${seasonalArt(key)}${bi(...seasons[key].label)}${icon("book")}</div>`:""}`:
+      `<div id="unlockHint">${icon("lock")}
         <p>${bi(...item.hint)}</p>${seasonal?`<strong>${seasonalHint(key)}</strong>`:""}</div>
-       ${item.note?btn("recordDiscovery",bi("我观察到了","I saw this"),'id="recordDiscovery"',"primary"):""}
-       ${special?`<small>${bi("平常打开小家，遇上相应的示例记录就会自动收好。","Visit as usual. A matching demo observation fills the page automatically.")}</small>`:""}`}
-    ${special?"":row("lesson",bi("读懂动作","Read the signs"),lessonName(key),`data-lesson-card="${key}"`,icon("play"))}
+       ${item.note?tool("recordDiscovery","edit",bi("记录这次观察","Record an observation"),bi("记录","Log"),'id="recordDiscovery"',"primary"):""}
+       ${special?cue("encounter","时机对了，小家会自动收好故事。","Matching visits fill these pages automatically."):""}`}
+    ${special?"":tool("lesson","play",bi(`读懂动作 · ${lessonName(key)}`,`Learn about ${lessonName(key)}`),bi("解读","Learn"),
+      `data-lesson-card="${key}"`,"v-link")}
   </article>`;
 }
 function atlasPages(state,id){
@@ -28298,14 +28619,16 @@ function atlasPages(state,id){
   const count=stories?[...found.values()].filter(Boolean).length:0;
   const heading=`<div class="book-rubric">
     <b>${bi(...atlasTabs[state.section])}</b>
-    ${stories?`<small id="storyCount">${bi("已收集","Collected")} ${count} / ${keys.length}</small>`:""}
-    ${btn("contents",state.contents?bi("回书页","Page"):bi("目录","Index"),`id="atlasIndex" aria-expanded="${!!state.contents}"`,"v-link")}
+    ${stories?`<small id="storyCount"><progress value="${count}" max="${keys.length}" ${named(bi("故事收集进度","Stories collected"))}></progress>
+      ${count}/${keys.length}</small>`:""}
+    ${tool("contents",state.contents?"book":"list",state.contents?bi("回书页","Back to page"):bi("目录","Index"),"",
+      `id="atlasIndex" aria-expanded="${!!state.contents}"`,"v-link")}
     </div>`;
   if(state.contents)return heading+`<div class="leaf-index">${keys.map((key,i)=>{
     const got=found?.get(key);
-    return btn("jumpLeaf",`<span>${String(i+1).padStart(2,"0")}</span><b>${leafTitle(key)}</b>
-      ${stories?`<small>${got?icon("check"):icon("lock")}${stampLabel(got)}</small>`:""}`,
-      `data-leaf-key="${key}" ${key===state.key?'aria-current="page"':""}`,"index-entry");
+    return btn("jumpLeaf",`${stories?icon(got?"check":"lock"):patchIcon("play")}<b>${leafTitle(key)}</b>`,
+      `data-leaf-key="${key}" ${named(`${i+1} · ${leafTitle(key)}${stories?" · "+stampLabel(got):""}`)}
+        ${key===state.key?'aria-current="page"':""}`,"index-entry");
   }).join("")}</div>`;
   if(stories&&newLeaves.get(id)===state.key){
     newLeaves.delete(id);guideLabel(family().some(k=>newLeaves.has(k)));
@@ -28326,10 +28649,10 @@ views.atlas=state=>{
   const content=section==="collection"?`<div class="book-rubric"><b>${bi(...atlasTabs.collection)}</b></div>${collectionGrid(state)}`:
     !id||section==="stories"&&!state.id?empty(bi("添加示例猫后开始记录相遇。","Add a demo cat to keep stories.")):atlasPages(state,id);
   page(bi("小家图鉴","Field guide"),`<div class="atlas-wrap"><div class="leaf" id="spread">
-    ${section!=="read"&&family().length>1?`<div class="v-line">${family().map(k=>selectedButton("atlasCat",safe(names[k]),k===id,`data-atlas-cat="${k}"`)).join("")}</div>`:""}
+    ${section!=="read"&&family().length>1?`<div class="v-line">${family().map(k=>catOption("atlasCat",k,id,`data-atlas-cat="${k}"`)).join("")}</div>`:""}
     ${section==="stories"?albumWarning():""}${content}
-    </div><div class="side-tags">${Object.entries(atlasTabs).map(([key,label])=>
-      btn("atlasTab",bi(...label),`data-atlas-tab="${key}" ${pressed(key===section)} ${key==="stories"&&newLeaves.has(id)?"data-new":""}`,"bookmark")).join("")}</div></div>`);
+    </div><div class="side-tags">${Object.entries(tabMarks).map(([key,[glyph,zh,en]])=>
+      tool("atlasTab",glyph,bi(...atlasTabs[key]),bi(zh,en),`data-atlas-tab="${key}" ${pressed(key===section)} ${key==="stories"&&newLeaves.has(id)?"data-new":""}`,"bookmark")).join("")}</div></div>`);
   pageSwipe($("spread"),$("atlasPrev"),$("atlasNext"));
 };
 
@@ -28380,7 +28703,7 @@ function mountReel(key,id){
   }
   function toggle(active){
     cancelAnimationFrame(raf);running=active;last=0;
-    $("pauseLesson").textContent=active?bi("暂停","Pause"):bi("播放","Play");
+    setTool($("pauseLesson"),active?"pause":"play",active?bi("暂停","Pause"):bi("播放","Play"));
     if(active){
       if(seconds>=duration)seconds=0;
       raf=requestAnimationFrame(step);
@@ -28408,8 +28731,8 @@ views.lesson=({id,key})=>{
     ${[[bi("看哪里","Look for"),item.clue],[bi("解读","What it may mean"),item.meaning],
       [bi("怎么回应","Try this"),item.response]].map(([name,copy])=>
       `<p><b>${name}</b> ${bi(...copy)}</p>`).join("")}
-    <small>${bi("原创动作短片 · 非监控录像","Animated example · not a camera recording")}</small>
-    ${item.lesson?`<button class="v-link" data-practice="${item.lesson}">${icon("play")}${bi("相关动作示例","Related scene")}</button>`:""}
+    <small>${bi("示例动画 · 非录像","Animation · Not a recording")}</small>
+    ${item.lesson?practiceLink(item.lesson):""}
   </article>`);
   mountReel(key,id||Object.keys(styles)[0]);
 };
@@ -28476,41 +28799,48 @@ function studioTick(now){
   const tag=$("myHome"),status=tripStatus(+now);
   if(tag&&(tag.dataset.phase!==status||tag.lang!==locale)){
     tag.dataset.phase=status;tag.lang=locale;
-    tag.innerHTML=`${notion("house")}<span>${status==="gift"?bi("带回礼物","A gift!"):bi("我的小家","My home")}</span>`;
+    const gift=status==="gift";
+    tag.setAttribute("aria-label",gift?bi("打开带回的礼物","Open gift"):bi("我的小家","My home"));
+    tag.innerHTML=`${gift?eventMark("gift",true):notion("house")}<span>${gift?bi("礼物","Gift"):bi("小家","Home")}</span>`;
   }
   if(modal.open&&!review&&currentPage()?.name==="studio"&&$("outing")?.dataset.phase!==status)redraw();
 }
 function outingCard(now){
   const trip=household().outing,status=tripStatus(now);
   const label=trip&&safe(names[trip.id]);
-  if(!member())return empty(bi("添加一只示例猫，就能一起探索。","Add a demo cat to explore together."));
-  const message=status==="away"?`<p id="exploring">${bi(`${label}去房间里找宝贝了。过一会儿再来看看。`,
-    `${label} is exploring the room. Check back soon.`)}</p>`:status==="gift"?
-    btn("parcel",`${fabric(finds[trip.item].art)}${bi(`${label}带了东西回来 · 打开看看`,`A surprise from ${label} · Open`)}`,
-      'id="openParcel"',"v-surprise"):status==="quiet"&&trip.day===todayNumber()?
-      `<p>${bi("今天它只在窗边打了个盹，也很好。","Just a nap by the window today. That’s nice too.")}</p>`:
-      trip?.day===todayNumber()?`<p>${bi("今天已经探索过，明天再放个玩具吧。","That’s it for today. Leave out a toy tomorrow.")}</p>`:
-      `${btn("prepare",`${fabric("ball")}${bi("放下毛线球","Leave a yarn ball")}`,'id="prepareToy"',"v-surprise")}
-        <small>${bi("每天一次室内探索。它有时会带回东西，有时只是玩一会儿。","One indoor adventure per day. Sometimes a gift, sometimes just play.")}</small>`;
+  if(!member())return empty(bi("添加示例猫后可探索。","Add a demo cat to explore."));
+  const message=status==="away"?`<p id="exploring">${icon("paw")}${bi(`${label}探索中…`,`${label} is exploring…`)}</p>`:
+    status==="gift"?btn("parcel",`${fabric(finds[trip.item].art)}${bi("拆礼","Open")}`,
+      `id="openParcel" ${named(bi("打开带回的礼物","Open your cat’s gift"))}`,"v-surprise"):
+    status==="quiet"&&trip.day===todayNumber()?`<p>${bi("它在窗边打了个盹。","A little nap by the window.")}</p>`:
+    trip?.day===todayNumber()?`<p>${bi("明天再来探索吧。","Come back tomorrow.")}</p>`:
+      `${btn("prepare",`${fabric("ball")}${bi("探索","Explore")}${icon("right")}`,
+        `id="prepareToy" ${named(bi("放下毛线球，开始今日探索","Leave a yarn ball for today's adventure"))}`,"v-surprise")}
+        ${cue("outing","每天玩一次，偶尔会带回礼物。","One trip a day, sometimes a gift.")}`;
   return `<div id="outing" data-phase="${status}" class="v-paper">${message}</div>`;
 }
 function sceneShelf(){
   const green=activeRoom()==="salon"&&household().garden&&gardenUnlocked();
-  const room=(id,title,source)=>btn("chooseScene",`<svg class="back-sample" viewBox="0 0 500 388" aria-hidden="true">
+  const room=(id,title,source,short)=>btn("chooseScene",`<svg class="back-sample" viewBox="0 0 500 388" aria-hidden="true">
     ${roomSample(layouts[source],"home-"+id,true)}${id==="garden"?cutout("aloe",280,82,130,160):""}</svg>
-    <b>${title}</b>`,`data-scene-name="${id}" ${pressed(green?id==="garden":activeRoom()===id)}`,"room-card");
-  return `<div class="v-scenes">${room("salon",roomTitle("salon"),"salon")}${room("library",roomTitle("library"),"library")}
-    ${gardenUnlocked()?room("garden",bi("窗边花房","Window garden"),"salon"):
-      `<div class="locked-scene">${icon("lock")}<b>${bi("窗边花房","Window garden")}</b>
-        <small>${bi("收集 3 种带回物","Find three treasures")} · ${Object.keys(earned()).length}/3</small></div>`}</div>`;
+    <b>${short}</b>`,`data-scene-name="${id}" ${named(title)} ${pressed(green?id==="garden":activeRoom()===id)}`,"room-card");
+  return `<div class="v-scenes">${room("salon",roomTitle("salon"),"salon",bi("暖阳","Sunlit"))}
+    ${room("library",roomTitle("library"),"library",bi("海盐","Sea salt"))}
+    ${gardenUnlocked()?room("garden",bi("窗边花房","Window garden"),"salon",bi("花房","Garden")):
+      `<div class="locked-scene">${patchIcon("fern")}<b>${icon("lock")}${bi("花房","Garden")}</b>
+        <small>${bi("带回物","Finds")} ${Object.keys(earned()).length}/3</small></div>`}</div>`;
 }
 views.studio=()=>{
   const count=Object.keys(furniture).filter(ownsPiece).length;
-  page(bi("我的小家","My home"),`${row("furnish",bi("布置房间","Decorate room"),
-    `${roomTitle()} · ${bi("家具库","Furniture")} ${count} / ${Object.keys(furniture).length}`,
-    'id="arrangeRoom"',furnitureIcon("stool"))}${outingCard(Date.now())}
-    <h3>${bi("换场景","Choose a scene")}</h3>${roomProblem()}${sceneShelf()}
-    ${row("collection",bi("摆收藏品","Place a keepsake"),bi("图鉴 · 收藏","Guide · Treasures"),"",icon("book"))}`);
+  page(bi("我的小家","My home"),`<div class="studio-tools">
+    ${btn("furnish",`${furnitureIcon("stool")}${bi("布置","Decorate")}`,
+      `id="arrangeRoom" ${named(bi("布置房间","Decorate room"))}`,"v-option")}
+    ${tool("collection","guide",bi("图鉴收藏","Treasures"),bi("收藏","Treasures"),"","v-option")}
+    ${tool("share","share",bi("分享 · 复制公开试玩链接","Share · Copy public demo link"),bi("分享","Share"),'id="shareDemo"',"v-option")}
+    </div><div id="shareStatus" role="status" hidden></div>
+    ${outingCard(Date.now())}
+    <div class="v-line"><b>${bi("场景","Rooms")}</b><small>${bi("家具","Furniture")} ${count}/${Object.keys(furniture).length}</small></div>
+    ${roomProblem()}${sceneShelf()}`);
 };
 function giftStory(gift){
   const item=finds[gift.item];
@@ -28521,24 +28851,25 @@ function giftStory(gift){
     <p>${bi(...item.fact)}</p></article>`;
 }
 views.parcel=()=>page(bi("带给你的","For you"),giftStory(household().outing)+
-  btn("collect",bi("收进图鉴","Keep in album"),'id="collectGift"',"primary"));
+  tool("collect","guide",bi("收进图鉴","Keep in album"),bi("收下","Keep"),'id="collectGift"',"primary"));
 views.collectionItem=({key})=>{
   const placed=household().placements?.[activeRoom()]===key;
   page(findName(key),`${giftStory(earned()[key])}<div class="v-line">
-    ${btn("place",placed?bi("从窗边收起","Put away"):bi("挂在当前房间窗边","Hang by this window"),placed?'id="putAway"':'id="placeGift"')}
-    ${btn("pasteGift",bi("贴进今天的手帐","Add to journal"))}</div>`);
+    ${tool("place",placed?"storage":"home",placed?bi("从窗边收起","Put away"):bi("挂在当前房间窗边","Hang by this window"),
+      placed?bi("收起","Put away"):bi("挂上","Hang"),placed?'id="putAway"':'id="placeGift"')}
+    ${tool("pasteGift","book",bi("贴进今天的手帐","Add to journal"),bi("手帐","Journal"))}</div>`);
 };
 function collectionGrid(state){
   const shelf=state.shelf??="finds";
-  const tabs={finds:["带回物","Finds"],scenes:["场景","Rooms"],dress:["装扮","Outfits"],badges:["成就","Badges"]};
-  const nav=`<div class="v-line">${Object.entries(tabs).map(([key,label])=>selectedButton("shelf",
-    bi(...label),key===shelf,`data-shelf-tab="${key}"`)).join("")}</div>`;
+  const tabs={finds:["礼物","Finds","gift"],scenes:["场景","Rooms","home"],dress:["装扮","Outfits","shirt"],badges:["成就","Badges","star"]};
+  const nav=`<div class="shelf-tabs">${Object.entries(tabs).map(([key,[zh,en,glyph]])=>toolOption("shelf",
+    glyph,bi(zh,en),key===shelf,`data-shelf-tab="${key}"`)).join("")}</div>`;
   if(shelf==="finds")return nav+`<div class="v-grid">${Object.entries(finds).map(([key,item])=>earned()[key]?
-    btn("treasure",`${fabric(item.art)}<b>${findName(key)}</b>`,`data-keepsake-key="${key}"`,"print-card"):
-    `<div class="print-card" data-locked>${icon("lock")}<small>${bi("在小家放个玩具","Leave out a toy")}</small></div>`).join("")}</div>
-    ${btn("studio",bi("去我的小家","Visit my room"),"","v-link")}`;
+    btn("treasure",fabric(item.art),`data-keepsake-key="${key}" ${named(findName(key))}`,"print-card"):
+    `<div class="print-card" data-locked>${icon("lock")}</div>`).join("")}</div>
+    ${tool("studio","home",bi("去我的小家探索","Visit my home to explore"),bi("探索","Explore"),"","v-link")}`;
   if(shelf==="scenes")return nav+roomProblem()+sceneShelf();
-  if(shelf==="dress")return nav+(state.id?row("dress",safe(names[state.id]),bi("装扮与捏脸","Outfits & face"),"",icon("magic")):
+  if(shelf==="dress")return nav+(state.id?row("dress",safe(names[state.id]),bi("装扮","Dress up"),"",patchIcon("shirt")):
     empty(bi("先添加一只猫。","Add a cat first.")));
   const observer=family().some(id=>notes(id).some(n=>behaviors.includes(n.kind)));
   const badges=[
@@ -28546,11 +28877,29 @@ function collectionGrid(state){
     [stampedDays()>=3,bi("一起过日子","Days together"),`${bi("盖章","Stamps")} ${stampedDays()}/3 · ${bi("星星围巾","Star scarf")}`,"pin-star"],
     [gardenUnlocked(),bi("窗边园丁","Window gardener"),bi("集齐三种带回物","Collect three finds"),"pin-bloom"]
   ];
-  return nav+badges.map(([got,title,hint,art])=>`<div class="badge-line">${got?fabric(art):icon("lock")}
-    <span><b>${title}</b><small>${got?bi("已解锁","Unlocked"):hint}</small></span></div>`).join("");
+  return nav+badges.map(([got,title,hint,art])=>`<div class="badge-line" role="group"
+    ${named(`${title} · ${got?bi("已解锁","Unlocked"):hint}`)}>${got?fabric(art):icon("lock")}
+    <span><b>${title}</b>${got?icon("check"):`<small>${hint}</small>`}</span></div>`).join("");
 }
 Object.assign(commands,{
   studio(b){openPage("studio",{},b)},
+  async share(){
+    // Share only the public demo, never a local URL, query string or journal.
+    const link="https://ppanwin10.github.io/cat-home-demo/",status=$("shareStatus");
+    const manual=()=>{
+      status.innerHTML=`<label>${bi("请手动复制试玩链接","Copy this demo link manually")}
+        <input readonly value="${link}"></label>`;
+      status.hidden=false;status.querySelector("input").select();
+    };
+    if(!navigator.clipboard?.writeText)return manual();
+    try{await navigator.clipboard.writeText(link)}
+    catch(error){
+      if(!(error instanceof DOMException))throw error;
+      return manual();
+    }
+    status.textContent=bi("已复制公开试玩链接","Public demo link copied");
+    status.hidden=false;
+  },
   async prepare(b){
     const all=household(),day=todayNumber(),last=all.outing;
     if(!member()||last?.day===day)return;
@@ -28638,9 +28987,11 @@ function revealLayout(){
 }
 function rugSpots(state,projection){
   return state.slots.map((key,i)=>{
-    const {x,y,unit}=rugAnchor(i,projection);
+    const {x,unit}=rugAnchor(i,projection);
     const title=key?pieceLabel(key):bi("空位","Empty");
-    const style=`left:${(x-42)/420*100}%;top:${(y-55*unit-36)/338*100}%;width:${216*unit/420*100}%`;
+    // Exaggerate depth in the miniature: adjacent rows still need a full finger's width.
+    const row=Math.floor(i/3)-1;
+    const style=`left:${(x-42)/420*100}%;top:calc(64% + ${row} * max(46px, 15%));width:${216*unit/420*100}%`;
     return btn("placePiece",key?furnitureIcon(key):"",
       `data-spot="${i}" style="${style}" ${key?`data-furniture="${key}"`:""} ${pressed(key&&key===state.selected)}
        aria-label="${bi(`位置 ${i+1} · ${title}`,`Spot ${i+1} · ${title}`)}"`,"rug-spot");
@@ -28648,10 +28999,12 @@ function rugSpots(state,projection){
 }
 function shelfPiece(state,key){
   const {gifts}=furniture[key],placed=state.slots.includes(key),owned=ownsPiece(key);
-  const status=placed?bi("已摆放","In room"):owned?bi("已收集","Collected"):
-    bi(`带回物 ${Object.keys(earned()).length}/${gifts}`,`Finds ${Object.keys(earned()).length}/${gifts}`);
-  return selectedButton("pickPiece",`${furnitureIcon(key)}<b>${pieceLabel(key)}</b><small>${status}</small>`,
-    key===state.selected,`data-shelf-piece="${key}" ${owned?"":"disabled"}`);
+  const progress=`${Object.keys(earned()).length}/${gifts}`;
+  const status=placed?bi("已摆放","In room"):owned?bi("已收集","Collected"):bi(`带回物 ${progress}`,`Finds ${progress}`);
+  const tag=placed?`<span class="corner-tag">${icon("check")}</span>`:
+    owned?"":`<small class="locked-tag">${icon("lock")}${progress}</small>`;
+  return selectedButton("pickPiece",furnitureIcon(key)+tag,key===state.selected,
+    `data-shelf-piece="${key}" ${named(`${pieceLabel(key)} · ${status}`)} title="${pieceLabel(key)}" ${owned?"":"disabled"}`);
 }
 views.furnish=state=>{
   state.room??=activeRoom();
@@ -28663,18 +29016,16 @@ views.furnish=state=>{
     <div>
       <div id="roomBoard" role="group" aria-label="${roomTitle()}">
         <svg class="rug-scene" viewBox="42 36 420 338" aria-hidden="true">${sample}</svg>
+        ${cue("room","拖到地毯，或点家具再点位置。","Drag or tap a piece, then a spot.")}
         ${rugSpots(state,projection)}
       </div>
-      <p class="v-hint" role="status">${selected?
-        bi(`选中${pieceLabel(selected)} · 点空位移动，点另一件对换。`,`${pieceLabel(selected)} · Tap a spot to move or swap.`):
-        bi("拖到地毯上摆放，也可以点选家具和位置。","Drag onto the rug, or tap a piece and a spot.")}</p>
     </div>
     <div>
-      <div class="v-line"><b>${bi("家具库","Furniture")}</b>
-        ${btn("removePiece",bi("收起","Put away"),`id="putAwayPiece" ${selected?"":"disabled"}`,"v-link")}
-        ${btn("undoRoom",icon("undo")+bi("撤销","Undo"),`id="undoRoom" ${state.history.length?"":"disabled"}`,"v-link")}</div>
+      <div class="v-line room-tools"><b role="status">${selected?pieceLabel(selected):bi("家具库","Furniture")}</b>
+        ${tool("removePiece","storage",bi("收起家具","Put furniture away"),bi("收起","Put away"),`id="putAwayPiece" ${selected?"":"disabled"}`,"v-link")}
+        ${tool("undoRoom","undo",bi("撤销上一步","Undo"),"",`id="undoRoom" ${state.history.length?"":"disabled"}`,"v-link")}</div>
       <div class="piece-library">${Object.keys(furniture).map(key=>shelfPiece(state,key)).join("")}</div>
-      ${btn("saveRoom",bi("保存布置","Save room"),'id="saveRoom"',"primary")}
+      ${tool("saveRoom","check",bi("保存布置","Save room"),bi("保存","Save"),'id="saveRoom"',"primary")}
     </div></div>`);
   currentPage().dirty=!sameData(state.slots,savedLayout(state.room));
   for(const button of panel.querySelectorAll("[data-shelf-piece]:enabled,[data-spot][data-furniture]"))
@@ -28776,7 +29127,9 @@ function lookChanges(pet,changes){
   return next;
 }
 const portraitArt=(id,pet)=>petArt({...pet,clothModel:originalModels[id]},"stand",`mirror-${++serial}`,true);
-const fittingSlots={head:["帽子","Hats"],neck:["围巾","Scarves"],collar:["项圈","Collars"],body:["衣物","Clothes"],face:["捏脸","Face"]};
+const fittingSlots={head:["帽子","Hats"],neck:["围巾","Scarf"],collar:["项圈","Collar"],body:["衣物","Body"],face:["捏脸","Face"]};
+const slotIcon={head:"hat",neck:"scarf",collar:"collar",body:"shirt",face:"face"};
+const partIcon={face:"face",eyes:"eye",ears:"ears",nose:"nose",coat:"coat"};
 const bands={
   pine:["松针绿","Pine","ivy"],rust:["柿子橙","Persimmon","ochre"],violet:["鸢尾紫","Iris","iris"]
 };
@@ -28791,11 +29144,12 @@ function renderLook(state){
   $("portraitPreview").innerHTML=portraitArt(id,pet);
   $("partChoices").innerHTML=presets[part].map(([zh,en,changes],i)=>{
     const picked=Object.entries(changes).every(([key,value])=>(key==="pattern"?pet.pattern:pet.shape[key]??1)===value);
-    return selectedButton("preset",portraitArt(id,lookChanges(pet,changes))+bi(zh,en),picked,`data-preset="${i}"`);
+    return selectedButton("preset",portraitArt(id,lookChanges(pet,changes)),picked,
+      `data-preset="${i}" ${named(bi(zh,en))} title="${bi(zh,en)}"`);
   }).join("");
   $("dyes").innerHTML=(swatches[part]||[]).map(([color,zh,en])=>
-    selectedButton("dye",`<i style="background:${color}"></i><span>${bi(zh,en)}</span>`,
-      (part==="coat"?pet.paint.face:pet.eye)===color,`data-dye="${color}"`)).join("");
+    selectedButton("dye",`<i style="background-color:${color}"></i>`,
+      (part==="coat"?pet.paint.face:pet.eye)===color,`data-dye="${color}" ${named(bi(zh,en))} title="${bi(zh,en)}"`)).join("");
   $("dyes").hidden=!swatches[part];
   for(const b of panel.querySelectorAll("[data-part]"))b.setAttribute("aria-pressed",String(b.dataset.part===part));
   $("undoLook").disabled=!state.history.length;
@@ -28810,13 +29164,14 @@ function previewLook(state,changes){
 function faceTools(){
   return `<div class="mirror">
     <button type="button" id="portraitPreview" aria-label="${bi("点脸部选部件，或使用下面的标签","Choose a feature or use the tabs below")}"></button>
-    <small>${bi("点脸选部件 · 捏脸时暂时隐藏穿搭","Tap a feature · Outfits are hidden while editing")}</small></div>
-    <div class="v-line part-nav">${Object.entries(lookParts).map(([k,label])=>selectedButton("part",bi(...label),false,`data-part="${k}"`)).join("")}</div>
+    ${cue("mirror","点脸选部位，精调时可以拖动。","Tap a feature, then drag in Fine tune.")}</div>
+    <div class="v-line part-nav">${Object.entries(lookParts).map(([k,label])=>
+      toolOption("part",partIcon[k],bi(...label),false,`data-part="${k}"`,k==="coat"?bi("毛色","Coat"):bi(...label))).join("")}</div>
     <div id="partChoices"></div><div id="dyes"></div>
-    ${btn("fine",bi("精细调整","Fine tune"),'id="fineTune" aria-controls="fineControls"',"v-link")}
     <div id="fineControls" hidden></div>
-    <div class="v-center">${btn("undoLook",bi("撤销","Undo"),'id="undoLook"',"v-link")}
-      ${btn("resetLook",bi("还原原貌","Original look"),"","v-link")}</div>`;
+    <div class="v-center">${tool("undoLook","undo",bi("撤销","Undo"),"",'id="undoLook"',"v-link")}
+      ${tool("fine","tune",bi("精细调整","Fine tune"),bi("精调","Tune"),'id="fineTune" aria-controls="fineControls"',"v-link")}
+      ${tool("resetLook","reset",bi("还原原貌","Original look"),bi("还原","Reset"),"","v-link")}</div>`;
 }
 function bindFace(state){
   renderLook(state);
@@ -28843,15 +29198,18 @@ function fittingPieces(state){
   if(slot==="collar")return Object.entries(bands).map(([key,[zh,en,art]])=>{
     const selected=!outfit.neck&&state.band===paintbox[key];
     return selectedButton("band",`<svg viewBox="-70 -50 140 100" class="cloth-icon" aria-hidden="true">
-      ${cutout("lanyard"+art,-64,-33,128,66)}</svg><b>${bi(zh,en)}</b><small>${selected?bi("已选","Selected"):bi("试戴","Try on")}</small>`,
-      selected,`data-band="${key}"`);
+      ${cutout("lanyard"+art,-64,-33,128,66)}</svg>${selected?`<span class="corner-tag">${icon("check")}</span>`:""}`,
+      selected,`data-band="${key}" ${named(bi(zh,en))} title="${bi(zh,en)}"`);
   }).join("");
   return rack.items.filter(item=>item.slot===slot).map(item=>{
     const locked=wearLabel(item),selected=outfit[item.slot]===item.uid;
-    const caption=locked||bi("已解锁","Unlocked");
     const title=item.uid==="diary-scarf"?bi("星星围巾","Star scarf"):itemTitle(item);
-    return btn("wear",`${pieceIcon(item)}<b>${safe(title)}</b><small>${selected?bi("试穿中 · 取下","On · Remove"):caption}</small>`,
-      `data-wear="${item.uid}" ${pressed(selected)} ${locked?"disabled":""}`,"v-option");
+    const status=locked|| (selected?bi("取下","Remove"):bi("试穿","Try on"));
+    const lock=item.uid==="diary-scarf"?`${icon("paw")}${stampedDays()}/3`:`${icon("edit")}${bi("行为","Note")}`;
+    const tag=locked?`<small class="locked-tag">${icon("lock")}${lock}</small>`:
+      selected?`<span class="corner-tag">${icon("check")}</span>`:"";
+    return btn("wear",pieceIcon(item)+tag,
+      `data-wear="${item.uid}" ${named(`${title} · ${status}`)} title="${safe(title)}" ${pressed(selected)} ${locked?"disabled":""}`,"v-option");
   }).join("");
 }
 views.lookbook=state=>{
@@ -28861,15 +29219,15 @@ views.lookbook=state=>{
   state.rack??=structuredClone(wardrobe);state.slot??="head";
   const face=state.slot==="face";
   const tools=Object.entries(fittingSlots).map(([key,label])=>
-    selectedButton("slot",bi(...label),state.slot===key,`data-slot-filter="${key}"`)).join("");
-  const hint=state.slot==="collar"?bi("试戴会取下围巾或领结，不改变设备绑定。","Trying a collar removes neckwear, not device pairing."):
-    bi("拖动小猫转一圈 · 再点一次取下","Drag to turn · Tap a worn piece to remove it");
+    toolOption("slot",slotIcon[key],bi(...label),state.slot===key,`data-slot-filter="${key}"`)).join("");
+  const hint=()=>state.slot==="collar"?cue("band","换色会取下颈饰，不改设备绑定。","Colors replace neckwear, not pairing."):
+    cue("outfit","拖动转身，再点单品可取下。","Drag to turn. Tap an item again to remove it.");
   page(`${names[id]} · ${bi("装扮","Dress up")}`,`<div class="v-switch fitting-slots">${tools}</div>
     ${face?faceTools():`<div class="v-fitting">
       <button class="orbit-stage life-figure" aria-describedby="orbitKeys"></button>${orbitKeys()}
-      <small>${hint}</small></div><div class="wear-grid">${fittingPieces(state)}</div>`}
-    <div class="v-line fitting-actions">${btn("cancelLook",bi("取消","Cancel"),'id="cancelLook"',"v-link")}
-      ${btn("saveLook",bi("保存装扮","Save look"),'id="saveLook"',"v-stamp")}</div>`);
+      ${hint()}</div><div class="wear-grid">${fittingPieces(state)}</div>`}
+    <div class="v-line fitting-actions">${tool("cancelLook","close",bi("取消装扮","Cancel changes"),bi("取消","Cancel"),'id="cancelLook"',"v-link")}
+      ${tool("saveLook","check",bi("保存装扮","Save look"),bi("保存","Save"),'id="saveLook"',"v-stamp")}</div>`);
   if(face)return bindFace(state);
   const pet=wearing(fittingTheme(state),state.rack,id);
   mountViewer(state,panel.querySelector(".life-figure"),stillFrame("stand",pet.shape),pet,"stand",names[id]);
@@ -28914,9 +29272,9 @@ function calendarTools(state){
     <select id="calendarOwner" aria-label="${bi("筛选参与者","Filter household")}">${ownerOptions(state.owner)}</select></label>`:
     `<input type="hidden" id="calendarOwner" value="all"><b>${bi("家庭事件","Family plans")}</b>`;
   return `<div class="calendar-tools">${select}
-    ${btn("monthBook",bi("手帐贴纸","Mood stickers"),'data-stickers',"v-link")}</div>`;
+    ${tool("monthBook","feeling",bi("手帐心情贴纸","Mood stickers"),bi("心情","Moods"),'data-stickers',"v-link")}</div>`;
 }
-const emptyDay=()=>`<p class="v-hint">${bi("这天还没有安排，可直接添加。","Nothing planned. Add an event for this day.")}</p>`;
+const emptyDay=()=>`<p class="v-hint">${bi("暂无安排","No plans")}</p>`;
 // The date button keeps its full accessible label and opens the unabridged list.
 function dayMarks(marks){
   const count=marks.length;
@@ -28934,7 +29292,7 @@ function plannerLead(day,time,lead){
   else return bi("请先选择时间","Choose a time first");
   return `${isoDay(todayNumber(moment))} ${clockLabel(moment).slice(0,5)}`;
 }
-const syncDisclaimer=()=>bi("仅预览 · 未同步，不会发系统通知","Preview only · not synced. No system notification.");
+const syncDisclaimer=()=>bi("仅本机 · 未同步，不发通知","Local only · No sync or notifications");
 function leadOptions(allDay,selected){
   const choices=allDay?[["morning","当天 09:00","Same day at 09:00"],["prior","前一天 09:00","Day before at 09:00"]]:
     [["10","提前 10 分钟","10 minutes before"],["60","提前 1 小时","1 hour before"],["1440","提前 1 天","1 day before"]];
@@ -28996,18 +29354,19 @@ function taskList(group){
 views.tracker=state=>{
   const group=state.group??="active",tasks=taskList(group);
   const memos=group==="active"?household().memos||[]:[];
-  const tabs={active:["待办","To do"],done:["已完成","Done"],paused:["已暂停","Paused"]};
-  page(bi("待办与备忘","Tracker"),`<div class="v-switch">${Object.entries(tabs).map(([k,name])=>
-    selectedButton("track",bi(...name),k===group,`data-track="${k}"`)).join("")}</div>
-    <div class="v-line">${btn("newTask",icon("add")+bi("添加事件","New event"))}
-    ${btn("memo",bi("写备忘","New memo"),'id="newMemo"')}${btn("planner",bi("日历","Calendar"),"","v-link")}</div>
+  const tabs={active:["待办","To do","clock"],done:["完成","Done","check"],paused:["暂停","Paused","pause"]};
+  page(bi("待办与备忘","Tracker"),`<div class="v-switch">${Object.entries(tabs).map(([k,[zh,en,glyph]])=>
+    toolOption("track",glyph,bi(zh,en),k===group,`data-track="${k}"`)).join("")}</div>
+    <div class="v-line quick-tools">${tool("newTask","add",bi("添加事件","Add event"),bi("事件","Event"))}
+    ${tool("memo","edit",bi("写备忘","New memo"),bi("备忘","Note"),'id="newMemo"')}
+    ${tool("planner","month",bi("家庭日历","Family calendar"),bi("日历","Calendar"),"","v-link")}</div>
     <p class="v-hint">${syncDisclaimer()}</p>
     ${tasks.map(({note,day,people})=>row("task",safe(note.title),
       `${tickDate(day)} · ${eventTime(note)} · ${safe(participantNames(people))}${repeats(note)?" · "+repeatLabel(note):""}`,
       `data-task="${note.uid}" data-day="${day}"`,eventMark(eventMarkKey({...note,personal:true}),true))).join("")||
       empty(bi("这里还没有事项。","No tasks in this group."))}
     ${memos.length?`<h3>${bi("无日期备忘","Undated notes")}</h3>`:""}
-    ${memos.map(m=>row("memo",safe(m.text),bi("可设日期","Set a date"),`data-memo="${m.uid}"`,icon("book"))).join("")}`);
+    ${memos.map(m=>row("memo",safe(m.text),"",`data-memo="${m.uid}"`,icon("book"))).join("")}`);
 };
 views.event=state=>{
   const found=state.uid?findMoment(state.uid):null;
@@ -29023,10 +29382,11 @@ views.event=state=>{
     ${repeats(event)?`<small>${repeatLabel(event)}${event.paused?bi(" · 已暂停"," · Paused"):""}</small>`:""}
     <p class="v-hint">${bi("提醒","Reminder")} · ${plannerLead(event.day,event.time,event.lead)}<br>${syncDisclaimer()}</p></article>
     <div class="v-line">
-      ${btn("complete",done?bi("恢复待办","Reopen"):bi("完成这次","Complete"),"data-complete","v-stamp")}
-      ${repeats(event)?btn("pauseTask",event.paused?bi("恢复系列","Resume"):bi("暂停系列","Pause"),"data-pause-task"):""}
-      <button data-note-edit="${event.uid}" data-id="${event.id}">${bi("编辑","Edit")}</button>
-      <button class="text-btn exit" data-drop-note="${event.uid}">${bi("删除事件","Delete")}</button>
+      ${tool("complete",done?"undo":"check",done?bi("恢复待办","Reopen"):bi("完成这次","Complete"),done?bi("恢复","Reopen"):bi("完成","Done"),"data-complete","v-stamp")}
+      ${repeats(event)?tool("pauseTask",event.paused?"play":"pause",event.paused?bi("恢复系列","Resume series"):bi("暂停系列","Pause series"),
+        event.paused?bi("恢复","Resume"):bi("暂停","Pause"),"data-pause-task"):""}
+      <button class="v-link v-tool" data-note-edit="${event.uid}" data-id="${event.id}" ${named(bi("编辑事件","Edit event"))}>${toolFace("edit")}</button>
+      <button class="v-link v-tool exit" data-drop-note="${event.uid}" ${named(bi("删除事件","Delete event"))}>${toolFace("delete")}</button>
     </div>`);
 };
 async function taskStatus(state,pause){
@@ -29041,9 +29401,8 @@ views.memo=state=>{
   const memo=household().memos?.find(m=>m.uid===state.uid);
   page(bi("无日期备忘","Undated note"),`<form class="v-form" id="memoForm">
     <label>${bi("想记住的事","Something to remember")}<textarea id="memoText" maxlength="80" rows="3" required>${safe(memo?.text||state.text||"")}</textarea></label>
-    <small>${bi("只在清单里显示，设日期后才出现在家庭日历。","Only in Tracker until you set a date.")}</small>
-    <button class="primary" id="saveMemo">${bi("保存备忘","Save note")}</button>
-    ${memo?btn("dateMemo",bi("设日期","Set a date"),'id="dateMemo"'):""}</form>`);
+    ${saveButton('id="saveMemo"',bi("保存备忘","Save note"))}
+    ${memo?tool("dateMemo","month",bi("设日期并加入日历","Schedule in calendar"),bi("日期","Schedule"),'id="dateMemo"'):""}</form>`);
   bindForm("memoForm",async()=>{
     const text=$("memoText").value.trim();
     if(!text)return warn(bi("请写点内容。","Write a note first."));
@@ -29070,24 +29429,28 @@ Object.assign(commands,{
 
 const expertTopics={
   food:{
+    topic:["meal","选粮","Food"],
     question:["两袋猫粮，我该先比什么？","What should I compare on two food labels?"],
     answer:["先看是不是适合它年龄的全价主粮，再看每份热量和喂食建议。配料顺序不能单独说明质量。若在吃处方粮，换粮前先问兽医。",
       "Look for a complete diet for your cat’s life stage. Compare calories per serving and feeding guidance, not just ingredient order. Check with your vet before switching a prescribed diet."],
     match:/选粮|猫粮|配料|主粮|cat food|kibble|food label/i
   },
   kitten:{
+    topic:["face","幼猫","Kitten"],
     question:["幼猫到家的第一晚要准备什么？","How do I settle a kitten on the first night?"],
     answer:["准备安静的小房间，放好躲藏处、熟悉的垫子、清水和幼猫主粮。砂盆与食物分开，等它自己走近，不要急着抱。",
       "Start with a quiet room, a hiding spot, familiar bedding, water and kitten food. Keep the litter tray away from food. Let the kitten approach first."],
     match:/幼猫|小奶猫|小猫|刚到家|kitten/i
   },
   adult:{
+    topic:["brush","护理","Care"],
     question:["成年猫日常护理，最容易漏掉什么？","What’s easy to miss when caring for an adult cat?"],
     answer:["留意平常愿不愿意跳、理毛有没有变化，也看看口腔和指甲。年长的猫可以多放低台阶和容易进出的砂盆。持续变化请让兽医评估。",
       "Notice changes in jumping or grooming, and check teeth and claws. Low steps and easy-entry trays can help older cats. Ask your vet about persistent changes."],
     match:/大猫|成年猫|老年|老猫|护理|牙齿|指甲|groom|adult|older|senior/i
   },
   weight:{
+    topic:["balance","控重","Weight"],
     question:["它最近胖了，怎么开始控体重？","My cat is gaining weight. Where do I start?"],
     answer:["先记几天实际吃了多少，别漏掉零食。请兽医结合体况和肌肉量确定合适的目标，再按份喂食、增加短时间玩耍。不要突然断食。",
       "Note everything eaten for a few days, treats included. Ask your vet about body condition, muscle and a suitable target. Measure portions and try short play sessions. Never fast your cat."],
@@ -29099,8 +29462,8 @@ function answerQuestion(raw){
     return bi("排尿困难、反复用力却少尿或无尿、呼吸费力都需要立即联系急诊兽医。不要等待设备提醒。",
       "Trouble urinating, repeated straining with little or no urine, or labored breathing needs emergency veterinary care now. Don’t wait for a device alert.");
   if(/呕吐|吐毛球|拉稀|不吃|不喝|便血|vomit|diarrh|hairball|not eating/i.test(raw))
-    return bi(`请在「全部记录 → ${attentionTitle()}」核对时间和次数，也看看猫咪的精神状态。反复出现或明显不适，请尽快联系兽医；吐血、虚弱或连水也留不住时请立即联系急诊兽医。小栗不能诊断。`,
-      "Check the timing, frequency and your cat’s behavior. Contact a vet promptly for repeated symptoms. Blood in vomit, weakness or inability to keep water down warrants emergency care. I can’t diagnose.");
+    return bi(`到「记录 → ${attentionTitle()}」核对时间和次数。反复出现或明显不适请尽快联系兽医；吐血、虚弱或喝水也吐，请立即联系急诊兽医。`,
+      "Check timing and frequency in Log → Attention. Call a vet promptly for repeated symptoms or distress. Blood in vomit, weakness or inability to keep water down warrants emergency care.");
   const key=["weight","kitten","adult","food"].find(k=>expertTopics[k].match.test(raw));
   if(key)return bi(...expertTopics[key].answer);
   if(/甩尾|尾巴|tail/i.test(raw))return bi(...fieldPages.flick.meaning)+" "+bi(...fieldPages.flick.response);
@@ -29147,17 +29510,18 @@ views.advisor=state=>{
   const answer=state.exchange;
   const priority=book.preferences.health&&family().flatMap(id=>pendingCare(id)).sort(careOrder)[0];
   const due=book.preferences.clocks&&taskList("active").filter(task=>task.day<=todayNumber()).length;
-  page(bi("小栗 · 养猫问答","Chestnut · Cat care"),`<div class="advisor-top">${spirit()}
-    <p>${bi("今天想聊聊什么？","What’s on your mind?")}<small>${bi("本地示例问答 · 不替代兽医","On-device examples · not veterinary care")}</small></p></div>
+  page(bi("小栗 · 养猫问答","Chestnut · Cat care"),`
     ${priority?attentionRow(priority):""}
-    ${row("tracker",bi("待办与备忘","Tracker"),due?bi(`截至今天 · ${due} 件待办`,`${due} due by today`):
-      bi("查看、改期或完成","Review, reschedule or complete"),'id="tracker"',icon("clock"))}
-    <div class="ask-topics">${Object.entries(expertTopics).map(([k,item])=>
-      btn("expert",bi(...item.question),`data-ask="${k}"`,"v-option")).join("")}</div>
+    ${row("tracker",bi("待办","Tracker"),due?bi(`到期 ${due} 件`,`${due} due`):"",'id="tracker"',icon("clock"),bi("待办与备忘","Tasks and notes"))}
+    <div class="advisor-top">${spirit()}<small>${bi("示例问答，不替代兽医。","Demo answers, not veterinary care.")}</small></div>
+    <div class="ask-topics">${Object.entries(expertTopics).map(([k,{question,topic:[glyph,zh,en]}])=>
+      tool("expert",glyph,bi(...question),bi(zh,en),`data-ask="${k}" ${pressed(answer?.text===bi(...question))}`,"v-option")).join("")}</div>
     ${answer?`<article class="v-paper" id="expertReply" role="status"><b>${safe(answer.text)}</b><p>${safe(answer.answer)}</p></article>`:""}
-    <form id="expertForm" class="v-form"><label>${bi("问小栗，或添加一件待办","Ask or schedule a task")}
-      <textarea id="question" rows="2" maxlength="180" placeholder="${bi("明天早上九点提醒我换水","Remind me tomorrow at 9 am to change the water")}">${safe(state.draft||"")}</textarea></label>
-      <div class="v-line">${btn("memo",bi("写备忘","Note"))}<button id="send" class="v-stamp">${bi("发送","Send")}</button></div>
+    <form id="expertForm" class="v-form">
+      <textarea id="question" rows="2" maxlength="180" ${named(bi("问小栗，或添加一件待办","Ask or schedule a task"))}
+        placeholder="${bi("问小栗，或说「明早九点提醒我换水」…","Ask a question or say “Remind me tomorrow at 9 am…”")}">${safe(state.draft||"")}</textarea>
+      <div class="v-line">${tool("memo","edit",bi("写备忘","Write a note"),bi("备忘","Note"))}
+        <button id="send" class="v-stamp v-tool" ${named(bi("发送","Send"))}>${toolFace("next")}</button></div>
     </form>`);
   $("question").oninput=()=>{state.draft=$("question").value};
   bindForm("expertForm",()=>{
@@ -29212,20 +29576,19 @@ function fineChanges(pet,part,dx,dy){
 function renderFineControls(state){
   const {fine,part,pet}=state,wrap=$("fineControls");
   $("fineTune").setAttribute("aria-expanded",String(!!fine));
-  $("fineTune").textContent=fine?bi("收起精调","Done tuning"):bi("精细调整","Fine tune");
+  setTool($("fineTune"),fine?"face":"tune",fine?bi("返回预设","Back to presets"):bi("精细调整","Fine tune"),
+    fine?bi("预设","Presets"):bi("精调","Tune"));
   $("portraitPreview").classList.toggle("is-sculpting",!!fine);
   wrap.hidden=!fine;
   if(!fine)return;
   const [key,,,zh,en]=fineParts[part];
   const line=`${bi(zh,en)} ${Math.round((pet.shape[key]??1)*100)}%`;
   const face=part==="face";
-  wrap.innerHTML=`<p class="v-hint">${face?
-    bi("拖小像：左右改脸宽，上下改圆润度。","Drag sideways for width, up or down for roundness."):
-    bi("在小像上向右拖放大，向左拖缩小。","Drag right to enlarge, left to shrink.")}</p>
-    <output id="fineValue">${line}${face?` · ${bi("圆润","Roundness")} ${Math.round(pet.shape.roundness*100)}%`:""}</output>
-    <div class="v-line">${btn("nudge",bi("小一点","Smaller"),'data-nudge="less"')}
-    ${btn("nudge",bi("大一点","Larger"),'data-nudge="more"')}
-    ${face?btn("nudge",bi("清秀些","Leaner"),'data-nudge="lean"')+btn("nudge",bi("圆一点","Rounder"),'data-nudge="round"'):""}</div>`;
+  wrap.innerHTML=`<output id="fineValue">${line}${face?` · ${bi("圆润","Roundness")} ${Math.round(pet.shape.roundness*100)}%`:""}</output>
+    <div class="v-line">${tool("nudge","minus",bi("小一点","Smaller"),"",'data-nudge="less"')}
+    ${tool("nudge","plus",bi("大一点","Larger"),"",'data-nudge="more"')}
+    ${face?tool("nudge","narrow",bi("清秀些","Leaner"),"",'data-nudge="lean"')+
+      tool("nudge","round",bi("圆一点","Rounder"),"",'data-nudge="round"'):""}</div>`;
 }
 function bindFineDrag(state){
   const target=$("portraitPreview");
@@ -29276,14 +29639,17 @@ function snapshotPaste(state){
 function renderPasteControls(state){
   const {draft}=state,keys=layers(draft);
   if(!keys.includes(state.pick))state.pick=keys[0];
-  const tools={left:["左移","Left"],right:["右移","Right"],up:["上移","Up"],down:["下移","Down"],
+  const tools={left:["左移","Left"],up:["上移","Up"],down:["下移","Down"],right:["右移","Right"],
     shrink:["缩小","Smaller"],grow:["放大","Larger"],turn:["旋转","Turn"],front:["置顶","Front"],reset:["复位","Reset"]};
-  $("placementControls").innerHTML=`<div class="v-line">
-    ${btn("arrange",draft.layout?bi("模板排版","Use template"):bi("自由摆放","Arrange freely"),`id="arrange" ${keys.length?"":"disabled"}`)}
-    ${btn("undoPaste",bi("撤销上一步","Undo"),`id="undoPaste" ${state.stack?.length?"":"disabled"}`,"v-link")}</div>
-    ${draft.layout&&keys.length?`<p class="v-hint">${bi("拖动画面中的照片或贴纸，也可以用下方按钮。","Drag an item or use the controls below.")}</p>
-    <div class="v-line">${keys.map(k=>selectedButton("pickCut",cutTitle(k),k===state.pick,`data-pick-cut="${k}"`)).join("")}</div>
-    <div class="layout-tools">${Object.entries(tools).map(([k,t])=>btn("cutTool",bi(...t),`data-tool="${k}"`)).join("")}</div>`:""}`;
+  const marks={shrink:"minus",grow:"plus"};
+  $("placementControls").innerHTML=`<div class="v-line cut-actions">
+    ${tool("arrange",draft.layout?"template":"arrange",draft.layout?bi("模板排版","Use template"):bi("自由摆放","Arrange freely"),
+      draft.layout?bi("模板","Template"):bi("摆放","Arrange"),`id="arrange" ${keys.length?"":"disabled"}`)}
+    ${draft.layout?keys.map(k=>selectedButton("pickCut",k==="sticker"?stickerArt(draft.sticker):
+      `<img src="${roomExamples[Number(k.at(-1))]}" alt="">`,k===state.pick,`data-pick-cut="${k}" ${named(cutTitle(k))}`)).join(""):""}
+    ${tool("undoPaste","undo",bi("撤销上一步","Undo"),"",`id="undoPaste" ${state.stack?.length?"":"disabled"}`,"v-link")}</div>
+    ${draft.layout&&keys.length?`<div class="layout-tools">${Object.entries(tools).map(([k,t])=>
+      tool("cutTool",marks[k]||k,bi(...t),"",`data-tool="${k}"`)).join("")}</div>`:""}`;
   for(const el of panel.querySelectorAll("[data-cut]"))el.classList.toggle("picked",el.dataset.cut===state.pick);
 }
 function offsetCut(cut,x,y){
@@ -29361,6 +29727,7 @@ Object.assign(commands,{
 });
 
 return {views,install,action,strip,readings,selection,menu,tick,indicators,decorateRoom,lightAt,rainingAt,forgetEncounters,
+  sheetControls,reviewControls,setTool,
   attentionTitle,taskHeading,calendarTools,dayMarks,emptyDay,leadField,bindLead,decorateTask,taskBatch};
 })();
 /* end companion */
